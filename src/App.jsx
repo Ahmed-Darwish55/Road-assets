@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { flushSync } from "react-dom";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { CATEGORIES, DOCS } from "./docs.js";
+import { DECKS } from "./decks.js";
 import { TEAM } from "./team.js";
 import { bloom, drawIn, gsap, onReveal, pageTurn, pop, rise, still, themeReveal } from "./motion.js";
 
@@ -14,6 +15,7 @@ const store = {
 const UI = {
   ar: {
     brand: "مركز التوثيق", docs: "الوثائق", team: "الفريق",
+    decks: "العروض التقديمية", decksShort: "العروض", decksLead: "كل عروض الفريق في مكان واحد. اختر عرضًا ليفتح بملء الصفحة.", decksNone: "لا توجد عروض منشورة بعد.", decksNoneP: "ستظهر العروض هنا فور إضافتها.", slides: (n) => `${n} شريحة`,
     eyebrow: "أنظمة الطرق · مرجع الفريق",
     h1: ["كل ما نبنيه للطريق،", "موثّق في مكان واحد."],
     lead: "التصنيفات، مراجع التكامل، والأدلة. لكل وثيقة رابط ثابت يفتح بالعربية أو الإنجليزية.",
@@ -28,6 +30,7 @@ const UI = {
   },
   en: {
     brand: "Docs Hub", docs: "Docs", team: "Team",
+    decks: "Presentations", decksShort: "Decks", decksLead: "Every team presentation in one place. Pick one to open it full page.", decksNone: "No presentations published yet.", decksNoneP: "Presentations appear here as soon as they are added.", slides: (n) => `${n} slides`,
     eyebrow: "Road systems · team reference",
     h1: ["Everything we build for the road,", "documented in one place."],
     lead: "Classifications, integration references and guides. Every document has a stable link that opens in Arabic or English.",
@@ -65,6 +68,7 @@ function Nav({ lang, mode, onLang, onMode }) {
       </Link>
       <div className="links">
         <NavLink to="/docs">{t.docs}</NavLink>
+        <NavLink to="/presentations"><span className="full">{t.decks}</span><span className="short">{t.decksShort}</span></NavLink>
         <NavLink to="/team">{t.team}</NavLink>
       </div>
       <div className="tools">
@@ -276,6 +280,59 @@ function Docs({ lang, view, setView }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function Decks({ lang }) {
+  const t = UI[lang];
+  const grid = useRef(null);
+  useEffect(() => { document.title = t.decks + " · " + t.brand; }, [t]);
+  useEffect(() => { if (grid.current) bloom(grid.current.children, 0.09); }, [lang]);
+  return (
+    <div className="docs">
+      <div className="head top"><div><h1>{t.decks}</h1><p>{t.decksLead}</p></div></div>
+      {DECKS.length ? (
+        <div className="signs" ref={grid}>
+          {DECKS.map((d) => (
+            <Link key={d.slug} to={"/presentations/" + d.slug} className="sign">
+              <span className="tab">{t.slides(d.slides)}</span>
+              <span className="plate">
+                <b>{d.title[lang]}</b>
+                <span className="alt" lang={other(lang)}>{d.title[other(lang)]}</span>
+                <i className="rule" />
+                <span className="sum">{d.summary[lang]}</span>
+                <span className="row"><span className="mono">/presentations/{d.slug}</span><span className="go"><Arrow /></span></span>
+              </span>
+              <span className="posts" aria-hidden="true"><i /><i /></span>
+              <span className="sr">{t.updated} {d.updated}</span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="noshow">
+          <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="8" y="8" width="104" height="64" rx="8" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="7 7" /><path d="M48 88h24M60 72v16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /><path d="M53 30v20l17-10z" fill="var(--gold)" /></svg>
+          <b>{t.decksNone}</b><p>{t.decksNoneP}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DeckViewer({ lang }) {
+  const t = UI[lang];
+  const { slug } = useParams();
+  const deck = DECKS.find((d) => d.slug === slug);
+  useEffect(() => { if (deck) document.title = deck.title[lang] + " · " + t.brand; }, [deck, lang, t]);
+  if (!deck) return (<div className="docs missing"><h1>{t.missing}</h1><p className="mono">/presentations/{slug}</p><Link className="btn solid" to="/presentations">{t.decks}</Link></div>);
+  return (
+    <div className="viewer cards">
+      <div className="vbar">
+        <Link to="/presentations" className="back"><Arrow />{t.decks}</Link>
+        <b>{deck.title[lang]}</b><span className="mono path">/presentations/{deck.slug}</span>
+        <a className="ext" href={deck.src} target="_blank" rel="noopener">{t.standalone}</a>
+      </div>
+      <div className="vbody"><div className="frame"><iframe src={deck.src} title={deck.title[lang]} allow="fullscreen; clipboard-write" allowFullScreen /></div></div>
     </div>
   );
 }
@@ -636,6 +693,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home lang={lang} />} />
           <Route path="/docs" element={<Docs lang={lang} view={view} setView={setView} />} />
+          <Route path="/presentations" element={<Decks lang={lang} />} />
+          <Route path="/presentations/:slug" element={<DeckViewer lang={lang} />} />
           <Route path="/team" element={<Team lang={lang} />} />
           <Route path="/team/:id" element={<Team lang={lang} />} />
           <Route path="/assets" element={<Navigate to="/road-assets-tree" replace />} />

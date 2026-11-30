@@ -339,3 +339,12 @@ html[data-mode="dark"] .vbar .ext{color:var(--b-net)}
   .links a{padding:4px 10px}.brand b{display:none}
 }
 @media (prefers-reduced-motion:reduce){.scene .dashes,.scene .gate .ring{animation:none}html{scroll-behavior:auto}}
+
+/* presentations tab: empty state */
+.noshow{display:grid;justify-items:center;gap:6px;text-align:center;padding:72px 20px;border:2px dashed var(--line,rgba(127,127,127,.35));border-radius:20px;color:var(--muted)}
+.noshow svg{width:120px;height:96px;margin-bottom:10px}
+.noshow b{font-size:20px;font-weight:800;color:var(--text)}
+.noshow p{font-size:15px;color:var(--text2)}
+.links a{white-space:nowrap}.links .short{display:none}
+@media (max-width:620px){.links .full{display:none}.links .short{display:inline}}
+@media (max-width:480px){.nav{gap:10px;padding-inline:10px}.links{gap:0}.links a{padding:4px 5px;font-size:13px}.tools{gap:6px}.pill button,.pill .knob{width:28px;height:28px}.pill.is-dark .knob,.pill.is-ar .knob{inset-inline-start:33px}}
