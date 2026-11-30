@@ -22,6 +22,26 @@ npm run dev
 
 `npm run build` writes the site to `dist/`. Vercel builds it on every push using `vercel.json`.
 
+## Adding a presentation
+
+Presentations live under the **Presentations** tab (`/presentations`) and are listed in `src/decks.js`.
+
+1. Put the deck at `public/decks/<slug>/index.html` (with any files it loads next to it).
+2. Add an entry to `DECKS` in `src/decks.js`:
+
+```js
+{
+  slug: "my-deck",
+  title: { ar: "…", en: "…" },
+  summary: { ar: "…", en: "…" },
+  updated: "2026-11-30",
+  slides: 31,
+  src: "/decks/my-deck/index.html",
+}
+```
+
+It opens at `/presentations/my-deck`. This repository and its site are public: only add decks that may be seen by anyone.
+
 ## Adding a page
 
 Every page is one entry in `src/docs.js`. There are two kinds.
