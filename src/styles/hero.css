@@ -1,0 +1,41 @@
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(74vh,600px);background:var(--asphalt);color:#fff;overflow:hidden}
+.hero .copy{grid-column:1;grid-row:1;align-self:center;padding:56px clamp(18px,4vw,64px);position:relative;z-index:2}
+.hero .scene{grid-column:1/-1;grid-row:1;position:relative;min-height:320px}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to left,var(--asphalt) 0,var(--asphalt) 30%,transparent 58%)}
+html[dir="ltr"] .hero::after{background:linear-gradient(to right,var(--asphalt) 0,var(--asphalt) 30%,transparent 58%)}
+html[dir="ltr"] .scene svg{transform:scaleX(-1)}
+html[dir="ltr"] .scene .gate text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+.eyebrow{font-size:13.5px;font-weight:700;color:var(--gold-hi);letter-spacing:.02em}
+.hero h1{font-weight:800;font-size:clamp(28px,3.7vw,50px);line-height:1.28;margin:10px 0 16px;text-wrap:balance}
+.hero h1>span{display:block;overflow:hidden;padding-block:.08em}
+.hero h1>span>span{display:block}
+.hero h1 .gold{color:var(--gold-hi)}
+.hero .lead{font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.82);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;border-radius:12px;padding:10px 22px;border:2px solid transparent;cursor:pointer;transition:translate .22s ease,background .2s ease}
+.btn.gold{background:var(--gold-hi);color:var(--asphalt)}
+.btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn.solid{background:var(--primary);color:#fff}
+@media (hover:hover){.btn:hover{translate:0 -2px}.btn:hover .arw,.more:hover .arw,.line:hover .arw{translate:4px 0}html[dir="rtl"] .btn:hover .arw,html[dir="rtl"] .more:hover .arw,html[dir="rtl"] .line:hover .arw{translate:-4px 0}}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene path{fill:none;stroke-linecap:round}
+.scene .shadow{stroke:#0e1513;stroke-width:66;opacity:.55}
+.scene .shoulder{stroke:#3a4541;stroke-width:58}
+.scene .asphalt{stroke:var(--road);stroke-width:48}
+.scene .dashes{stroke:var(--gold-hi);stroke-width:2.6;stroke-dasharray:18 16;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.scene .car rect{fill:#eef2f0}.scene .car .glass{fill:#27312e;opacity:.6}
+.scene .car.probe rect{fill:var(--gold-hi)}.scene .car.probe .glass{fill:#27312e}
+.scene .gate line{stroke:#fff;stroke-width:4;stroke-linecap:round}
+.scene .gate circle{fill:var(--primary);stroke:#fff;stroke-width:2.5}
+.scene .gate .ring{fill:none;stroke:var(--gold-hi);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.scene .gate text{fill:#fff;font:800 14px var(--mono)}
+.readout{position:absolute;inset-block-end:22px;inset-inline-end:22px;background:rgba(20,28,26,.86);border:1.5px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;display:grid;gap:0;min-width:150px}
+.readout span{font-size:12.5px;color:rgba(255,255,255,.75);display:flex;gap:8px;align-items:center}
+.readout span i{font-style:normal;color:var(--gold-hi)}
+.readout b{font-size:30px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;text-align:start}
+.readout small{font-size:11px;color:rgba(255,255,255,.5)}
+.scene3d{position:absolute;inset:0}
+.scene3d canvas{display:block;width:100%;height:100%}

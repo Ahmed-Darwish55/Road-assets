@@ -1,0 +1,582 @@
+[
+  {
+    "id": "mohamed-sami",
+    "name": {
+      "ar": "محمد سامي",
+      "en": "Mohamed Sami"
+    },
+    "mark": "MS",
+    "tone": "#4D7F71",
+    "gender": "m",
+    "photo": "",
+    "demo": true,
+    "role": {
+      "ar": "مطوّر Full-Stack",
+      "en": "Full-Stack Developer"
+    },
+    "summary": {
+      "ar": "مطوّر Full-Stack يبني الخدمات من قاعدة البيانات حتى الواجهة: واجهات REST بـ Node.js، خدمات التكامل مع الأنظمة الخارجية، وشاشات React التي تستهلكها. يهتم بالأداء، وبالمراقبة والتشغيل الموثوق في الإنتاج.",
+      "en": "Full-stack developer building services from the database to the screen: REST APIs in Node.js, integrations with external systems, and the React views that consume them. Cares about performance, monitoring and reliable operation in production."
+    },
+    "experience": [
+      {
+        "title": {
+          "ar": "مطوّر Full-Stack",
+          "en": "Full-Stack Developer"
+        },
+        "place": {
+          "ar": "فريق أنظمة الطرق",
+          "en": "Road Systems team"
+        },
+        "period": "2024 – الآن",
+        "periodEn": "2024 – now",
+        "note": {
+          "ar": "خدمة زمن الرحلة بين العدادات مع TomTom، وبوابة التكامل مع أنظمة العدّ والكاميرات، ولوحات المتابعة المرتبطة بها.",
+          "en": "Travel-time service between counters with TomTom, the integration gateway for counting and camera systems, and the dashboards on top of them."
+        }
+      },
+      {
+        "title": {
+          "ar": "مطوّر خلفيات وتكاملات",
+          "en": "Back-end & Integration Developer"
+        },
+        "place": {
+          "ar": "شركة حلول رقمية",
+          "en": "Digital solutions firm"
+        },
+        "period": "2021 – 2024",
+        "periodEn": "2021 – 2024",
+        "note": {
+          "ar": "خدمات مصغّرة وواجهات برمجية لمنصات حكومية، وربط أنظمة GIS بقواعد البيانات التشغيلية.",
+          "en": "Microservices and APIs for government platforms, connecting GIS systems to operational databases."
+        }
+      },
+      {
+        "title": {
+          "ar": "مطوّر ويب",
+          "en": "Web Developer"
+        },
+        "place": {
+          "ar": "شركة ناشئة",
+          "en": "Start-up"
+        },
+        "period": "2019 – 2021",
+        "periodEn": "2019 – 2021",
+        "note": {
+          "ar": "تطبيقات ويب كاملة بـ React و Node.js من التصميم حتى النشر.",
+          "en": "Complete web applications in React and Node.js, from design to deployment."
+        }
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "ar": "بكالوريوس هندسة الحاسبات",
+          "en": "BSc Computer Engineering"
+        },
+        "place": {
+          "ar": "جامعة",
+          "en": "University"
+        },
+        "period": "2019"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Node.js / Express / NestJS",
+        "level": 92
+      },
+      {
+        "name": "React / TypeScript",
+        "level": 86
+      },
+      {
+        "name": "PostgreSQL / PostGIS",
+        "level": 84
+      },
+      {
+        "name": "REST, queues & integration",
+        "level": 88
+      },
+      {
+        "name": "Docker / CI-CD",
+        "level": 78
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "مهني",
+          "en": "Professional"
+        }
+      }
+    ],
+    "contact": [
+      {
+        "label": {
+          "ar": "البريد",
+          "en": "Email"
+        },
+        "value": "mohamed.sami@example.com"
+      },
+      {
+        "label": {
+          "ar": "المكتب",
+          "en": "Office"
+        },
+        "value": "+966 11 000 0000"
+      },
+      {
+        "label": {
+          "ar": "المدينة",
+          "en": "City"
+        },
+        "value": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ahmed-darwish",
+    "name": {
+      "ar": "أحمد درويش",
+      "en": "Ahmed Darwish"
+    },
+    "mark": "AD",
+    "tone": "#B99C16",
+    "gender": "m",
+    "photo": "ahmed-darwish.jpg",
+    "demo": true,
+    "role": {
+      "ar": "مطوّر GIS وواجهات أمامية",
+      "en": "GIS & Front-end Developer"
+    },
+    "summary": {
+      "ar": "مطوّر GIS وواجهات أمامية يبني الخرائط التفاعلية ولوحات المعلومات الجغرافية على الويب. يجمع بين ArcGIS و MapLibre من جهة، و React و Three.js و GSAP من جهة أخرى، مع خلفية في تصميم تجربة المستخدم تجعل الواجهة واضحة ومتّسقة مع الهوية.",
+      "en": "GIS and front-end developer building interactive maps and geospatial dashboards for the web. Combines ArcGIS and MapLibre with React, Three.js and GSAP, with a UX design background that keeps interfaces clear and true to the identity."
+    },
+    "experience": [
+      {
+        "title": {
+          "ar": "مطوّر GIS وواجهات أمامية",
+          "en": "GIS & Front-end Developer"
+        },
+        "place": {
+          "ar": "فريق أنظمة الطرق",
+          "en": "Road Systems team"
+        },
+        "period": "2026 – الآن",
+        "periodEn": "2026 – now",
+        "note": {
+          "ar": "مركز التوثيق، شجرة أصول الطرق التفاعلية، خريطة التقسيمات الإدارية، ومرجع زمن الرحلة بين العدادات.",
+          "en": "This docs hub, the interactive road assets tree, the administrative boundaries map, and the travel-time reference."
+        }
+      },
+      {
+        "title": {
+          "ar": "مطوّر واجهات وخرائط ويب",
+          "en": "Front-end & Web Mapping Developer"
+        },
+        "place": {
+          "ar": "منصات حكومية",
+          "en": "Government platforms"
+        },
+        "period": "2022 – 2026",
+        "periodEn": "2022 – 2026",
+        "note": {
+          "ar": "منصات خدمات ولوحات معلومات جغرافية، ومكوّن خريطة موحّد يعمل عبر الخدمات.",
+          "en": "Service platforms and GIS dashboards, and a unified map component shared across services."
+        }
+      },
+      {
+        "title": {
+          "ar": "مصمم ومطوّر واجهات",
+          "en": "UI Designer & Developer"
+        },
+        "place": {
+          "ar": "مشاريع مستقلة",
+          "en": "Independent projects"
+        },
+        "period": "2020 – 2022",
+        "periodEn": "2020 – 2022",
+        "note": {
+          "ar": "مواقع وتطبيقات تفاعلية من التصميم حتى النشر.",
+          "en": "Interactive sites and applications from design to deployment."
+        }
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "ar": "بكالوريوس",
+          "en": "Bachelor's degree"
+        },
+        "place": {
+          "ar": "جامعة",
+          "en": "University"
+        },
+        "period": "—"
+      }
+    ],
+    "skills": [
+      {
+        "name": "React / TypeScript",
+        "level": 92
+      },
+      {
+        "name": "ArcGIS JS / Experience Builder",
+        "level": 88
+      },
+      {
+        "name": "MapLibre / web mapping",
+        "level": 86
+      },
+      {
+        "name": "Three.js / GSAP",
+        "level": 88
+      },
+      {
+        "name": "UI/UX & design systems",
+        "level": 90
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "مهني",
+          "en": "Professional"
+        }
+      }
+    ],
+    "contact": [
+      {
+        "label": {
+          "ar": "البريد",
+          "en": "Email"
+        },
+        "value": "ahmed.darwish@example.com"
+      },
+      {
+        "label": {
+          "ar": "المكتب",
+          "en": "Office"
+        },
+        "value": "+966 11 000 0000"
+      },
+      {
+        "label": {
+          "ar": "المدينة",
+          "en": "City"
+        },
+        "value": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "menna",
+    "name": {
+      "ar": "منة",
+      "en": "Menna"
+    },
+    "mark": "MN",
+    "tone": "#B99C16",
+    "gender": "f",
+    "photo": "",
+    "demo": true,
+    "role": {
+      "ar": "مصممة تجربة وواجهات المستخدم",
+      "en": "UI/UX Designer"
+    },
+    "summary": {
+      "ar": "مصممة UI/UX تحوّل المتطلبات إلى رحلات استخدام واضحة وواجهات متّسقة مع هوية الهيئة وكود المنصات. تعمل من البحث وخرائط الرحلة حتى النماذج التفاعلية وتسليم المواصفات للمطوّرين.",
+      "en": "UI/UX designer turning requirements into clear user journeys and interfaces consistent with the Authority identity and the Platforms Code. Works from research and journey maps through to interactive prototypes and developer handoff."
+    },
+    "experience": [
+      {
+        "title": {
+          "ar": "مصممة UI/UX",
+          "en": "UI/UX Designer"
+        },
+        "place": {
+          "ar": "فريق أنظمة الطرق",
+          "en": "Road Systems team"
+        },
+        "period": "2023 – الآن",
+        "periodEn": "2023 – now",
+        "note": {
+          "ar": "تصميم لوحة الصورة التشغيلية وشاشات إدارة الأصول، وبناء مكتبة المكوّنات في Figma.",
+          "en": "Designed the operations dashboard and asset management screens, and built the component library in Figma."
+        }
+      },
+      {
+        "title": {
+          "ar": "مصممة منتجات رقمية",
+          "en": "Digital Product Designer"
+        },
+        "place": {
+          "ar": "وكالة رقمية",
+          "en": "Digital agency"
+        },
+        "period": "2020 – 2023",
+        "periodEn": "2020 – 2023",
+        "note": {
+          "ar": "منصات خدمات حكومية بالعربية والإنجليزية، واختبارات قابلية الاستخدام مع المستفيدين.",
+          "en": "Government service platforms in Arabic and English, with usability testing with end users."
+        }
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "ar": "بكالوريوس التصميم الجرافيكي والوسائط الرقمية",
+          "en": "BA Graphic Design & Digital Media"
+        },
+        "place": {
+          "ar": "جامعة",
+          "en": "University"
+        },
+        "period": "2020"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Figma & prototyping",
+        "level": 94
+      },
+      {
+        "name": "UX research & testing",
+        "level": 84
+      },
+      {
+        "name": "Design systems",
+        "level": 88
+      },
+      {
+        "name": "Arabic / RTL interfaces",
+        "level": 90
+      },
+      {
+        "name": "Accessibility (WCAG)",
+        "level": 78
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "مهني",
+          "en": "Professional"
+        }
+      }
+    ],
+    "contact": [
+      {
+        "label": {
+          "ar": "البريد",
+          "en": "Email"
+        },
+        "value": "menna@example.com"
+      },
+      {
+        "label": {
+          "ar": "المكتب",
+          "en": "Office"
+        },
+        "value": "+966 11 000 0000"
+      },
+      {
+        "label": {
+          "ar": "المدينة",
+          "en": "City"
+        },
+        "value": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "moamen",
+    "name": {
+      "ar": "مؤمن",
+      "en": "Moamen"
+    },
+    "mark": "MO",
+    "tone": "#76777A",
+    "gender": "m",
+    "photo": "",
+    "demo": true,
+    "role": {
+      "ar": "أخصائي بيانات نظم المعلومات الجغرافية",
+      "en": "GIS Data Specialist"
+    },
+    "summary": {
+      "ar": "أخصائي بيانات GIS مسؤول عن جودة البيانات المكانية وبنيتها: نموذج بيانات أصول الطرق، طبقات الحدود الإدارية، وتجهيز البيانات للنشر على الخرائط والخدمات. يعمل على التدقيق والتوحيد وأتمتة التحديث.",
+      "en": "GIS data specialist responsible for the quality and structure of spatial data: the road asset data model, administrative boundary layers, and preparing data for maps and services. Works on validation, harmonisation and automated updates."
+    },
+    "experience": [
+      {
+        "title": {
+          "ar": "أخصائي بيانات GIS",
+          "en": "GIS Data Specialist"
+        },
+        "place": {
+          "ar": "فريق أنظمة الطرق",
+          "en": "Road Systems team"
+        },
+        "period": "2024 – الآن",
+        "periodEn": "2024 – now",
+        "note": {
+          "ar": "نموذج بيانات أصول الطرق (279 أصلًا ومكوّنًا)، وطبقات التقسيمات الإدارية بالدقة الكاملة.",
+          "en": "Road asset data model (279 assets and components) and the full-precision administrative boundary layers."
+        }
+      },
+      {
+        "title": {
+          "ar": "محلل بيانات مكانية",
+          "en": "Spatial Data Analyst"
+        },
+        "place": {
+          "ar": "جهة استشارية",
+          "en": "Consultancy"
+        },
+        "period": "2021 – 2024",
+        "periodEn": "2021 – 2024",
+        "note": {
+          "ar": "تدقيق جودة البيانات، توحيد المساقط والترميز، وبناء قواعد البيانات الجغرافية.",
+          "en": "Data quality checks, projection and coding harmonisation, and building geodatabases."
+        }
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "ar": "بكالوريوس نظم المعلومات الجغرافية",
+          "en": "BSc Geographic Information Systems"
+        },
+        "place": {
+          "ar": "جامعة",
+          "en": "University"
+        },
+        "period": "2021"
+      }
+    ],
+    "skills": [
+      {
+        "name": "ArcGIS Pro / Enterprise",
+        "level": 92
+      },
+      {
+        "name": "Geodatabase design",
+        "level": 88
+      },
+      {
+        "name": "Data QA & topology",
+        "level": 90
+      },
+      {
+        "name": "Python (ArcPy) / FME",
+        "level": 80
+      },
+      {
+        "name": "PostGIS / SQL",
+        "level": 76
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "مهني",
+          "en": "Professional"
+        }
+      }
+    ],
+    "contact": [
+      {
+        "label": {
+          "ar": "البريد",
+          "en": "Email"
+        },
+        "value": "moamen@example.com"
+      },
+      {
+        "label": {
+          "ar": "المكتب",
+          "en": "Office"
+        },
+        "value": "+966 11 000 0000"
+      },
+      {
+        "label": {
+          "ar": "المدينة",
+          "en": "City"
+        },
+        "value": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        }
+      }
+    ]
+  }
+]

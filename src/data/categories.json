@@ -1,0 +1,27 @@
+{
+  "assets": {
+    "ar": "الأصول",
+    "en": "Assets",
+    "color": "var(--b-net)"
+  },
+  "integrations": {
+    "ar": "التكاملات",
+    "en": "Integrations",
+    "color": "var(--b-pav)"
+  },
+  "design": {
+    "ar": "التصميم",
+    "en": "Design",
+    "color": "var(--b-oth)"
+  },
+  "maps": {
+    "ar": "الخرائط",
+    "en": "Maps",
+    "color": "var(--b-str)"
+  },
+  "guides": {
+    "ar": "أدلة",
+    "en": "Guides",
+    "color": "var(--b-all)"
+  }
+}

@@ -1,0 +1,9 @@
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}.hero::after{display:none}.hero .scene{grid-column:1;grid-row:1;height:250px;min-height:0}.hero .copy{grid-row:2;padding:30px 18px 40px}.readout{inset-block-end:10px;inset-inline-end:10px;padding:6px 12px}.readout b{font-size:22px}
+  .split{grid-template-columns:1fr}.side{position:static}
+  .vbody{flex-direction:column}.vbody .side{width:auto;max-height:150px;border-inline-end:0;border-bottom:1.5px solid var(--line)}
+  .vbar .path,.vbar .ext,.seg button{font-size:0;gap:0}.seg svg{margin:2px}
+  .line{grid-template-columns:minmax(0,1fr) auto}.line .tag,.line .when{display:none}
+  .links a{padding:4px 10px}.brand b{display:none}
+}
+@media (prefers-reduced-motion:reduce){.scene .dashes,.scene .gate .ring{animation:none}html{scroll-behavior:auto}}
