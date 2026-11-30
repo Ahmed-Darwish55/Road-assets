@@ -29,19 +29,6 @@ export const DOCS = [
     sync: { modeKey: "assets-tree-mode", langHash: true },
   },
   {
-    slug: "data-model-tree",
-    category: "assets",
-    icon: "tree",
-    title: { ar: "شجرة نموذج البيانات", en: "Data Model Tree" },
-    summary: {
-      ar: "النموذج المنطقي الموحّد كشجرة تفاعلية: خمسة مجالات و720 جدولًا، من المجال إلى الصفحة إلى الجدول.",
-      en: "The unified logical data model as an interactive tree: 5 domains and 720 tables, from the domain to the page to the table.",
-    },
-    updated: "2026-11-30",
-    src: "/pages/data-model-tree/index.html",
-    sync: { modeKey: "dm-tree-mode", langHash: true },
-  },
-  {
     slug: "tomtom-travel-time",
     category: "integrations",
     icon: "route",
