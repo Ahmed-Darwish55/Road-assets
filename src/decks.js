@@ -4,4 +4,13 @@
 //   slug      URL path: /presentations/<slug>
 //   src       a standalone HTML deck under public/decks/<slug>/
 //   slides    number of slides, shown on the card
-export const DECKS = [];
+export const DECKS = [
+  {
+    slug: "rga-command-centre",
+    title: { ar: "مركز القيادة والتحكم — رحلة المنصة الموحدة", en: "Command and Control Centre — the unified platform journey" },
+    summary: { ar: "من مصادر متفرقة… إلى مصدر واحد للمعلومات.", en: "From scattered sources to a single source of information." },
+    updated: "2026-12-01",
+    slides: 28,
+    src: "/decks/rga-command-centre/index.html",
+  },
+];
