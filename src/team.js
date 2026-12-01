@@ -15,7 +15,7 @@ const LANGS = [{ name: L("العربية", "Arabic"), level: L("اللغة ال�
 
 export const TEAM = [
   {
-    id: "mohamed-sami", name: L("محمد سامي", "Mohamed Sami"), mark: "MS", tone: "#4D7F71", gender: "m", photo: "", demo: true,
+    id: "mohamed-sami", name: L("محمد سامي", "Mohamed Sami"), mark: "MS", tone: "#4D7F71", gender: "m", photo: "/team/mohamed-sami.jpg", demo: true,
     role: L("مطوّر Full-Stack", "Full-Stack Developer"),
     summary: L("مطوّر Full-Stack يبني الخدمات من قاعدة البيانات حتى الواجهة: واجهات REST بـ Node.js، خدمات التكامل مع الأنظمة الخارجية، وشاشات React التي تستهلكها. يهتم بالأداء، وبالمراقبة والتشغيل الموثوق في الإنتاج.", "Full-stack developer building services from the database to the screen: REST APIs in Node.js, integrations with external systems, and the React views that consume them. Cares about performance, monitoring and reliable operation in production."),
     experience: [
@@ -39,7 +39,7 @@ export const TEAM = [
     skills: [{ name: "React / TypeScript", level: 92 }, { name: "ArcGIS JS / Experience Builder", level: 88 }, { name: "MapLibre / web mapping", level: 86 }, { name: "Three.js / GSAP", level: 88 }, { name: "UI/UX & design systems", level: 90 }],
     languages: LANGS, contact: DEMO_CONTACT("ahmed.darwish"),
   },  {
-    id: "menna", name: L("منة", "Menna"), mark: "MN", tone: "#B99C16", gender: "f", photo: "", demo: true,
+    id: "menna", name: L("منة", "Menna"), mark: "MN", tone: "#B99C16", gender: "f", photo: "/team/menna.jpg", demo: true,
     role: L("مصممة تجربة وواجهات المستخدم", "UI/UX Designer"),
     summary: L("مصممة UI/UX تحوّل المتطلبات إلى رحلات استخدام واضحة وواجهات متّسقة مع هوية الهيئة وكود المنصات. تعمل من البحث وخرائط الرحلة حتى النماذج التفاعلية وتسليم المواصفات للمطوّرين.", "UI/UX designer turning requirements into clear user journeys and interfaces consistent with the Authority identity and the Platforms Code. Works from research and journey maps through to interactive prototypes and developer handoff."),
     experience: [
@@ -50,7 +50,7 @@ export const TEAM = [
     skills: [{ name: "Figma & prototyping", level: 94 }, { name: "UX research & testing", level: 84 }, { name: "Design systems", level: 88 }, { name: "Arabic / RTL interfaces", level: 90 }, { name: "Accessibility (WCAG)", level: 78 }],
     languages: LANGS, contact: DEMO_CONTACT("menna"),
   },  {
-    id: "moamen", name: L("مؤمن", "Moamen"), mark: "MO", tone: "#76777A", gender: "m", photo: "", demo: true,
+    id: "moamen", name: L("مؤمن", "Moamen"), mark: "MO", tone: "#76777A", gender: "m", photo: "/team/moamen.jpg", demo: true,
     role: L("أخصائي بيانات نظم المعلومات الجغرافية", "GIS Data Specialist"),
     summary: L("أخصائي بيانات GIS مسؤول عن جودة البيانات المكانية وبنيتها: نموذج بيانات أصول الطرق، طبقات الحدود الإدارية، وتجهيز البيانات للنشر على الخرائط والخدمات. يعمل على التدقيق والتوحيد وأتمتة التحديث.", "GIS data specialist responsible for the quality and structure of spatial data: the road asset data model, administrative boundary layers, and preparing data for maps and services. Works on validation, harmonisation and automated updates."),
     experience: [
