@@ -925,6 +925,15 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .bb{fill:var(--tc);transition:fill .6s;filter:brightness(1.35)}.bb-a{stroke:rgba(var(--ink-rgb),.25);stroke-width:1.5}
 .bt-l{fill:rgba(var(--ink-rgb),.22)}.bt-l.s{fill:rgba(var(--ink-rgb),.12)}.bt-d{fill:var(--tc);transition:fill .6s;filter:brightness(1.4)}.bt-d.a{fill:#e3c64a}
 .bdw.w3{grid-column:2/4}.bdw.w3 svg{max-width:420px}
+
+/* v95 · finale: stations → one orbit, and the road goes on */
+.finale.f2{left:-150px;top:-98px;width:800px;height:900px;padding:0 0 60px 0;margin-left:96px;place-content:center;justify-items:center;text-align:center}
+.finale.f2 h1{font-size:84px;line-height:1.2}.finale.f2 .lead{font-size:23px;margin-top:14px;max-width:640px}.finale.f2 .fgo{margin-top:26px}
+#f2ring{fill:none;stroke:var(--ink);stroke-opacity:.34;stroke-width:3;stroke-dasharray:1}#f2arc{fill:none;stroke:var(--gold-hi);stroke-width:7;stroke-linecap:round;stroke-dasharray:1}
+.f2mr{fill:#2b3531}#f2lane{fill:none;stroke:#f3f1e8;stroke-width:3.2;stroke-dasharray:11 9}#f2pin path{fill:var(--gold-hi)}#f2pin circle{fill:var(--night)}:root[data-theme="light"] #f2pin circle{fill:#fff}
+.f2nc{fill:var(--night);stroke:var(--gold-hi);stroke-width:2.6}:root[data-theme="light"] .f2nc{fill:#fff}.f2nt{font:900 17px Cairo,sans-serif;fill:var(--gold-hi)}.f2nl{font:700 18px Cairo,sans-serif;fill:var(--ink);fill-opacity:.85}
+.f2re{fill:none;stroke:url(#f2road);stroke-width:40}.f2rc{fill:none;stroke:#1b2522;stroke-width:34}.f2rl{fill:none;stroke:#f3f1e8;stroke-opacity:.6;stroke-width:2.6;stroke-dasharray:22 16}
+.finale.f2{width:780px;margin-left:50px;padding-bottom:90px}.finale.f2 h1{font-size:78px}
 </style>
 </head>
 <body>
@@ -2302,6 +2311,51 @@ add(7,'ما بعد التطبيق','ليست تطبيقًا فقط… بل <em>�
   loop('.bm-rt.on',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1})});
 
 /* 27 close */
+/* finale · v95: the eight stations of the journey rise from the road and take their places on one orbit; the mark closes around them and the road carries on. Same words as before */
+function finale2(tl,sc){const g=$('#fin',sc),C=[1215,432],K=1.8,q=x=>$$(x,sc),PXs=c=>1500-c*175;
+  const NP=i=>{const a=(-90+i*45)*Math.PI/180;return[C[0]+Math.cos(a)*100*K,C[1]+Math.sin(a)*100*K]};
+  if(!g.dataset.b){g.dataset.b=1;
+    const df=el('defs',{},g),rg=el('radialGradient',{id:'f2glow'},df);el('stop',{offset:'0','stop-color':'#e3c64a','stop-opacity':'.34'},rg);el('stop',{offset:'.5','stop-color':'#4D7F71','stop-opacity':'.22'},rg);el('stop',{offset:'1','stop-color':'#4D7F71','stop-opacity':'0'},rg);
+    const lr=el('linearGradient',{id:'f2road',x1:1,y1:0,x2:0,y2:0},df);el('stop',{offset:'0','stop-color':'#B99C16','stop-opacity':'1'},lr);el('stop',{offset:'1','stop-color':'#B99C16','stop-opacity':'0'},lr);
+    const cp=el('clipPath',{id:'f2clip'},df);el('rect',{id:'f2clipr',x:40,y:60,width:150,height:150},cp);const cr=el('clipPath',{id:'f2rc'},df);el('circle',{cx:120,cy:120,r:98.5},cr);
+    el('circle',{id:'f2glo',cx:C[0],cy:C[1],r:470,fill:'url(#f2glow)'},g);
+    /* the road that carries on, out of the mark and off the screen */
+    const RD=`M${C[0]-62} ${C[1]+172}C${C[0]-250} ${C[1]+318} 540 770 -40 736`;
+    el('path',{class:'f2re',d:RD},g);el('path',{class:'f2rc',d:RD},g);el('path',{class:'f2rl',id:'f2rl',d:RD},g);
+    const m=el('g',{id:'f2mk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},g);
+    const rw=el('g',{'clip-path':'url(#f2rc)'},m),rad=el('g',{id:'f2radar'},rw);
+    for(let k=0;k<26;k++){const a0=(-k*3.2-3.3)*Math.PI/180,a1=(-k*3.2)*Math.PI/180;el('path',{d:`M120 120L${120+Math.cos(a0)*100} ${120+Math.sin(a0)*100}A100 100 0 0 1 ${120+Math.cos(a1)*100} ${120+Math.sin(a1)*100}Z`,class:'insw','fill-opacity':(.26*Math.pow(1-k/26,1.6)).toFixed(3)},rad)}
+    const orb=el('g',{id:'f2orb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
+    el('circle',{id:'f2ring',cx:120,cy:120,r:100,pathLength:1},m);el('path',{id:'f2arc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
+    const rd=el('g',{'clip-path':'url(#f2clip)'},m);el('path',{class:'f2mr',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{class:'inedge',d:'M60 196C78 150 130 130 138 70'},rd);el('path',{class:'inedge',d:'M150 70C150 128 122 154 166 196'},rd);el('path',{id:'f2lane',d:'M112 196C106 156 134 134 144 74'},rd);
+    const pin=el('g',{id:'f2pin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
+    /* the eight stations, as numbered nodes */
+    CHAPTERS.forEach((n,i)=>{const [x,y]=NP(i),u=el('g',{class:'f2n',transform:`translate(${x} ${y})`},g),b=el('g',{class:'f2nb'},u);el('circle',{r:23,class:'f2nc'},b);const t=el('text',{y:6,'text-anchor':'middle',class:'f2nt',style:'direction:ltr'},b);t.textContent='0'+(i+1);
+      const a=(-90+i*45)*Math.PI/180,l=el('text',{x:Math.cos(a)*(46+Math.abs(Math.cos(a))*n.length*5.2),y:Math.sin(a)*46+6,'text-anchor':'middle',class:'f2nl'},u);l.textContent=n})}
+  const ns=q('.f2nb'),ls=q('.f2nl');
+  tl.from('#f2glo',{opacity:0,scale:.4,transformOrigin:'50% 50%',duration:1.6,ease:'power2.out'},0)
+    /* each station leaves its post on the road below and rises to its place */
+    .from(ns,{x:i=>PXs(i)-NP(i)[0],y:i=>826-NP(i)[1],scale:.55,duration:1.25,ease:'power3.inOut',stagger:.11},.3)
+    .from(ns,{opacity:0,duration:.3,stagger:.11},.3)
+    .from(ls,{opacity:0,duration:.5,stagger:.11},1.5)
+    .fromTo('#f2ring',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},1.5)
+    .from('#f2orb,#f2radar',{opacity:0,duration:1},2.3)
+    .fromTo('#f2clipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.5)
+    .from('#f2pin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.1)
+    .fromTo('#f2arc',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.8,ease:'power1.inOut'},3.1)
+    /* the words */
+    .from(q('.fw'),{yPercent:60,opacity:0,duration:.8,ease:'back.out(1.6)',stagger:.16},2.6)
+    .from(q('.f2 .lead'),{opacity:0,y:20,duration:.7,ease:'power2.out'},3.6)
+    /* and the road goes on */
+    .from(q('.f2re,.f2rc'),{strokeDashoffset:i=>0,opacity:0,duration:.8},4)
+    .fromTo(q('.f2re,.f2rc'),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1.6,ease:'power2.inOut'},4)
+    .from('#f2rl',{opacity:0,duration:.6},5.2)
+    .from('#fGo',{scale:0,opacity:0,duration:.7,ease:'elastic.out(1,.5)'},4.6);
+  loop('#f2orb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});
+  gsap.set('#f2radar',{rotation:-90,svgOrigin:'120 120'});loop('#f2radar',{rotation:270,svgOrigin:'120 120',duration:7,ease:'none',repeat:-1});
+  loop('#f2lane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop('#f2rl',{strokeDashoffset:76,duration:1.5,ease:'none',repeat:-1});
+  if(!still)ns.forEach((u,i)=>loops.push(gsap.timeline({repeat:-1,delay:7+i*7/8}).to(u,{scale:1.2,transformOrigin:'50% 50%',duration:.18,ease:'power2.out'}).to(u,{scale:1,duration:.6,ease:'elastic.out(1,.4)'}).to({},{duration:7-.78})));
+  loop('#f2glo',{opacity:.7,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'})}
 function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
   edge=(p,s)=>[V[0]+s*(8+HX*p),V[1]+Y*p];
   if(!g.dataset.b){g.dataset.b=1;
@@ -2326,7 +2380,7 @@ function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
     .to('#fGo',{opacity:1,scale:1,duration:.6,ease:'back.out(2.4)'},T+4.6);
   const d0={t:0};loop(d0,{t:1,duration:1.5,ease:'none',repeat:-1,onUpdate:()=>dash(1-d0.t)});
   loop('#fRays',{rotation:6,duration:7,ease:'sine.inOut',yoyo:true,repeat:-1});loop('#fSun',{opacity:.86,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:T+3.2});}
-S.push({ch:7,on:finale,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span></div>`});
+S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span></div>`});
 
 /* chapter order: challenges and infrastructure before achievements */
 {const M=[0,1,2,6,3,4,5,7];S.forEach(s=>s.ch=M[s.ch]);S.sort((a,b)=>a.ch-b.ch)}
