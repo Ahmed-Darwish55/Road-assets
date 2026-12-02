@@ -734,7 +734,7 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #fit{display:block}#stage{position:absolute;left:50%;top:50%;margin:-450px 0 0 -800px}
 #dock.away{pointer-events:none}
 /* v67: integrations in two groups, done and coming */
-.rdcols.two{grid-template-columns:1fr 1.62fr 150px;gap:26px}
+.rdcols.two{grid-template-columns:1.62fr 1fr 150px;gap:26px}
 .rdcols.two .rdl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .rdcols.two .rdc.next .rpl b{color:var(--mute)}
 .rdcols.two .rpl b{font-size:19px}
@@ -1388,7 +1388,7 @@ add(2,'لكل فئة لوحتها','المنصة نفسها… <em>بعين كل
   if(!sc.dataset.b){sc.dataset.b=1;$('.ptabs',sc).addEventListener('click',e=>{const t=e.target.closest('.ptab');if(t)show(+t.dataset.i)})}show(0,false);tl.from('#pscreen .v',{y:30,opacity:0,duration:.45,stagger:.08},.7)});
 
 /* 12 integrations */
-const IGS=[['next','قادم','#9fb3ad',['next']],['checkC','تم','var(--gold-hi)',['done']]];
+const IGS=[['checkC','تم','var(--gold-hi)',['done']],['next','قادم','#9fb3ad',['next']]];
 add(2,'التكاملات','ثلاث عشرة نقطة تكامل… <em>وأين وصلت كل واحدة</em>',`<div class="rdw"><div class="rdb">${[0,1,2].map(i=>`<i class="rdk"></i>`).join('')}</div>
  <div class="rdcols two">${IGS.map(g=>{const it=INTEG.map((x,i)=>[x,i]).filter(z=>g[3].includes(z[0][1]));return `<div class="rdc ${g[3][0]}" style="--k:${g[2]}"><span class="rdm pop">${ic(ST_I[g[3][0]],'currentColor',2,g[0]=='prog'?'rot':'')}</span><i class="rdpost"></i><div class="rdh pop"><b>${g[1]}</b><i>${it.length}</i></div><div class="rdl">${it.map(z=>`<div class="rpl rise"><span class="rpi">${ic(IG_I[z[1]],'currentColor',1.8)}</span><b>${z[0][0]}</b>${z[0][1]=='add'?'<small>أُضيف</small>':''}</div>`).join('')}</div></div>`}).join('')}
  <div class="rdp"><span class="rdpc pop"><b>المنصة</b><b>الموحّدة</b></span><div class="rdn pop"><b data-n="13">0</b><span>نقطة تكامل</span></div></div></div></div>`,
@@ -2185,16 +2185,16 @@ function openApp(id,origin){if(busy||modal||appBusy)return;const a=APPS.find(x=>
       .to(drop,{y:0,duration:.42,ease:'power2.in'},.1)
       .to(drop,{scaleX:.9,scaleY:1.3,duration:.3,ease:'power2.in'},.2)
       /* it lands */
-      .to(drop,{scaleX:1.34,scaleY:.74,duration:.09,ease:'power2.out'},.52)
-      .to(drop,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.4)'},.61)
+      .to(drop,{scaleX:1.42,scaleY:.68,duration:.09,ease:'power2.out'},.52)
+      .to(drop,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.35)'},.61)
       /* and grows to fill the screen, still clear glass */
-      .to(drop,{width:1600,height:900,borderRadius:34,duration:.62,ease:'back.out(1.15)'},.7)
+      .to(drop,{width:1600,duration:1.05,ease:'elastic.out(1,.58)'},.7).to(drop,{height:900,duration:1.1,ease:'elastic.out(1,.62)'},.72).to(drop,{borderRadius:34,duration:.4,ease:'power2.out'},.7)
       .to(dglyph,{scale:5,opacity:0,duration:.4,ease:'power2.out'},.72)
       .to(world,{scale:.94,opacity:0,duration:.4,ease:'power2.in'},.7)
       .add(()=>{pillFor(a);island(false)},.5)
       /* then the page comes up through the glass */
-      .fromTo(appEl,{opacity:0,scale:.975},{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'},1.22)
-      .to(drop,{opacity:0,duration:.3,ease:'power1.out'},1.42)}
+      .fromTo(appEl,{opacity:0},{opacity:1,duration:.3,ease:'power1.out'},1.12).fromTo(appEl,{scale:.94},{scale:1,duration:.9,ease:'elastic.out(1,.5)'},1.12)
+      .to(drop,{opacity:0,duration:.3,ease:'power1.out'},1.5)}
   $('#close').focus()}
 function closeApp(){if(!live||appBusy)return;const btn=liveBtn,a=APPS.find(x=>x.id===live);
   if(still){world.style.visibility='';appEl.style.display='none';live=null;pillFor(null);island(false,true);return}
@@ -2202,21 +2202,21 @@ function closeApp(){if(!live||appBusy)return;const btn=liveBtn,a=APPS.find(x=>x.
   gsap.killTweensOf([appEl,drop,dglyph,scr,world]);dglyph.innerHTML=a.i?ic(a.i,'currentColor',1.7):'';
   gsap.set(drop,{display:'grid',opacity:0,xPercent:-50,yPercent:-50,x:0,y:0,width:1600,height:900,borderRadius:34,scaleX:1,scaleY:1});gsap.set(dglyph,{opacity:0,scale:5});
   if(hot)gsap.set(hot,{opacity:0});
-  const done=()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot){gsap.fromTo(hot,{opacity:1,scale:1.35},{scale:1,duration:.6,ease:'elastic.out(1,.4)'})}
+  const done=()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot){gsap.fromTo(hot,{opacity:1,scale:1.5},{scale:1,duration:.8,ease:'elastic.out(1.1,.32)'})}
     if(bar){clearTimeout(islT);islT=setTimeout(()=>{if(islOpen&&!islIn&&!live)island(false,true)},1300)}else if(btn.isConnected)btn.focus()};
   const tl=gsap.timeline()
     /* the page sinks back into clear glass */
     .to(drop,{opacity:1,duration:.14},0).to(appEl,{opacity:0,scale:.975,duration:.2,ease:'power1.in'},.04)
     .add(()=>{appEl.style.display='none';gsap.set(appEl,{scale:1});pillFor(null);if(bar)island(true)},.24)
     /* the glass gathers into the app's icon in the middle of the screen */
-    .to(drop,{width:50,height:50,borderRadius:25,duration:.5,ease:'power3.inOut'},.2)
+    .to(drop,{width:50,height:50,duration:.75,ease:'elastic.out(1,.7)'},.2).to(drop,{borderRadius:25,duration:.3,ease:'power2.out'},.2)
     .to(dglyph,{scale:1,opacity:1,duration:.4,ease:'power2.out'},.3)
     .to(world,{scale:1,opacity:1,duration:.5,ease:'power2.out'},.3)
-    .to(drop,{scaleX:1.2,scaleY:1.2,duration:.14,ease:'power2.out'},.7).to(drop,{scaleX:1,scaleY:1,duration:.3,ease:'elastic.out(1,.45)'},.84)
+    .to(drop,{scaleX:1.25,scaleY:1.25,duration:.14,ease:'power2.out'},.86).to(drop,{scaleX:1,scaleY:1,duration:.34,ease:'elastic.out(1,.4)'},1)
     /* and the icon goes back up to its place among the others */
     .add(()=>{const c=centreOf(hot||btn);gsap.timeline({onComplete:done})
       .to(drop,{x:c.x,duration:.4,ease:'power1.inOut'},0).to(drop,{y:c.y,duration:.4,ease:'power2.in'},0)
-      .to(drop,{scaleX:.9,scaleY:1.28,duration:.3,ease:'power2.in'},.05)},1.2)}
+      .to(drop,{scaleX:.9,scaleY:1.28,duration:.3,ease:'power2.in'},.05)},1.34)}
 $('#close').addEventListener('click',closeApp);
 $('#appsw').addEventListener('click',()=>{if(!live)return;const a=APPS.find(x=>x.id===live);amode[a.id]=(amode[a.id]||'u')==='u'?'m':'u';showApp(a)});
 $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(a&&a.u)window.open(a.u,'_blank','noopener')});
