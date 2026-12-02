@@ -761,6 +761,10 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .rlnav button svg{width:18px;height:18px}
 .rlnav button:hover{background:rgba(255,255,255,.14);scale:1.1}
 .rlnav button.on{background:#e3c64a;color:#1a1a12}
+
+/* v75 · the app icon that travels between the bar and the screen: clear glass, never white */
+#appdrop{position:absolute;left:50%;top:50%;z-index:62;display:none;place-items:center;pointer-events:none;color:#f3f1e8;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1.2px rgba(255,255,255,.22),0 30px 70px -24px rgba(0,0,0,.7);will-change:transform,width,height}
+#appdrop i{display:grid;place-items:center;width:30px;height:30px}#appdrop i svg{width:30px;height:30px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
@@ -2162,38 +2166,57 @@ const DROP_X=44/1600,DROP_Y=44/900,appS={p:0};
 /* outline: p=0 a round drop (the box is squeezed to a circle by its scale), p=1 the screen's corners */
 const appR=p=>`${(800*(1-p)+34*p).toFixed(1)}px / ${(450*(1-p)+34*p).toFixed(1)}px`;
 const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k-800,y:(r.top+r.height/2-s.top)*k-450}};
-function openApp(id,origin){if(busy||modal)return;const a=APPS.find(x=>x.id===id);
-  if(live){if(live===id)return;live=id;showApp(a);pillFor(a);island(false);if(!still){gsap.fromTo(scr,{'--sheen':1},{'--sheen':0,duration:.5,ease:'power2.out'});gsap.fromTo(appEl,{scale:.97},{scale:1,duration:.6,ease:'elastic.out(1,.55)',overwrite:true})}return}
-  const btn=origin||$(`.app[data-id="${id}"]`);live=id;liveBtn=btn;showApp(a);appEl.style.display='block';
-  if(still){gsap.set(appEl,{x:0,y:0,scaleX:1,scaleY:1,opacity:1});appEl.style.borderRadius='';world.style.visibility='hidden';pillFor(a);island(false)}
-  else{const c=centreOf(btn),hot=$(".aico",btn)||btn;
-    gsap.killTweensOf([appEl,appS,scr,world]);gsap.set(appEl,{opacity:0,scale:1,transformOrigin:'50% 50%',x:c.x,y:c.y,scaleX:DROP_X,scaleY:DROP_Y});appS.p=0;appEl.style.borderRadius=appR(0);gsap.set(scr,{'--sheen':1});
-    gsap.timeline()
-      .to(hot,{scale:1.22,filter:'brightness(1.7)',duration:.1,ease:'power2.out'},0).to(hot,{scale:1,filter:'brightness(1)',duration:.3},.1)
-      .set(appEl,{opacity:1},.08)
-      /* the drop falls to the centre, stretched along its path */
-      .to(appEl,{x:0,y:0,duration:.3,ease:'power2.in'},.08)
-      .to(appEl,{scaleY:DROP_Y*1.5,scaleX:DROP_X*.85,duration:.3,ease:'power2.in'},.08)
-      /* it lands and spreads over the screen, bouncing */
-      .to(appEl,{scaleX:1,duration:.95,ease:'elastic.out(1,.6)'},.38)
-      .to(appEl,{scaleY:1,duration:.9,ease:'elastic.out(1,.65)'},.4)
-      .to(appS,{p:1,duration:.34,ease:'power2.in',onUpdate:()=>appEl.style.borderRadius=appR(appS.p)},.4)
-      .to(scr,{'--sheen':0,duration:.4,ease:'power2.out'},.62)
-      .to(world,{scale:.94,opacity:0,duration:.35,ease:'power2.in'},.36)
-      .add(()=>{pillFor(a);island(false)},.1)}
+/* v75 · the app's own icon leaves the bar, falls to the middle of the screen, lands, and grows into the app as clear glass; closing runs it backwards and puts the icon back in the bar */
+const drop=document.createElement('div');drop.id='appdrop';drop.innerHTML='<i></i>';stage.appendChild(drop);const dglyph=drop.firstChild;let appBusy=false;
+const hotOf=btn=>$('.aico',btn);
+function openApp(id,origin){if(busy||modal||appBusy)return;const a=APPS.find(x=>x.id===id);
+  if(live){if(live===id)return;live=id;showApp(a);pillFor(a);island(false);if(!still){gsap.fromTo(scr,{opacity:0},{opacity:1,duration:.45,ease:'power2.out'});gsap.fromTo(appEl,{scale:.97},{scale:1,duration:.6,ease:'elastic.out(1,.55)',overwrite:true})}return}
+  const btn=origin||$(`.app[data-id="${id}"]`);live=id;liveBtn=btn;showApp(a);appEl.style.display='block';appEl.style.borderRadius='';gsap.set(scr,{'--sheen':0,opacity:1});
+  if(still){gsap.set(appEl,{x:0,y:0,scale:1,scaleX:1,scaleY:1,opacity:1});world.style.visibility='hidden';pillFor(a);island(false)}
+  else{const inBar=btn.classList.contains('app')&&islOpen,hot=inBar?hotOf(btn):null,c=centreOf(hot||btn);appBusy=true;
+    gsap.killTweensOf([appEl,drop,dglyph,scr,world]);gsap.set(appEl,{opacity:0,x:0,y:0,scale:1,scaleX:1,scaleY:1});
+    dglyph.innerHTML=a.i?ic(a.i,'currentColor',1.7):'';
+    gsap.set(drop,{display:'grid',opacity:1,xPercent:-50,yPercent:-50,x:c.x,y:c.y,width:50,height:50,borderRadius:25,scaleX:1,scaleY:1});gsap.set(dglyph,{opacity:1,scale:1});
+    if(hot)gsap.set(hot,{opacity:0});
+    gsap.timeline({onComplete:()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot)gsap.set(hot,{opacity:1})}})
+      /* the icon lifts a little, then falls to the middle of the screen */
+      .to(drop,{scaleX:1.18,scaleY:1.18,duration:.12,ease:'power2.out'},0)
+      .to(drop,{x:0,duration:.42,ease:'power1.inOut'},.1)
+      .to(drop,{y:0,duration:.42,ease:'power2.in'},.1)
+      .to(drop,{scaleX:.9,scaleY:1.3,duration:.3,ease:'power2.in'},.2)
+      /* it lands */
+      .to(drop,{scaleX:1.34,scaleY:.74,duration:.09,ease:'power2.out'},.52)
+      .to(drop,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.4)'},.61)
+      /* and grows to fill the screen, still clear glass */
+      .to(drop,{width:1600,height:900,borderRadius:34,duration:.62,ease:'back.out(1.15)'},.7)
+      .to(dglyph,{scale:5,opacity:0,duration:.4,ease:'power2.out'},.72)
+      .to(world,{scale:.94,opacity:0,duration:.4,ease:'power2.in'},.7)
+      .add(()=>{pillFor(a);island(false)},.5)
+      /* then the page comes up through the glass */
+      .fromTo(appEl,{opacity:0,scale:.975},{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'},1.22)
+      .to(drop,{opacity:0,duration:.3,ease:'power1.out'},1.42)}
   $('#close').focus()}
-function closeApp(){if(!live)return;const btn=liveBtn;
-  const end=()=>{appEl.style.display='none';appEl.style.borderRadius='';gsap.set(appEl,{x:0,y:0});live=null;pillFor(null);island(false,true);if(btn.isConnected&&!btn.classList.contains('app'))btn.focus()};
-  if(still){world.style.visibility='';end();return}
-  const c=centreOf(btn);gsap.killTweensOf([appEl,appS,scr,world]);appS.p=1;
-  gsap.timeline()
-    .to(scr,{'--sheen':1,duration:.12},0)
-    /* the app gathers back into a drop at the centre, which then returns to where it came from */
-    .to(appEl,{scaleX:DROP_X,scaleY:DROP_Y,duration:.3,ease:'power3.in'},.03)
-    .to(appS,{p:0,duration:.26,ease:'power1.out',onUpdate:()=>appEl.style.borderRadius=appR(appS.p)},.03)
-    .to(appEl,{x:c.x,y:c.y,scaleY:DROP_Y*1.4,duration:.22,ease:'power2.in'},.33)
-    .to(appEl,{opacity:0,duration:.04},.53).add(end,.56)
-    .to(world,{scale:1,opacity:1,duration:.5,ease:'power2.out'},.14)}
+function closeApp(){if(!live||appBusy)return;const btn=liveBtn,a=APPS.find(x=>x.id===live);
+  if(still){world.style.visibility='';appEl.style.display='none';live=null;pillFor(null);island(false,true);return}
+  const bar=btn.classList.contains('app'),hot=bar?hotOf(btn):null;appBusy=true;live=null;
+  gsap.killTweensOf([appEl,drop,dglyph,scr,world]);dglyph.innerHTML=a.i?ic(a.i,'currentColor',1.7):'';
+  gsap.set(drop,{display:'grid',opacity:0,xPercent:-50,yPercent:-50,x:0,y:0,width:1600,height:900,borderRadius:34,scaleX:1,scaleY:1});gsap.set(dglyph,{opacity:0,scale:5});
+  if(hot)gsap.set(hot,{opacity:0});
+  const done=()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot){gsap.fromTo(hot,{opacity:1,scale:1.35},{scale:1,duration:.6,ease:'elastic.out(1,.4)'})}
+    if(bar){clearTimeout(islT);islT=setTimeout(()=>{if(islOpen&&!islIn&&!live)island(false,true)},1300)}else if(btn.isConnected)btn.focus()};
+  const tl=gsap.timeline()
+    /* the page sinks back into clear glass */
+    .to(drop,{opacity:1,duration:.14},0).to(appEl,{opacity:0,scale:.975,duration:.2,ease:'power1.in'},.04)
+    .add(()=>{appEl.style.display='none';gsap.set(appEl,{scale:1});pillFor(null);if(bar)island(true)},.24)
+    /* the glass gathers into the app's icon in the middle of the screen */
+    .to(drop,{width:50,height:50,borderRadius:25,duration:.5,ease:'power3.inOut'},.2)
+    .to(dglyph,{scale:1,opacity:1,duration:.4,ease:'power2.out'},.3)
+    .to(world,{scale:1,opacity:1,duration:.5,ease:'power2.out'},.3)
+    .to(drop,{scaleX:1.2,scaleY:1.2,duration:.14,ease:'power2.out'},.7).to(drop,{scaleX:1,scaleY:1,duration:.3,ease:'elastic.out(1,.45)'},.84)
+    /* and the icon goes back up to its place among the others */
+    .add(()=>{const c=centreOf(hot||btn);gsap.timeline({onComplete:done})
+      .to(drop,{x:c.x,duration:.4,ease:'power1.inOut'},0).to(drop,{y:c.y,duration:.4,ease:'power2.in'},0)
+      .to(drop,{scaleX:.9,scaleY:1.28,duration:.3,ease:'power2.in'},.05)},1.2)}
 $('#close').addEventListener('click',closeApp);
 $('#appsw').addEventListener('click',()=>{if(!live)return;const a=APPS.find(x=>x.id===live);amode[a.id]=(amode[a.id]||'u')==='u'?'m':'u';showApp(a)});
 $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(a&&a.u)window.open(a.u,'_blank','noopener')});
