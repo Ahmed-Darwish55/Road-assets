@@ -1014,6 +1014,18 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 #islpanel .psh{box-shadow:0 30px 50px -30px rgba(0,0,0,.45)}
 /* v112 */
 .igok{fill:#4D7F71;stroke:var(--bgs);stroke-width:3}.igokc{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* v113 · occasion themes that really re-dress the board: the header band, an occasion chip, and the accent colour */
+.bdt{position:relative;gap:12px}.bdt b{margin-inline-start:auto}
+.bdocc{display:none;align-items:center;gap:7px;font-style:normal;font-size:14px;font-weight:700;padding:3px 12px 3px 10px;border-radius:99px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);white-space:nowrap}.bdocc u{text-decoration:none}
+.bdocc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:none}
+.bdC[data-th="nd"] .bdocc,.bdC[data-th="hj"] .bdocc{display:inline-flex}.bdC[data-th="nd"] .o-nd,.bdC[data-th="hj"] .o-hj{display:block}
+.bdC[data-th="nd"] .bdt,.bdC[data-th="hj"] .bdt{padding-bottom:26px}
+.bdC[data-th="nd"] .bdt::after,.bdC[data-th="hj"] .bdt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background-repeat:repeat-x;background-position:center}
+.bdC[data-th="nd"] .bdt{background:linear-gradient(180deg,#0a7f43,#006C35)}.bdC[data-th="nd"] .bdt::after{background-color:#00542a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Cg fill='none' stroke='white' stroke-opacity='.75' stroke-width='1.6'%3E%3Cpath d='M0 9l6-6 6 6-6 6zM12 9l6-6 6 6-6 6zM24 9l6-6 6 6-6 6zM36 9l6-6 6 6-6 6z'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='.85'%3E%3Cpath d='M6 6.500l2.500 2.500-2.500 2.500-2.500-2.500zM30 6.500l2.500 2.500-2.500 2.500-2.500-2.500z'/%3E%3C/g%3E%3Cg fill='%23E3C64A'%3E%3Cpath d='M18 6.500l2.500 2.500-2.500 2.500-2.500-2.500zM42 6.500l2.500 2.500-2.500 2.500-2.500-2.500z'/%3E%3C/g%3E%3C/svg%3E")}
+.bdC[data-th="hj"] .bdt{background:linear-gradient(180deg,#1d1d1b,#0c0c0b);color:#f1e3b0}.bdC[data-th="hj"] .bdt::after{background-color:#151513;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cg fill='none' stroke='%23E3C64A' stroke-opacity='.9' stroke-width='1.1'%3E%3Cpath d='M9 2l2.050 4.950L16 9l-4.950 2.050L9 16l-2.050-4.950L2 9l4.950-2.050zM4.050 4.050h9.900v9.900h-9.900z'/%3E%3Cpath d='M27 2l2.050 4.950L34 9l-4.950 2.050L27 16l-2.050-4.950L20 9l4.950-2.050zM22.050 4.050h9.900v9.900h-9.900z'/%3E%3C/g%3E%3C/svg%3E");border-top:1px solid #C9A227}
+.bdC[data-th="hj"] .bdocc{background:rgba(201,162,39,.16);box-shadow:inset 0 0 0 1px rgba(201,162,39,.6)}
+.bdC[data-th="nd"]{border-color:rgba(0,108,53,.7)}.bdC[data-th="hj"]{border-color:rgba(201,162,39,.6)}
 </style>
 </head>
 <body>
@@ -2380,9 +2392,9 @@ add(7,'ما بعد التطبيق','ليست تطبيقًا فقط… بل <em>�
  <div class="bdS">
   <div class="bds" data-i="0"><b>01</b><div><p>لوحة متخذ القرار تُركَّب من مكوّنات جاهزة</p><div class="bdpal">${BLD.map((x,i)=>`<span class="bdc" data-k="${i}">${ic(x[0])}${x[1]}</span>`).join('')}</div></div></div>
   <div class="bds" data-i="1"><b>02</b><div><p>والمعادلات المرورية تتغيّر دون برمجة</p><div class="bdfx"><i>${ic('fx')}</i><span class="tk">A</span><u>×</u><span class="tk sw"><em class="o">B</em><em class="n">C</em></span><u>÷</u><span class="tk">D</span></div></div></div>
-  <div class="bds" data-i="2"><b>03</b><div><p>والمظهر يتبدّل بحسب المناسبة</p><div class="sw" id="themes">${[['#4D7F71','الافتراضي',1],['#B99C16','اليوم الوطني',0],['#4E738A','موسم الحج',0]].map(t=>`<button data-c="${t[0]}" aria-pressed="${!!t[2]}"><i style="background:${t[0]}"></i>${t[1]}</button>`).join('')}</div></div></div>
+  <div class="bds" data-i="2"><b>03</b><div><p>والمظهر يتبدّل بحسب المناسبة</p><div class="sw" id="themes">${[['#4D7F71','الافتراضي',1,'def'],['#006C35','اليوم الوطني',0,'nd'],['#C9A227','موسم الحج',0,'hj']].map(t=>`<button data-c="${t[0]}" data-k="${t[3]}" data-n="${t[1]}" aria-pressed="${!!t[2]}"><i style="background:${t[0]}"></i>${t[1]}</button>`).join('')}</div></div></div>
  </div>
- <div class="bdC" id="canvas"><div class="bdt"><span><i></i><i></i><i></i></span><b>لوحة تنفيذية</b></div>
+ <div class="bdC" id="canvas"><div class="bdt"><span><i></i><i></i><i></i></span><em class="bdocc"><svg class="o-nd" viewBox="0 0 24 24"><path d="M12 22V11M12 11C12 7 9 5 5 5c1 4 3 6 7 6zM12 11c0-4 3-6 7-6-1 4-3 6-7 6zM12 9C11 5 12 3 12 2c1 1 2 3 0 7zM6 13c2-2 4-2 6-1M18 13c-2-2-4-2-6-1"/></svg><svg class="o-hj" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v10l-8 4-8-4zM4 8l8 4 8-4M12 12v10M4 11.500l8 4 8-4"/></svg><u id="bdOcc"></u></em><b>لوحة تنفيذية</b></div>
   <div class="bdg">
    <div class="bdw w0" data-k="0"><svg viewBox="-6 -6 ${MAPD.w+12} ${MAPD.h+12}" preserveAspectRatio="xMidYMid meet"><path class="bm-r" d="${MAPD.regions.join('')}"/><path class="bm-b" d="${MAPD.border}"/><g id="bmR"></g></svg></div>
    <div class="bdw w1" data-k="1"><svg viewBox="0 0 200 130"><path class="bg-t" d="M30 110A70 70 0 0 1 170 110"/><path class="bg-v" id="bgV" pathLength="1" d="M30 110A70 70 0 0 1 170 110"/><g id="bgN"><path d="M100 110L100 52" class="bg-n"/></g><circle cx="100" cy="110" r="7" class="bg-c"/></svg></div>
@@ -2394,7 +2406,7 @@ add(7,'ما بعد التطبيق','ليست تطبيقًا فقط… بل <em>�
  (tl,sc)=>{const q=x=>$$(x,sc),wrap=$('.bd',sc),gh=$('#bdgh',sc),cur=$('#bdcur',sc),cv=$('#canvas',sc),ths=q('#themes button'),steps=q('.bds'),ws=q('.bdw'),bbs=q('.bb'),C=MAPD.cities;
   if(!sc.dataset.b){sc.dataset.b=1;const rg=$('#bmR',sc);ROADS.forEach((r,i)=>el('path',{class:'bm-rt'+(i==4?' on':''),d:smooth(MAPD.routes[r[0]].map(n=>C[n]))},rg));
    $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)theme_(b)},false)}
-  const theme_=b=>{ths.forEach(x=>x.setAttribute('aria-pressed',x===b));cv.style.setProperty('--tc',b.dataset.c)};theme_(ths[0]);
+  const theme_=b=>{ths.forEach(x=>x.setAttribute('aria-pressed',x===b));cv.style.setProperty('--tc',b.dataset.c);cv.dataset.th=b.dataset.k;$('#bdOcc',sc).textContent=b.dataset.k==='def'?'':b.dataset.n;if(!still&&b.dataset.k!=='def')gsap.fromTo($('.bdocc',sc),{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.2)'})};theme_(ths[0]);
   const step=i=>steps.forEach((s,k)=>{s.classList.toggle('lit',k===i);s.classList.toggle('done',k<i)});step(-1);
   const H1=[.55,.8,.4,.95,.6,.72,.5],H2=[.8,.5,.95,.45,.85,.6,.9],bars=H=>gsap.to(bbs,{scaleY:i=>H[i],transformOrigin:'50% 100%',duration:.8,ease:'elastic.out(1,.6)',stagger:.04}),
    gauge=(v,d=1)=>{gsap.to('#bgV',{strokeDashoffset:1-v,duration:d,ease:'power3.out'});gsap.to('#bgN',{rotation:-90+180*v,svgOrigin:'100 110',duration:d,ease:'elastic.out(1,.6)'})};
