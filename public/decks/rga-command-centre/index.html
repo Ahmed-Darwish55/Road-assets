@@ -781,6 +781,11 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 :root[data-theme="light"] .mdr-d circle{fill:#fff}:root[data-theme="light"] .mdr-l,:root[data-theme="light"] .mdr-pd{stroke:#fff;fill:#fff}:root[data-theme="light"] .mdr-l{fill:none}
 @keyframes mdrspin{to{transform:rotate(360deg)}}@keyframes mdrdraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.mdr-o{animation:none}.mdr-a{animation:none;stroke-dashoffset:0}}
+
+/* v82 · liquid layer under the notch */
+#islgoo{position:absolute;left:0;top:0;width:100%;height:190px;z-index:59;pointer-events:none;filter:url(#gooF)}
+#islgoo i{position:absolute;left:50%;background:#000;display:block}
+#islgoo .gn{top:12px;height:38px;width:132px;border-radius:19px}#islgoo .gd{top:31px;border-radius:15px}
 </style>
 </head>
 <body>
@@ -2012,51 +2017,57 @@ pill.innerHTML=GLYPH+'<i></i>';gsap.set(dock,{xPercent:-50,...ISL.idle});gsap.se
 DAPPS.forEach(a=>{const b=document.createElement('button');b.className='app';b.dataset.id=a.id;b.setAttribute('aria-label',a.n);b.innerHTML=`<i class="aico">${ic(a.i,'currentColor',1.7)}</i><span>${a.n}</span>`;b.addEventListener('click',()=>live===a.id?island(false):openApp(a.id),false);islapps.appendChild(b)});
 const dbtns=$$('.app',panel);let islOpen=false,islT=0,islTl=null;
 const inIsland=t=>dock.contains(t)||panel.contains(t);
-const neck=document.createElement('i');neck.id='islneck';stage.appendChild(neck);gsap.set(neck,{xPercent:-50,opacity:0});
+/* the liquid layer: two black shapes under a blur-and-threshold filter, so they join like jelly when close */
+const GD=30,GY=72,goo=document.createElement('div');goo.id='islgoo';goo.innerHTML='<svg width="0" height="0" style="position:absolute"><filter id="gooF" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="12"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 30 -14"/></filter></svg><i class="gn"></i><i class="gd"></i>';stage.appendChild(goo);
+const gnotch=goo.querySelector('.gn'),gdrop=goo.querySelector('.gd'),neck=gdrop;gsap.set([gnotch,gdrop],{xPercent:-50});gsap.set(gdrop,{yPercent:-50});gsap.set(gnotch,{transformOrigin:'50% 0%'});gsap.set(goo,{opacity:0});
 function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTweensOf(bul);bul.a=0;const was=islOpen;islOpen=open;panel.classList.toggle('open',open);pill.setAttribute('aria-expanded',open);
   const rest=live?ISL.live:ISL.idle;
   if(still){gsap.set(dock,{...rest,opacity:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(panel,open?{width:PAN.w,height:PAN.h,borderRadius:PAN.h/2,y:0,opacity:1}:{opacity:0});gsap.set(dbtns,{opacity:open?1:0});outline();islReady=open;return}
-  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg,neck]);gsap.killTweensOf(dbtns);
+  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg,gdrop,gnotch,goo]);gsap.killTweensOf(dbtns);
   if(open){
-    /* v80 · the notch stays where it is. A drop swells under it, hangs by a thinning neck, breaks off, falls and spreads into the panel */
-    const w0=+gsap.getProperty(dock,'width');
+    /* v82 · jelly: the drop is pulled out of the notch as one liquid body, the bridge between them thins and snaps, then the drop falls and spreads */
+    const w0=+gsap.getProperty(dock,'width'),prim=panel.querySelector('.prim');
     gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});
-    gsap.set(panel,{width:w0*.7,height:ISL.idle.height*.8,borderRadius:ISL.idle.height/2,y:FALL+2,opacity:1,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});
-    gsap.set(neck,{opacity:1,width:w0*.62,height:0});const prim=panel.querySelector('.prim');gsap.set(prim,{opacity:0});
-    islTl=gsap.timeline().to(prim,{opacity:1,duration:.25},.34)
-      /* the notch sags as the drop gathers under it */
-      .to(dock,{scaleY:1.22,scaleX:1.04,duration:.14,ease:'power2.out'},0)
-      .to(panel,{y:FALL+20,duration:.16,ease:'power1.in'},0)
-      /* the drop pulls away; the neck between them thins */
-      .to(panel,{y:FALL+58,duration:.16,ease:'power2.in'},.16)
-      .to(neck,{height:54,width:7,duration:.2,ease:'power2.in'},.1)
-      .set(neck,{opacity:0},.3)
-      /* it breaks: the notch springs back, the drop falls, turning to glass */
-      .to(dock,{scaleY:1,scaleX:1,duration:.55,ease:'elastic.out(1.1,.35)'},.3)
-      .to(panel,{y:0,duration:.14,ease:'power1.in'},.32)
-      .to(panel,{scaleX:.88,scaleY:1.4,duration:.14,ease:'power2.in'},.32)
-      .to(pbg,{backgroundColor:BG.glass,duration:.3},.24)
-      .to(panel,{scaleX:1.14,scaleY:.72,duration:.07,ease:'power1.out'},.46)
-      /* it lands and spreads into the panel, bouncing */
-      .to(panel,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.45)'},.53)
-      .to(panel,{width:PAN.w,duration:.75,ease:'elastic.out(1,.5)'},.5)
-      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.7,ease:'elastic.out(1,.55)'},.52)
-      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.6)
-      .add(()=>{islReady=true},.95)}
+    gsap.set(goo,{opacity:1});gsap.set(gnotch,{width:w0,scaleY:1,scaleX:1});gsap.set(gdrop,{opacity:1,y:0,width:w0*.66,height:GD,scaleX:1,scaleY:1});
+    gsap.set(panel,{opacity:0,width:w0*.66,height:GD,borderRadius:GD/2,y:FALL+GY,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});gsap.set(prim,{opacity:0});
+    islTl=gsap.timeline()
+      /* the notch sags and the drop is drawn out of it, still joined */
+      .to([dock,gnotch],{scaleY:1.16,scaleX:1.03,duration:.2,ease:'power2.out'},0)
+      .to(gdrop,{y:GY,duration:.5,ease:'sine.in'},0)
+      .to(gdrop,{scaleX:.86,scaleY:1.18,duration:.3,ease:'power1.in'},.1)
+      /* the bridge snaps: the notch springs back, the drop is free */
+      .to([dock,gnotch],{scaleY:1,scaleX:1,duration:.6,ease:'elastic.out(1.2,.3)'},.42)
+      .set(gdrop,{opacity:0},.5).set(panel,{opacity:1,scaleX:.86,scaleY:1.18},.5)
+      .to(panel,{y:0,duration:.14,ease:'power1.in'},.5)
+      .to(panel,{scaleX:.84,scaleY:1.4,duration:.14,ease:'power1.in'},.5)
+      .to(pbg,{backgroundColor:BG.glass,duration:.26},.5).to(prim,{opacity:1,duration:.25},.56)
+      .set(goo,{opacity:0},.9)
+      .to(panel,{scaleX:1.16,scaleY:.7,duration:.07,ease:'power1.out'},.64)
+      /* it lands and spreads into the panel, wobbling */
+      .to(panel,{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1.1,.4)'},.71)
+      .to(panel,{width:PAN.w,duration:.8,ease:'elastic.out(1,.48)'},.68)
+      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.75,ease:'elastic.out(1,.52)'},.7)
+      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.78)
+      .add(()=>{islReady=true},1.1)}
   else{
-    const tl=islTl=gsap.timeline();gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});gsap.set(neck,{opacity:0});
+    const tl=islTl=gsap.timeline();gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});
     tl.to(dock,{...rest,duration:.55,ease:'elastic.out(1,.6)'},0);
     if(was){
-      /* backwards: the panel gathers into a drop, rises and is taken back into the notch */
+      /* backwards: the panel gathers into a drop, rises, touches the notch and is drawn back into it */
+      gsap.set(goo,{opacity:1});gsap.set(gnotch,{width:rest.width,scaleX:1,scaleY:1});gsap.set(gdrop,{opacity:0,y:GY,width:rest.width*.66,height:GD,scaleX:.9,scaleY:1.2});
       tl.to(dbtns,{opacity:0,filter:'blur(8px)',scale:.4,duration:.14,ease:'power2.in'},0)
-        .to(panel,{width:rest.width*.7,height:rest.height*.8,borderRadius:rest.height/2,duration:.26,ease:'power3.in'},.04)
-        .to(pbg,{backgroundColor:BG.black,duration:.3},.14)
-        .to(panel,{y:FALL+2,duration:.2,ease:'power2.in'},.3)
-        .to(panel,{scaleX:.9,scaleY:1.4,duration:.2,ease:'power2.in'},.3)
-        .set(panel,{opacity:0,scaleX:1,scaleY:1},.5)}
-    else gsap.set(panel,{opacity:0});
-    /* the notch takes it in with a squash and lights up for a moment */
-    if(was||flash){const t=was?.5:0;tl.fromTo(dock,{scaleX:1.12,scaleY:1.3},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.42)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
+        .to(panel,{width:rest.width*.66,height:GD,borderRadius:GD/2,duration:.26,ease:'power3.in'},.04)
+        .to(pbg,{backgroundColor:BG.black,duration:.24},.1)
+        .to(panel,{y:FALL+GY,duration:.18,ease:'power2.out'},.3)
+        .to(panel,{scaleX:.9,scaleY:1.2,duration:.18,ease:'power1.out'},.3)
+        .set(panel,{opacity:0,scaleX:1,scaleY:1},.48).set(gdrop,{opacity:1},.48)
+        .to(gdrop,{y:0,duration:.34,ease:'power2.in'},.48)
+        .to(gdrop,{scaleX:1,scaleY:1,duration:.3},.5)
+        .to([dock,gnotch],{scaleY:1.14,duration:.16,ease:'power1.out'},.56)
+        .set(goo,{opacity:0},.84)}
+    else{gsap.set(panel,{opacity:0});gsap.set(goo,{opacity:0})}
+    /* the notch takes it in with a wobble and lights up for a moment */
+    if(was||flash){const t=was?.8:0;tl.fromTo(dock,{scaleX:1.1,scaleY:1.26},{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.36)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
 pill.addEventListener('click',()=>island(!islOpen),false);
 /* the panel closes once the pointer has been on it and left; the notch is under the pointer when it opens, so leaving the notch does not count */
 let islReady=false,islIn=false;
