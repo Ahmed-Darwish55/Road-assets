@@ -1072,6 +1072,11 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .h-hj svg{position:absolute;left:84px;bottom:0;width:240px;height:40px}.h-hj svg path{fill:#fff;stroke:#1b8354;stroke-width:1.5;stroke-linejoin:round}
 .h-hj u{position:absolute;left:18px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#1b8354;box-shadow:0 8px 18px -6px rgba(0,0,0,.4);text-decoration:none}
 .h-hj u::after{content:"";position:absolute;inset:14px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+/* v121 · closer to the template: the National Day pattern is full-height columns behind a #074d31 → transparent layer; accents use the token colours as they are (no brightening) */
+.h-nd{background:#074d31}.h-nd em{inset:0;width:auto;height:auto;padding:0;gap:0;align-items:stretch;opacity:1;z-index:0;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(90,186,28,.55) 6px 34px,transparent 34px 40px),repeating-linear-gradient(0deg,transparent 0 10px,#074d31 10px 14px)}
+.h-nd em i{display:none}.h-nd::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#074d31 38%,rgba(7,77,49,0));z-index:1}
+.h-nd b,.h-nd span{position:relative;z-index:2}
+.bdC[data-th="nd"] .bb,.bdC[data-th="nd"] .bg-v,.bdC[data-th="nd"] .bt-d,.bdC[data-th="nd"] .bm-rt.on,.bdC[data-th="hj"] .bb,.bdC[data-th="hj"] .bg-v,.bdC[data-th="hj"] .bt-d,.bdC[data-th="hj"] .bm-rt.on{filter:none}
 </style>
 </head>
 <body>
