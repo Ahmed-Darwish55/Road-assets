@@ -987,6 +987,12 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .islbg{background:#000!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 10px 14px -8px rgba(255,255,255,.2),0 12px 30px -10px rgba(0,0,0,.7);overflow:hidden}
 .islbg::before{content:"";position:absolute;left:8%;right:8%;top:1px;height:46%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none}
 .islbg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 120% at 50% 130%,rgba(120,170,155,.22),transparent 70%);pointer-events:none}
+/* v103 · counter panel in liquid glass */
+#cntp{background:linear-gradient(180deg,rgba(70,82,78,.62),rgba(40,50,47,.56));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 14px 18px -12px rgba(255,255,255,.16),0 26px 54px -18px rgba(0,0,0,.65)}
+:root[data-theme="light"] #cntp{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(232,240,236,.56));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(28,42,38,.14),0 26px 54px -18px rgba(0,0,0,.3)}
+#cntp>i{background:rgba(var(--ink-rgb),.2)}
+.cps button{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+:root[data-theme="light"] .cps button{border-color:rgba(28,42,38,.25)}
 </style>
 </head>
 <body>
@@ -2725,7 +2731,7 @@ $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(
 {const cnt=$('#cnt'),ring=$('#cringv'),P=document.createElement('div');P.id='cntp';
  P.innerHTML=`<div class="cpr"><span>الشريحة</span><div class="cps"><button data-a="s-" aria-label="أقل">−</button><b id="cpS">01</b><button data-a="s+" aria-label="أكثر">+</button></div><button class="cpgo" data-a="go">انتقال</button></div><i></i><div class="cpr"><span>ثوانٍ لكل شريحة</span><div class="cps"><button data-a="t-" aria-label="أقل">−</button><b id="cpT">يدوي</b><button data-a="t+" aria-label="أكثر">+</button></div></div>`;stage.appendChild(P);
  const G=document.createElement('div');G.id='cntgoo';G.innerHTML='<i class="a"></i><i class="b"></i>';stage.appendChild(G);const ga=G.firstChild,gb=G.lastChild;
- let open=false,pick=0,secs=0,tw=null,tl=null;const PW=330,PH=132,DY=78,f2=n=>String(n).padStart(2,'0');
+ let open=false,pick=0,secs=0,tw=null,tl=null;const PW=330,PH=132,DY=100,f2=n=>String(n).padStart(2,'0');
  const flip=(el,v)=>{if(el.textContent===v)return;if(still){el.textContent=v;return}gsap.timeline().to(el,{rotationX:90,duration:.1,ease:'power2.in',transformPerspective:300}).add(()=>el.textContent=v).fromTo(el,{rotationX:-90},{rotationX:0,duration:.3,ease:'back.out(2.4)'})};
  const show=()=>{flip($('#cpS'),f2(pick+1));flip($('#cpT'),secs?String(secs):'يدوي')};
  const box=()=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=cnt.getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k,y:(r.top+r.height/2-s.top)*k,w:r.width*k,h:r.height*k}};
