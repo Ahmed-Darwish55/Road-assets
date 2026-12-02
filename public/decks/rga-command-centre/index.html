@@ -1047,10 +1047,19 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .bddec{display:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:34px}.bdC[data-th="hj"] .bddec{display:block}
 .bddec path{fill:#f4f1e6;stroke:#C9A227;stroke-width:1}.bddec .f{fill:none;stroke:#C9A227;stroke-width:1.4}.bddec .d{fill:#1a1a17;stroke:none}
 .bdC[data-th="hj"] .bdt{border-bottom:2px solid #C9A227}
+
+/* v119 · device frame that fills the window */
+#dev{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:var(--stage);border-radius:calc(var(--sc,1)*34px);
+  box-shadow:0 0 0 calc(var(--sc,1)*17px) #0a0c0b,0 0 0 calc(var(--sc,1)*18.5px) #3b413e,0 0 0 calc(var(--sc,1)*21px) #050606,0 60px 90px -24px rgba(0,0,0,.55),0 20px 40px -10px rgba(0,0,0,.35)}
+#dev::before{content:"";position:absolute;right:-6%;top:-20%;width:calc(var(--sc,1)*760px);height:calc(var(--sc,1)*520px);opacity:.06;background:repeating-linear-gradient(115deg,var(--ink) 0 calc(var(--sc,1)*26px),transparent calc(var(--sc,1)*26px) calc(var(--sc,1)*84px));transform:skewX(-12deg);pointer-events:none}
+#dev::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none;z-index:90}
+#devroad{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sc,1)*74px);background:#1b2522;border-top:calc(var(--sc,1)*3px) solid #B99C16;box-sizing:border-box}
+#devroad::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--sc,1)*20px);height:calc(var(--sc,1)*4px);opacity:.55;background:repeating-linear-gradient(90deg,#f3f1e8 0 calc(var(--sc,1)*46px),transparent calc(var(--sc,1)*46px) calc(var(--sc,1)*86px))}
+#stage{background:none!important;box-shadow:none!important;border-radius:0!important}#stage::before,#stage::after{display:none!important}
 </style>
 </head>
 <body>
-<div id="fit"><div id="stage">
+<div id="fit"><div id="dev"><i id="devroad"></i><div id="stage">
 <div id="world">
   <div class="top">
     <div class="mark"><div class="rga"><i class="rgalogo" role="img" aria-label="الهيئة العامة للطرق · Roads General Authority"></i><span>المنصة الموحدة لإدارة وتشغيل الطرق</span></div><div class="madar" aria-label="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div></div>
@@ -1273,7 +1282,7 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 
 </div>
 </div></div>
-</div></div>
+</div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 (function(){
@@ -1284,7 +1293,9 @@ const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.
 const stage=$('#stage');
 /* the stage is a tablet screen: leave room around it for the bezel */
 addEventListener('fullscreenchange',()=>fit());
-function fit(){const fs=!!document.fullscreenElement,k=Math.min(innerWidth/(fs?1646:1664),innerHeight/(fs?946:964));stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
+function fit(){/* v119 · the tablet fills the window, leaving a margin on every side; the 1600×900 stage sits centred inside it and the tablet's own background and road run on to its edges */
+  const fs=!!document.fullscreenElement,m=fs?.035:.05,W=innerWidth*(1-2*m),Hm=innerHeight*(1-2*m),k=Math.min(Hm/900,W/1600),H=900*k,dev=document.getElementById('dev');
+  dev.style.width=W+'px';dev.style.height=H+'px';stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
 addEventListener('resize',fit);fit();
 
 /* ================= icons ================= */
