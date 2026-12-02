@@ -293,8 +293,6 @@ kbd{display:inline-grid;place-items:center;min-width:38px;height:34px;border:1px
 /* dock + app */
 #dock{position:absolute;left:50%;top:12px;width:132px;height:38px;z-index:60;border-radius:19px}
 .islbg{position:absolute;inset:0;border-radius:inherit;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 30px -10px rgba(0,0,0,.6);transition:box-shadow .3s}
-#dock.open .islbg{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 26px 60px -18px rgba(0,0,0,.75)}
-#dock.open .islbg::after{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(140deg,rgba(255,255,255,.14),transparent 32%,transparent 72%,rgba(255,255,255,.07));pointer-events:none}
 .islpill{position:absolute;inset:0;border-radius:inherit;display:flex;align-items:center;justify-content:space-between;padding:0 13px;color:#f3f1e8;direction:ltr}
 .islpill svg{width:19px;height:19px}
 .islpill.on svg{color:var(--gold)}
@@ -304,15 +302,23 @@ kbd{display:inline-grid;place-items:center;min-width:38px;height:34px;border:1px
 .islpill u b:nth-child(1){height:7px}.islpill u b:nth-child(2){height:15px;animation-delay:-.3s}.islpill u b:nth-child(3){height:10px;animation-delay:-.6s}.islpill u b:nth-child(4){height:13px;animation-delay:-.15s}
 @keyframes isleq{50%{transform:scaleY(.35)}}
 @media (prefers-reduced-motion:reduce){.islpill u b{animation:none}}
-#dock.open .islpill{pointer-events:none}
-.islapps{position:absolute;left:50%;top:50%;width:590px;margin:-50px 0 0 -295px;display:flex;justify-content:space-between;pointer-events:none;direction:rtl}
-#dock.open .islapps{pointer-events:auto}
-.app{width:114px;display:flex;flex-direction:column;align-items:center;gap:7px;color:#f3f1e8;transition:scale .28s cubic-bezier(.3,1.7,.5,1)}
-.app svg{box-sizing:content-box;width:30px;height:30px;padding:14px;border-radius:19px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.06);transition:background .2s}
-.app span{font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;color:rgba(243,241,232,.82)}
-.app:hover{scale:1.1}.app:hover svg{background:rgba(255,255,255,.24)}
-.app:active{scale:.9}
-.app.live svg{background:var(--gold);color:#1a1a12}
+#islpanel{position:absolute;left:50%;top:118px;z-index:61;pointer-events:none}
+#islpanel.open{pointer-events:auto}
+#islpanel .psh{position:absolute;inset:0;border-radius:inherit;box-shadow:0 26px 60px -18px rgba(0,0,0,.75)}
+#islpanel .pbg{position:absolute;inset:0;border-radius:inherit;background:rgba(58,58,62,.6);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
+#islpanel .prim{position:absolute;left:0;top:-16px;width:100%;height:calc(100% + 32px);overflow:visible;pointer-events:none}
+#islpanel .prim .rim{fill:url(#primg);stroke:rgba(255,255,255,.24);stroke-width:1.2}
+#islpanel .prim .swell{fill:rgba(66,70,70,.78)}
+.islapps{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:12px;direction:rtl}
+.app{width:58px;height:58px;position:relative;color:#fff;transition:scale .22s cubic-bezier(.2,.9,.3,1.3),translate .22s cubic-bezier(.2,.9,.3,1.3)}
+/* icons sit straight on the glass, as in Apple's glass bars; only the one under the pointer (or the open one) gets a glass bubble */
+.app .aico{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,0);box-shadow:inset 0 1px 0 rgba(255,255,255,0),0 0 0 0 rgba(255,255,255,0);transition:background .22s,box-shadow .22s}
+.app .aico svg{width:30px;height:30px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.app:hover .aico,.app:focus-visible .aico{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1.5px rgba(255,255,255,.34),0 12px 22px -8px rgba(0,0,0,.55)}
+.app:active .aico{background:rgba(255,255,255,.36)}
+.app.live .aico{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 0 rgba(255,255,255,0);color:var(--gold-hi)}
+.app span{position:absolute;top:calc(100% + 30px);left:50%;transform:translate(-50%,-6px);white-space:nowrap;font-size:14px;font-weight:600;color:#fff;padding:7px 14px;border-radius:14px;background:rgba(58,58,62,.72);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.1),0 12px 26px -10px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .18s,transform .3s cubic-bezier(.3,1.7,.5,1)}
+.app:hover span,.app:focus-visible span{opacity:1;transform:translate(-50%,0)}
 #app{position:absolute;inset:0;z-index:50;display:none;will-change:transform;border-radius:34px;overflow:hidden}
 #app .scr{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#fff;--sheen:0}
 #app .scr::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:var(--sheen);background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(225,236,231,.5) 45%,rgba(255,255,255,.72));-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
@@ -336,7 +342,7 @@ kbd{display:inline-grid;place-items:center;min-width:38px;height:34px;border:1px
 #road .post text{fill:#a9b5b0}#road .post.on text{fill:#e3c64a}
 #app header{color:#f3f1e8;background:#14231f}#app header button{border-color:rgba(243,241,232,.2)}
 .modal .cap,.modal .x{color:#f3f1e8}.modal .x{background:#14231f;border-color:rgba(243,241,232,.2)}
-.app.live svg{color:#1a1a12}
+.app.live .aico svg{color:var(--gold-hi)}
 :root[data-theme="light"] .shield{border-color:#fff}
 :root[data-theme="light"] .board{border-color:#fff;box-shadow:0 10px 30px -14px rgba(28,42,38,.5)}
 .shield,.board{color:#fff}
@@ -726,6 +732,7 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #app header #close:active,#app header #appnew:active{scale:.9}
 /* v56: centre the stage in any viewport, including ones smaller than 1600×900 */
 #fit{display:block}#stage{position:absolute;left:50%;top:50%;margin:-450px 0 0 -800px}
+#dock.away{pointer-events:none}
 </style>
 </head>
 <body>
@@ -1792,27 +1799,87 @@ S.forEach((s,i)=>{const d=document.createElement('section');d.className='scene'+
   d.innerHTML=s.raw||`<div class="eyebrow" data-in><span class="chn">0${s.ch+1} · ${CHAPTERS[s.ch]}</span>${s.eyebrow!==CHAPTERS[s.ch]?`<span class="chs">${s.eyebrow}</span>`:''}</div><h2 data-in>${s.h}</h2><div class="body">${s.html}</div>`;world.insertBefore(d,roadEl)});
 const N=S.length;$('#tot').textContent=N;
 
-/* dock: a Dynamic Island at the top of the screen — a black pill that springs open into the systems */
-const dock=$('#dock'),pill=$('.islpill',dock),islapps=$('.islapps',dock),DAPPS=APPS.filter(a=>!a.hid);
+/* dock: a Dynamic Island at the top of the screen. Opening follows the iOS 26 glass menu:
+   the control swells, a drop leaves it and falls to the centre of where the panel will be, then the drop spreads into the panel with a bounce. */
+const dock=$('#dock'),islbg=$('.islbg',dock),pill=$('.islpill',dock),DAPPS=APPS.filter(a=>!a.hid);
+const panel=document.createElement('div');panel.id='islpanel';panel.innerHTML='<i class="psh"></i><i class="pbg"></i><svg class="prim" aria-hidden="true"><defs><linearGradient id="primg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".09"/></linearGradient></defs><path class="swell" fill-rule="evenodd"/><path class="rim"/></svg><div class="islapps"></div>';dock.after(panel);
+const pbg=$('.pbg',panel),prim=$('.prim .rim',panel),pfill=$('.prim .swell',panel),islapps=$('.islapps',panel);dock.querySelector('.islapps')?.remove();
 const GLYPH='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.4"/></svg>';
-const ISL={idle:{width:132,height:38,borderRadius:19},live:{width:176,height:38,borderRadius:19},open:{width:640,height:132,borderRadius:48}};
-pill.innerHTML=GLYPH+'<i></i>';gsap.set(dock,{xPercent:-50});
-DAPPS.forEach(a=>{const b=document.createElement('button');b.className='app';b.dataset.id=a.id;b.setAttribute('aria-label',a.n);b.innerHTML=ic(a.i,'currentColor',1.7)+`<span>${a.n}</span>`;b.addEventListener('click',()=>live===a.id?island(false):openApp(a.id),false);islapps.appendChild(b)});
-const dbtns=$$('.app',dock);let islOpen=false,islT=0;
-function island(open){clearTimeout(islT);islOpen=open;dock.classList.toggle('open',open);pill.setAttribute('aria-expanded',open);
-  const box=open?ISL.open:live?ISL.live:ISL.idle;
-  if(still){gsap.set(dock,box);gsap.set(dbtns,{opacity:open?1:0,scale:open?1:.3,filter:'none'});gsap.set(pill,{opacity:open?0:1,scale:1});return}
-  gsap.to(dock,{...box,duration:open?.95:.6,ease:open?'elastic.out(1,.62)':'elastic.out(1,.8)',overwrite:true});
-  gsap.to(dbtns,{opacity:open?1:0,scale:open?1:.3,filter:open?'blur(0px)':'blur(8px)',duration:open?.5:.16,stagger:open?.045:0,delay:open?.07:0,ease:open?'back.out(2.2)':'power2.in',overwrite:true});
-  gsap.to(pill,{opacity:open?0:1,scale:open?.5:1,filter:open?'blur(6px)':'blur(0px)',duration:open?.18:.4,delay:open?0:.18,ease:open?'power2.in':'back.out(2)',overwrite:true})}
-gsap.set(dbtns,{opacity:0,scale:.3,filter:'blur(8px)'});
-pill.addEventListener('click',()=>island(true),false);
-dock.addEventListener('mouseleave',()=>{if(islOpen)islT=setTimeout(()=>island(false),350)},false);
-dock.addEventListener('mouseenter',()=>clearTimeout(islT),false);
-addEventListener('pointerdown',e=>{if(islOpen&&!dock.contains(e.target))island(false)},false);
+const ISL={idle:{width:132,height:38},live:{width:176,height:38}},DROP=26,PAN={w:28+DAPPS.length*58+(DAPPS.length-1)*12,h:86},FALL=-(118-31);
+const BG={black:'rgba(0,0,0,1)',glass:'rgba(58,58,62,.6)',hot:'rgba(96,96,102,1)'};
+pill.innerHTML=GLYPH+'<i></i>';gsap.set(dock,{xPercent:-50,...ISL.idle});gsap.set(panel,{xPercent:-50,yPercent:-50,...ISL.idle,borderRadius:ISL.idle.height/2,y:FALL,opacity:0});
+DAPPS.forEach(a=>{const b=document.createElement('button');b.className='app';b.dataset.id=a.id;b.setAttribute('aria-label',a.n);b.innerHTML=`<i class="aico">${ic(a.i,'currentColor',1.7)}</i><span>${a.n}</span>`;b.addEventListener('click',()=>live===a.id?island(false):openApp(a.id),false);islapps.appendChild(b)});
+const dbtns=$$('.app',panel);let islOpen=false,islT=0,islTl=null;
+const inIsland=t=>dock.contains(t)||panel.contains(t);
+function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTweensOf(bul);bul.a=0;const was=islOpen;islOpen=open;panel.classList.toggle('open',open);dock.classList.toggle('away',open);pill.setAttribute('aria-expanded',open);
+  const rest=live?ISL.live:ISL.idle;
+  if(still){gsap.set(dock,{...rest,opacity:open?0:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(panel,open?{width:PAN.w,height:PAN.h,borderRadius:PAN.h/2,y:0,opacity:1}:{opacity:0});gsap.set(dbtns,{opacity:open?1:0});outline();islReady=open;return}
+  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg]);gsap.killTweensOf(dbtns);
+  if(open){
+    /* the notch itself comes down: the panel starts as an exact copy of it, in its place, and takes over from it */
+    gsap.set(panel,{width:+gsap.getProperty(dock,'width'),height:ISL.idle.height,borderRadius:ISL.idle.height/2,y:FALL,opacity:0,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});
+    islTl=gsap.timeline()
+      /* it swells and lights up */
+      .to(dock,{scale:1.12,duration:.1,ease:'power2.out'},0).to(islbg,{backgroundColor:BG.hot,duration:.1},0)
+      .to(pill,{opacity:0,duration:.08},.03)
+      .set(panel,{opacity:1},.1).set(dock,{opacity:0,scale:1},.1).set(islbg,{backgroundColor:BG.black},.1)
+      /* it falls, stretched by its speed, turning to glass on the way */
+      .to(panel,{y:0,duration:.26,ease:'power2.in'},.1)
+      .fromTo(panel,{scaleX:1.12,scaleY:1.12},{scaleX:.9,scaleY:1.45,duration:.18,ease:'power2.in'},.1)
+      .to(panel,{scaleX:1.14,scaleY:.72,duration:.08,ease:'power1.out'},.28)
+      .fromTo(pbg,{backgroundColor:BG.hot},{backgroundColor:BG.glass,duration:.3},.1)
+      /* it lands and spreads into the panel, bouncing */
+      .to(panel,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.45)'},.36)
+      .to(panel,{width:PAN.w,duration:.75,ease:'elastic.out(1,.5)'},.36)
+      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.7,ease:'elastic.out(1,.55)'},.38)
+      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.46)
+      .add(()=>{islReady=true},.8)}
+  else{
+    const tl=islTl=gsap.timeline();
+    if(was){gsap.set(dock,{...rest,opacity:0,scale:1});gsap.set(pill,{opacity:0});
+      /* the same motion backwards: the panel gathers into the notch's shape, rises to its place and becomes the notch again */
+      tl.to(dbtns,{opacity:0,filter:'blur(8px)',scale:.4,duration:.14,ease:'power2.in'},0)
+        .to(panel,{width:rest.width,height:rest.height,borderRadius:rest.height/2,duration:.26,ease:'power3.in'},.04)
+        .to(pbg,{backgroundColor:BG.black,duration:.3},.14)
+        .to(panel,{y:FALL,duration:.2,ease:'power2.in'},.3)
+        .to(panel,{scaleX:.9,scaleY:1.4,duration:.2,ease:'power2.in'},.3)
+        .set(panel,{opacity:0,scaleX:1,scaleY:1},.5).set(dock,{opacity:1},.5)
+        .to(pill,{opacity:1,duration:.2},.5)}
+    else{gsap.set(panel,{opacity:0});gsap.set(dock,{opacity:1});gsap.set(pill,{opacity:1});tl.to(dock,{...rest,duration:.5,ease:'elastic.out(1,.7)'},0)}
+    /* it lands back with a squash and lights up for a moment */
+    if(was||flash){const t=was?.5:0;tl.fromTo(dock,{scaleX:1.16,scaleY:.8},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.42)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
+pill.addEventListener('click',()=>island(!islOpen),false);
+/* the panel closes once the pointer has been on it and left; the notch is under the pointer when it opens, so leaving the notch does not count */
+let islReady=false,islIn=false;
+panel.addEventListener('mouseleave',e=>{if(islOpen&&islIn&&!inIsland(e.relatedTarget))islT=setTimeout(()=>island(false),450)},false);panel.addEventListener('mouseenter',()=>{clearTimeout(islT);if(islReady)islIn=true},false);panel.addEventListener('mousemove',()=>{if(islReady)islIn=true},false);
+addEventListener('pointerdown',e=>{if(islOpen&&!inIsland(e.target))island(false)},false);
+/* the panel's outline: a capsule that swells above and below wherever the pointer is, and springs back when it leaves.
+   The outline is drawn every frame from the panel's current size, so it also follows the drop as it spreads. */
+const PADY=16,bul={a:0,x:PAN.w/2,tx:PAN.w/2};let outKey='';
+function outline(){if(+gsap.getProperty(panel,'opacity')===0)return;
+  const w=+gsap.getProperty(panel,'width'),h=+gsap.getProperty(panel,'height'),r=Math.min(w,h)/2,a=bul.a;bul.x+=(bul.tx-bul.x)*.22;
+  const key=w.toFixed(1)+'|'+h.toFixed(1)+'|'+a.toFixed(2)+'|'+bul.x.toFixed(1);if(key===outKey)return;outKey=key;
+  const g=x=>a*Math.exp(-((x-bul.x)**2)/(2*52*52));let top='',bot='';
+  if(Math.abs(a)>.05&&w>2*r+12)for(let x=r;x<=w-r;x+=6){top+=`L${x.toFixed(1)} ${(PADY-g(x)).toFixed(2)}`;bot=`L${x.toFixed(1)} ${(PADY+h+g(x)).toFixed(2)}`+bot}
+  const d=`M${r} ${PADY}${top}L${w-r} ${PADY}A${r} ${r} 0 0 1 ${w-r} ${PADY+h}${bot}L${r} ${PADY+h}A${r} ${r} 0 0 1 ${r} ${PADY}Z`;
+  /* the glass itself is the plain capsule; only the thin swell outside it is painted here (even-odd: outline minus capsule) */
+  const cap=`M${r} ${PADY}L${w-r} ${PADY}A${r} ${r} 0 0 1 ${w-r} ${PADY+h}L${r} ${PADY+h}A${r} ${r} 0 0 1 ${r} ${PADY}Z`;
+  pfill.setAttribute('d',d+cap);prim.setAttribute('d',d)}
+gsap.ticker.add(outline);
+/* hover, as on the map tools of the admin panel: the capsule swells at the pointer and follows it, the icon under it rises and grows
+   with its neighbours following, and everything springs back when the pointer leaves */
+let waveRaf=0,waveX=null;
+const wave=()=>{waveRaf=0;const k=stage.getBoundingClientRect().width/1600;dbtns.forEach(b=>{const r=b.getBoundingClientRect(),d=waveX==null?1e9:Math.abs(waveX-(r.left+r.width/2))/k,m=Math.max(0,1-d/150),e=m*m*(3-2*m);b.style.scale=(1+.26*e).toFixed(3);b.style.translate='0 '+(-5*e).toFixed(1)+'px'})};
+if(!still){
+  let swollen=false;
+  panel.addEventListener('mousemove',e=>{if(!islReady)return;const r=panel.getBoundingClientRect();bul.tx=(e.clientX-r.left)/r.width*PAN.w;
+    if(!swollen){swollen=true;bul.x=bul.tx;gsap.to(bul,{a:10,duration:.4,ease:'back.out(2.4)',overwrite:true})}
+    waveX=e.clientX;if(!waveRaf)waveRaf=requestAnimationFrame(wave)},false);
+  panel.addEventListener('mouseleave',()=>{if(swollen){swollen=false;gsap.to(bul,{a:0,duration:.9,ease:'elastic.out(1,.32)',overwrite:true})}waveX=null;if(!waveRaf)waveRaf=requestAnimationFrame(wave)},false)}
+else outline();
 /* first load: the pill pops in, opens once to show what it holds, then rests */
-if(still)gsap.set(dock,ISL.idle);else{gsap.fromTo(dock,{scale:.2,opacity:0},{scale:1,opacity:1,duration:.8,delay:.5,ease:'elastic.out(1,.55)'});
-  setTimeout(()=>{if(!live&&!islOpen){island(true);islT=setTimeout(()=>{if(!dock.matches(':hover'))island(false)},3200)}},1500)}
+if(!still){gsap.fromTo(dock,{scale:.2,opacity:0},{scale:1,opacity:1,duration:.8,delay:.5,ease:'elastic.out(1,.55)'});
+  setTimeout(()=>{if(!live&&!islOpen){island(true);islT=setTimeout(()=>{if(!dock.matches(':hover')&&!panel.matches(':hover'))island(false)},3200)}},1500)}
 
 /* road */
 const posts=$('#posts'),first=CHAPTERS.map((_,c)=>S.findIndex(s=>s.ch===c)),PX=c=>1500-c*(1400/8),X=i=>{const c=S[i].ch,len=(c<7?first[c+1]:N)-first[c];return PX(c)-((i-first[c])/len)*(1400/8)};
@@ -1893,27 +1960,43 @@ function showApp(a){const live_=a.u&&(amode[a.id]||'u')==='u',key=a.id+(a.tree?'
   const sw=$('#appsw'),nw=$('#appnew');sw.style.display='none';sw.textContent=live_?'عرض النموذج التجريبي':'عرض النظام الفعلي';nw.style.display=live_?'':'none';return f}
 let liveBtn=null;const scr=$('.scr',appEl);
 function pillFor(a){pill.innerHTML=(a&&a.i?ic(a.i,'currentColor',1.7):GLYPH)+(a?'<u><b></b><b></b><b></b><b></b></u>':'<i></i>');pill.classList.toggle('on',!!a);dbtns.forEach(b=>{const on=!!a&&b.dataset.id===a.id;b.classList.toggle('live',on);on?b.setAttribute('aria-pressed','true'):b.removeAttribute('aria-pressed')})}
-/* where the open/close animation grows from: the pressed element's centre, relative to the tablet */
-function originOf(btn){const s=stage.getBoundingClientRect(),k=1600/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return`${(r.left+r.width/2-s.left)*k}px ${(r.top+r.height/2-s.top)*k}px`}
+/* an app opens the same way: a drop leaves its icon, falls to the centre of the screen and spreads into the app with a bounce */
+const DROP_X=44/1600,DROP_Y=44/900,appS={p:0};
+/* outline: p=0 a round drop (the box is squeezed to a circle by its scale), p=1 the screen's corners */
+const appR=p=>`${(800*(1-p)+34*p).toFixed(1)}px / ${(450*(1-p)+34*p).toFixed(1)}px`;
+const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k-800,y:(r.top+r.height/2-s.top)*k-450}};
 function openApp(id,origin){if(busy||modal)return;const a=APPS.find(x=>x.id===id);
-  if(live){if(live===id)return;live=id;showApp(a);pillFor(a);island(false);if(!still){gsap.fromTo(scr,{'--sheen':1},{'--sheen':0,duration:.55,ease:'power2.out'});gsap.fromTo(appEl,{scale:.965},{scale:1,duration:.7,ease:'elastic.out(1,.55)',overwrite:true})}return}
+  if(live){if(live===id)return;live=id;showApp(a);pillFor(a);island(false);if(!still){gsap.fromTo(scr,{'--sheen':1},{'--sheen':0,duration:.5,ease:'power2.out'});gsap.fromTo(appEl,{scale:.97},{scale:1,duration:.6,ease:'elastic.out(1,.55)',overwrite:true})}return}
   const btn=origin||$(`.app[data-id="${id}"]`);live=id;liveBtn=btn;showApp(a);appEl.style.display='block';
-  if(still){gsap.set(appEl,{scale:1,opacity:1});world.style.visibility='hidden'}
-  else{const o=originOf(btn);
-    gsap.fromTo(btn,{scale:.82},{scale:1,duration:.6,ease:'elastic.out(1,.45)'});
-    gsap.fromTo(appEl,{scale:.04,transformOrigin:o},{scale:1,duration:1,ease:'elastic.out(1,.95)',overwrite:true});
-    gsap.fromTo(appEl,{opacity:0},{opacity:1,duration:.22,ease:'power1.out'});
-    gsap.fromTo(scr,{'--sheen':1},{'--sheen':0,duration:.6,delay:.32,ease:'power2.out'});
-    gsap.to(world,{scale:.94,opacity:0,duration:.5,ease:'power2.in'})}
-  pillFor(a);island(false);$('#close').focus()}
+  if(still){gsap.set(appEl,{x:0,y:0,scaleX:1,scaleY:1,opacity:1});appEl.style.borderRadius='';world.style.visibility='hidden';pillFor(a);island(false)}
+  else{const c=centreOf(btn),hot=$(".aico",btn)||btn;
+    gsap.killTweensOf([appEl,appS,scr,world]);gsap.set(appEl,{opacity:0,scale:1,transformOrigin:'50% 50%',x:c.x,y:c.y,scaleX:DROP_X,scaleY:DROP_Y});appS.p=0;appEl.style.borderRadius=appR(0);gsap.set(scr,{'--sheen':1});
+    gsap.timeline()
+      .to(hot,{scale:1.22,filter:'brightness(1.7)',duration:.1,ease:'power2.out'},0).to(hot,{scale:1,filter:'brightness(1)',duration:.3},.1)
+      .set(appEl,{opacity:1},.08)
+      /* the drop falls to the centre, stretched along its path */
+      .to(appEl,{x:0,y:0,duration:.3,ease:'power2.in'},.08)
+      .to(appEl,{scaleY:DROP_Y*1.5,scaleX:DROP_X*.85,duration:.3,ease:'power2.in'},.08)
+      /* it lands and spreads over the screen, bouncing */
+      .to(appEl,{scaleX:1,duration:.95,ease:'elastic.out(1,.6)'},.38)
+      .to(appEl,{scaleY:1,duration:.9,ease:'elastic.out(1,.65)'},.4)
+      .to(appS,{p:1,duration:.34,ease:'power2.in',onUpdate:()=>appEl.style.borderRadius=appR(appS.p)},.4)
+      .to(scr,{'--sheen':0,duration:.4,ease:'power2.out'},.62)
+      .to(world,{scale:.94,opacity:0,duration:.35,ease:'power2.in'},.36)
+      .add(()=>{pillFor(a);island(false)},.1)}
+  $('#close').focus()}
 function closeApp(){if(!live)return;const btn=liveBtn;
-  const end=()=>{appEl.style.display='none';live=null;pillFor(null);island(false);if(btn.isConnected&&!btn.classList.contains('app'))btn.focus()};
+  const end=()=>{appEl.style.display='none';appEl.style.borderRadius='';gsap.set(appEl,{x:0,y:0});live=null;pillFor(null);island(false,true);if(btn.isConnected&&!btn.classList.contains('app'))btn.focus()};
   if(still){world.style.visibility='';end();return}
-  gsap.to(scr,{'--sheen':1,duration:.22});
-  gsap.to(appEl,{scale:.04,transformOrigin:originOf(btn),duration:.5,ease:'back.in(1.25)',overwrite:true});
-  gsap.to(appEl,{opacity:0,duration:.18,delay:.34,onComplete:end});
-  gsap.to(world,{scale:1,opacity:1,duration:.6,delay:.2,ease:'power2.out'});
-  gsap.fromTo(dock,{scaleX:1,scaleY:1},{scaleX:1.16,scaleY:.9,duration:.14,delay:.46,yoyo:true,repeat:1,ease:'power2.out'})}
+  const c=centreOf(btn);gsap.killTweensOf([appEl,appS,scr,world]);appS.p=1;
+  gsap.timeline()
+    .to(scr,{'--sheen':1,duration:.12},0)
+    /* the app gathers back into a drop at the centre, which then returns to where it came from */
+    .to(appEl,{scaleX:DROP_X,scaleY:DROP_Y,duration:.3,ease:'power3.in'},.03)
+    .to(appS,{p:0,duration:.26,ease:'power1.out',onUpdate:()=>appEl.style.borderRadius=appR(appS.p)},.03)
+    .to(appEl,{x:c.x,y:c.y,scaleY:DROP_Y*1.4,duration:.22,ease:'power2.in'},.33)
+    .to(appEl,{opacity:0,duration:.04},.53).add(end,.56)
+    .to(world,{scale:1,opacity:1,duration:.5,ease:'power2.out'},.14)}
 $('#close').addEventListener('click',closeApp);
 $('#appsw').addEventListener('click',()=>{if(!live)return;const a=APPS.find(x=>x.id===live);amode[a.id]=(amode[a.id]||'u')==='u'?'m':'u';showApp(a)});
 $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(a&&a.u)window.open(a.u,'_blank','noopener')});
