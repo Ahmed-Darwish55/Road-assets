@@ -293,19 +293,20 @@ function Decks({ lang }) {
     <div className="docs">
       <div className="head top"><div><h1>{t.decks}</h1><p>{t.decksLead}</p></div></div>
       {DECKS.length ? (
-        <div className="signs" ref={grid}>
+        <div className="shows" ref={grid}>
           {DECKS.map((d) => (
-            <Link key={d.slug} to={"/presentations/" + d.slug} className="sign">
-              <span className="tab">{t.slides(d.slides)}</span>
-              <span className="plate">
+            <Link key={d.slug} to={"/presentations/" + d.slug} className="show">
+              <span className="shot">
+                {d.thumb ? <img src={d.thumb} alt="" loading="lazy" /> : <span className="noshot" />}
+                <span className="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" /></svg></span>
+                <span className="count">{t.slides(d.slides)}</span>
+              </span>
+              <span className="meta">
                 <b>{d.title[lang]}</b>
                 <span className="alt" lang={other(lang)}>{d.title[other(lang)]}</span>
-                <i className="rule" />
                 <span className="sum">{d.summary[lang]}</span>
-                <span className="row"><span className="mono">/presentations/{d.slug}</span><span className="go"><Arrow /></span></span>
+                <span className="row"><span className="when">{t.updated} {d.updated}</span><span className="go"><Arrow /></span></span>
               </span>
-              <span className="posts" aria-hidden="true"><i /><i /></span>
-              <span className="sr">{t.updated} {d.updated}</span>
             </Link>
           ))}
         </div>

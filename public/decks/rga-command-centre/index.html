@@ -1236,7 +1236,8 @@ const NS='http://www.w3.org/2000/svg';
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const stage=$('#stage');
 /* the stage is a tablet screen: leave room around it for the bezel */
-function fit(){const k=Math.min(innerWidth/1664,innerHeight/964);stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
+addEventListener('fullscreenchange',()=>fit());
+function fit(){const fs=!!document.fullscreenElement,k=Math.min(innerWidth/(fs?1646:1664),innerHeight/(fs?946:964));stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
 addEventListener('resize',fit);fit();
 
 /* ================= icons ================= */
