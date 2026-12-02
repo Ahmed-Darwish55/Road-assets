@@ -876,6 +876,27 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 
 #hjS{height:336px;flex:none;margin:-10px 0 4px}.hjL{top:auto;bottom:96px;left:0}
 #hjS{height:404px;margin:-14px 0 6px;overflow:hidden}.hjL{bottom:108px}
+
+/* v93 · AI console: a clear four-step run over the Kingdom's map */
+.console{gap:14px;padding:20px}.console .q{min-height:68px;line-height:1.6}
+.q mark{color:var(--gold-hi);background:linear-gradient(var(--gold-hi),var(--gold-hi)) right bottom/100% 2px no-repeat;padding-bottom:2px;font-weight:700}
+.aist{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-bottom:14px}
+.aist .stp{border:0;background:none;padding:0 4px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;justify-items:start;text-align:right;color:var(--mute);opacity:.55;transition:opacity .35s,color .35s}
+.aist .stp i{grid-row:1/3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(var(--ink-rgb),.25);transition:all .35s}.aist .stp i svg{width:20px;height:20px}
+.aist .stp b{font-size:13px;font-weight:900;direction:ltr;line-height:1;color:inherit}.aist .stp span{font-size:16.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+.aist .stp.lit{opacity:1;color:var(--ink);background:none}.aist .stp.lit i{background:var(--gold-hi);border-color:var(--gold-hi);color:#1a1a12;box-shadow:0 0 0 6px rgba(227,198,74,.18),0 0 22px rgba(227,198,74,.5)}.aist .stp.lit b{color:var(--gold-hi)}
+.aist .stp.done{opacity:1;color:var(--ink)}.aist .stp.done i{border-color:var(--gold-hi);color:var(--gold-hi)}
+.aibar{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(var(--ink-rgb),.1);overflow:hidden;text-decoration:none}.aibar u{display:block;height:100%;background:var(--gold-hi);transform-origin:100% 50%;text-decoration:none}
+.res{background:radial-gradient(120% 120% at 50% 40%,rgba(77,127,113,.14),rgba(var(--ink-rgb),.02));min-height:230px}
+.air{fill:rgba(var(--ink-rgb),.045);stroke:rgba(var(--ink-rgb),.2);stroke-width:.7;stroke-linejoin:round;transition:fill .6s}.air.sel.on{fill:rgba(77,127,113,.34)}
+.aibor{fill:none;stroke:var(--gold-hi);stroke-opacity:.55;stroke-width:1.1;stroke-linejoin:round}
+.airsel{fill:none;stroke:var(--gold-hi);stroke-width:1.8;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(227,198,74,.7))}
+.airt{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.aidot{fill:#f3f1e8}:root[data-theme="light"] .aidot{fill:#35594f}
+.aih{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}.aihg{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.38;filter:blur(3px)}
+.h0{stroke:#d9584a}.h1{stroke:#e8963c}.h2{stroke:#e3c64a}
+.aib circle{fill:#101815;stroke-width:2}.aib text{font:900 11px Cairo,sans-serif;fill:#fff}.aib.h0 circle{stroke:#d9584a}.aib.h1 circle{stroke:#e8963c}.aib.h2 circle{stroke:#e3c64a}
+.res{position:relative}.res #aimap{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
 </style>
 </head>
 <body>
@@ -2161,11 +2182,48 @@ add(7,'قادم','الحج والعمرة… و<em>المركز في يد الم
 /* 25 AI */
 add(7,'الذكاء الاصطناعي','ليس محادثة… بل <em>ذكاء تشغيلي</em>',`<div class="ai"><div><div class="vs"><div class="card pop">${hb('chat','محادثة عادية')}<p>تسأل، فتحصل على نص.</p></div><div class="card op pop">${hb('spark','ذكاء تشغيلي')}<p>يفهم السؤال، يصل إلى بيانات المركز، يحلّل مكانيًا، ويعرض النتيجة على الخريطة مع تقرير.</p></div></div>
  <div class="pledge pop"><span class="pli">${ic('lock')}</span>كل ما تمّ وما سيتمّ يجري <span>داخل مركز التحكم</span><br>دون اعتماد على أي جهة خارجية · <span>والملكية للهيئة</span></div></div>
- <div class="console pop"><div class="q" id="q"></div><div class="steps">${[['chat','فهم السؤال'],['db','الوصول للبيانات'],['search','التحليل'],['map','إظهار النتيجة']].map(x=>`<div class="stp">${ic(x[0])}<span>${x[1]}</span></div>`).join('')}</div><div class="res"><svg viewBox="0 0 600 170" id="net" aria-hidden="true">${['M20 140 C120 110 180 50 300 60 S480 110 580 30','M40 30 C140 60 220 140 330 130 S500 50 590 140','M300 5 L300 165','M120 10 C160 80 150 120 200 165'].map(d=>`<path class="fade" d="${d}" fill="none" stroke="#4D7F71" stroke-width="3" stroke-linecap="round"/>`).join('')}${[['M150 98 C190 72 230 58 290 60','#A8483D'],['M330 130 C400 130 450 100 500 80','#B99C16'],['M300 80 L300 140','var(--gold-hi)']].map(h=>`<path class="hot" d="${h[0]}" fill="none" stroke="${h[1]}" stroke-width="7" stroke-linecap="round"/>`).join('')}</svg></div></div></div>`,
- (tl,sc)=>{const q=$('#q');q.textContent='';$$('.stp',sc).forEach(s=>s.classList.remove('lit'));gsap.set('.hot',{opacity:0});
-  tl.add(()=>{let i=0;clearInterval(typer);typer=setInterval(()=>{q.textContent=AIQ.slice(0,++i);if(i>=AIQ.length)clearInterval(typer)},still?0:38)},1);
-  $$('.stp',sc).forEach((s,i)=>tl.add(()=>s.classList.add('lit'),3.6+i*.7));tl.to('.hot',{opacity:1,duration:.5,stagger:.25},6.2);
-  tl.add(()=>loop('.hot',{strokeWidth:11,duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.2}),7)});
+ <div class="console pop"><div class="q" id="q"></div>
+  <div class="aist">${[['chat','فهم السؤال'],['db','الوصول للبيانات'],['search','التحليل'],['map','إظهار النتيجة']].map((x,i)=>`<div class="stp" data-i="${i}"><i>${ic(x[0])}</i><b>0${i+1}</b><span>${x[1]}</span></div>`).join('')}<u class="aibar"><u></u></u></div>
+  <div class="res"><svg id="aimap" viewBox="-6 -6 ${MAPD.w+12} ${MAPD.h+12}" aria-hidden="true"></svg></div></div></div>`,
+ (tl,sc)=>{const q=$('#q'),g=$('#aimap',sc),RG=12,KEYS=['الأعلى في الحوادث','فترة محددة','منطقة معيّنة'],C=MAPD.cities,stp=$$('.stp',sc),bar=$('.aibar u',sc);
+  if(!g.dataset.b){g.dataset.b=1;
+   const df=el('defs',{},g),cp=el('clipPath',{id:'aiclip'},df);el('path',{d:MAPD.regions[RG]},cp);
+   const lg=el('linearGradient',{id:'aiscan',x1:0,y1:0,x2:1,y2:0},df);[[0,0],[.8,.0],[1,.55]].forEach(q=>el('stop',{offset:q[0],'stop-color':'#8fe0c6','stop-opacity':q[1]},lg));
+   const gr=el('g',{id:'aireg'},g);MAPD.regions.forEach((d,k)=>el('path',{d,class:'air'+(k==RG?' sel':'')},gr));el('path',{d:MAPD.border,class:'aibor'},g);
+   const rr=el('g',{id:'airts'},g),ps=ROADS.map(r=>el('path',{class:'airt',d:smooth(MAPD.routes[r[0]].map(n=>C[n]))},rr));
+   const reg=$('.air.sel',g),inside=ps.map(p=>{const L=p.getTotalLength(),pts=[];for(let k=0;k<=60;k++){const pt=p.getPointAtLength(L*k/60);if(reg.isPointInFill(new DOMPoint(pt.x,pt.y)))pts.push(pt)}return pts});
+   const span=pts=>pts.length<2?0:Math.hypot(pts[pts.length-1].x-pts[0].x,pts[pts.length-1].y-pts[0].y),top=inside.map((pts,i)=>[span(pts),i]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]);
+   const cl=el('g',{'clip-path':'url(#aiclip)'},g);el('rect',{id:'aisw',x:200,y:150,width:70,height:300,fill:'url(#aiscan)'},cl);
+   const dg=el('g',{id:'aidots'},cl);let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+   inside.forEach((pts,i)=>pts.forEach((pt,k)=>{const n=top.includes(i)?(k%2?3:2):(k%3?0:1);for(let j=0;j<n;j++)el('circle',{class:'aidot',cx:(pt.x+(rnd()-.5)*9).toFixed(1),cy:(pt.y+(rnd()-.5)*9).toFixed(1),r:1.5},dg)}));
+   const hg=el('g',{'clip-path':'url(#aiclip)'},g),bg=el('g',{id:'aibad'},g);
+   top.forEach((i,k)=>{el('path',{class:'aihg h'+k,d:ps[i].getAttribute('d')},hg);el('path',{class:'aih h'+k,d:ps[i].getAttribute('d')},hg);const m=inside[i][Math.floor(inside[i].length*[.5,.3,.7][k])],b=el('g',{class:'aib h'+k,transform:`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`},bg);el('circle',{r:9.5},b);const t=el('text',{y:4,'text-anchor':'middle'},b);t.textContent=k+1});
+   el('path',{d:MAPD.regions[RG],class:'airsel'},g)}
+  q.innerHTML='';stp.forEach(s=>s.classList.remove('lit','done'));const hs=$$('.aih',g),hgs=$$('.aihg',g);
+  hs.concat(hgs).forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L,opacity:0})});
+  const VB={x:-6,y:-6,w:MAPD.w+12,h:MAPD.h+12},setVB=()=>g.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`);setVB();
+  gsap.set('#aidots .aidot,.aib',{opacity:0,scale:0,transformOrigin:'50% 50%'});gsap.set('#aisw',{opacity:0,attr:{x:190}});gsap.set('.airsel',{opacity:0});gsap.set(bar,{scaleX:0});$('.air.sel',g).classList.remove('on');
+  const step=i=>{stp.forEach((s,k)=>{s.classList.toggle('lit',k===i);s.classList.toggle('done',k<i)});gsap.to(bar,{scaleX:(i+.5)/4,duration:.6,ease:'power2.out'})};
+  const T0=still?1.2:3.7;
+  tl.add(()=>{let i=0;clearInterval(typer);typer=setInterval(()=>{q.textContent=AIQ.slice(0,++i);if(i>=AIQ.length)clearInterval(typer)},still?0:38)},1)
+    /* 1 · it understands the question: the three things it must resolve light up */
+    .add(()=>{clearInterval(typer);let h=AIQ;KEYS.forEach(k=>h=h.replace(k,`<mark>${k}</mark>`));q.innerHTML=h;step(0);gsap.from($$('mark',q),{backgroundSize:'0% 100%',duration:.5,stagger:.25,ease:'power2.out'})},T0)
+    /* 2 · it reaches the data: the region is found on the Kingdom's map and the view moves to it */
+    .add(()=>{step(1);$('.air.sel',g).classList.add('on')},T0+1.4)
+    .to('.airsel',{opacity:1,duration:.5},T0+1.4)
+    .to(VB,{x:2,y:128,w:640,h:340,duration:1.3,ease:'power3.inOut',onUpdate:setVB},T0+1.6)
+    .to('#aidots .aidot',{opacity:1,scale:1,duration:.3,stagger:{amount:1},ease:'back.out(3)'},T0+2.2)
+    /* 3 · it analyses: a sweep passes over the region */
+    .add(()=>step(2),T0+3.4)
+    .to('#aisw',{opacity:1,duration:.2},T0+3.4).to('#aisw',{attr:{x:440},duration:1.5,ease:'power1.inOut'},T0+3.4).to('#aisw',{opacity:0,duration:.3},T0+4.7)
+    /* 4 · it shows the result: the top roads are drawn on the map, in order */
+    .add(()=>step(3),T0+5)
+    .to('#aidots .aidot',{opacity:.35,duration:.5},T0+5)
+    .set(hs.concat(hgs),{opacity:1},T0+5.1)
+    .to(hs,{strokeDashoffset:0,duration:1,ease:'power2.inOut',stagger:.55},T0+5.1).to(hgs,{strokeDashoffset:0,duration:1,ease:'power2.inOut',stagger:.55},T0+5.1)
+    .to($$('.aib',g),{opacity:1,scale:1,duration:.5,ease:'back.out(3)',stagger:.55},T0+5.7)
+    .add(()=>{stp.forEach(s=>{s.classList.remove('lit');s.classList.add('done')});gsap.to(bar,{scaleX:1,duration:.5})},T0+7.4)
+    .add(()=>loop(hgs,{strokeOpacity:.15,duration:1,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.25}),T0+7.4)});
 let typer;
 
 /* 26 builder */
