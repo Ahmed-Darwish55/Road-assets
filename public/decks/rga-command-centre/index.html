@@ -2181,13 +2181,16 @@ function openApp(id,origin){if(busy||modal||appBusy)return;const a=APPS.find(x=>
     /* v78 · one unbroken spring, as on the iPhone: the icon travels and grows at the same time, no stop on the way */
     const SP='elastic.out(1,.78)';
     gsap.timeline({onComplete:()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot)gsap.set(hot,{opacity:1})}})
-      .to(drop,{x:0,y:0,width:1600,height:900,duration:.95,ease:SP},0)
-      .to(drop,{borderRadius:34,duration:.3,ease:'power2.out'},0)
-      .to(dglyph,{scale:6,opacity:0,duration:.3,ease:'power2.out'},.02)
-      .to(world,{opacity:0,duration:.3,ease:'power1.out'},.05)
-      .fromTo(appEl,{opacity:0},{opacity:1,duration:.24,ease:'power1.out'},.16)
-      .fromTo(appEl,{scale:.9},{scale:1,duration:.8,ease:SP},.14)
-      .to(drop,{opacity:0,duration:.25},.45)
+      /* v79 · it comes down to the middle of the page first, and opens from there, without stopping */
+      .to(drop,{x:0,y:0,duration:.34,ease:'power2.out'},0)
+      .to(drop,{width:86,height:86,borderRadius:43,duration:.2,ease:'power1.in'},0)
+      .to(drop,{width:1600,height:900,duration:.95,ease:SP},.2)
+      .to(drop,{borderRadius:34,duration:.3,ease:'power2.out'},.2)
+      .to(dglyph,{scale:1.6,duration:.2,ease:'power1.in'},0).to(dglyph,{scale:6,opacity:0,duration:.3,ease:'power2.out'},.2)
+      .to(world,{opacity:0,duration:.3,ease:'power1.out'},.2)
+      .fromTo(appEl,{opacity:0},{opacity:1,duration:.24,ease:'power1.out'},.36)
+      .fromTo(appEl,{scale:.9},{scale:1,duration:.8,ease:SP},.34)
+      .to(drop,{opacity:0,duration:.25},.65)
       .add(()=>{pillFor(a);island(false)},.12)}
   $('#close').focus()}
 function closeApp(){if(!live||appBusy)return;const btn=liveBtn,a=APPS.find(x=>x.id===live);
