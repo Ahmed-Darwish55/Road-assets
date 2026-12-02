@@ -998,6 +998,8 @@ html,body{background:#3d6659}
 body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d43 100%)}
 :root[data-theme="light"] body{background:radial-gradient(90% 80% at 50% 38%,#dfe8e3 0%,#b9c9c2 55%,#8ea198 100%)}
 #stage{box-shadow:0 0 0 17px #0a0c0b,0 0 0 18.5px #3b413e,0 0 0 21px #050606,0 60px 90px -24px rgba(0,0,0,.55),0 20px 40px -10px rgba(0,0,0,.35)}
+/* v106 · theme button shows where it takes you: sun in dark mode, moon in light mode */
+#th .sun{display:block}#th .moon{display:none}:root[data-theme="light"] #th .sun{display:none}:root[data-theme="light"] #th .moon{display:block}
 </style>
 </head>
 <body>
@@ -1234,7 +1236,8 @@ const NS='http://www.w3.org/2000/svg';
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const stage=$('#stage');
 /* the stage is a tablet screen: leave room around it for the bezel */
-function fit(){const k=Math.min(innerWidth/1664,innerHeight/964);stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
+addEventListener('fullscreenchange',()=>fit());
+function fit(){const fs=!!document.fullscreenElement,k=Math.min(innerWidth/(fs?1646:1664),innerHeight/(fs?946:964));stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
 addEventListener('resize',fit);fit();
 
 /* ================= icons ================= */
