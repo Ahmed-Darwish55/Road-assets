@@ -9,6 +9,7 @@ export default function island(deck: DeckContext) {
   const { $, $$, N, el, ic, stage, still } = deck;
   const { apps, chapters } = deck.data;
   deck.island = island;
+  deck.loop = loop;
   /* dock: a Dynamic Island at the top of the screen. Opening follows the iOS 26 glass menu:
    the control swells, a drop leaves it and falls to the centre of where the panel will be, then the drop spreads into the panel with a bounce. */
   const dock = $("#dock");
@@ -191,14 +192,19 @@ export default function island(deck: DeckContext) {
       gsap.set(prim, {
         opacity: 0,
       });
+      /* v123 · one unbroken motion: the drop accelerates out of the notch straight to where the bar sits, and the bar starts spreading in the same frame it arrives — nothing waits */
+      const T = 0.34;
+      gsap.set(panel, {
+        y: 0,
+      });
       deck.islTl = gsap
         .timeline()
-        /* the notch sags and the drop is drawn out of it, still joined */ .to(
+        .to(
           [dock, gnotch],
           {
             scaleY: 1.16,
             scaleX: 1.03,
-            duration: 0.2,
+            duration: 0.16,
             ease: "power2.out",
           },
           0,
@@ -206,23 +212,23 @@ export default function island(deck: DeckContext) {
         .to(
           gdrop,
           {
-            y: GY,
-            duration: 0.5,
-            ease: "sine.in",
+            y: -FALL,
+            duration: T,
+            ease: "power2.in",
           },
           0,
         )
         .to(
           gdrop,
           {
-            scaleX: 0.86,
-            scaleY: 1.18,
-            duration: 0.3,
+            scaleX: 0.84,
+            scaleY: 1.3,
+            duration: T,
             ease: "power1.in",
           },
-          0.1,
+          0,
         )
-        /* the bridge snaps: the notch springs back, the drop is free */ .to(
+        /* the bridge snaps while the drop is still falling */ .to(
           [dock, gnotch],
           {
             scaleY: 1,
@@ -230,96 +236,66 @@ export default function island(deck: DeckContext) {
             duration: 0.6,
             ease: "elastic.out(1.2,.3)",
           },
-          0.42,
+          0.2,
         )
         .set(
           gdrop,
           {
             opacity: 0,
           },
-          0.5,
+          T,
         )
         .set(
           panel,
           {
             opacity: 1,
-            scaleX: 0.86,
-            scaleY: 1.18,
-          },
-          0.5,
-        )
-        .to(
-          panel,
-          {
-            y: 0,
-            duration: 0.14,
-            ease: "power1.in",
-          },
-          0.5,
-        )
-        .to(
-          panel,
-          {
             scaleX: 0.84,
-            scaleY: 1.4,
-            duration: 0.14,
-            ease: "power1.in",
+            scaleY: 1.3,
           },
-          0.5,
+          T,
         )
-        .to(
+        .set(
           prim,
           {
             opacity: 1,
-            duration: 0.25,
           },
-          0.56,
-        )
-        .set(
-          goo,
-          {
-            opacity: 0,
-          },
-          0.9,
+          T,
         )
         .to(
-          panel,
-          {
-            scaleX: 1.16,
-            scaleY: 0.7,
-            duration: 0.07,
-            ease: "power1.out",
-          },
-          0.64,
-        )
-        /* it lands and spreads into the panel, wobbling */ .to(
           panel,
           {
             scaleX: 1,
             scaleY: 1,
-            duration: 0.6,
-            ease: "elastic.out(1.1,.4)",
+            duration: 0.55,
+            ease: "elastic.out(1,.5)",
           },
-          0.71,
+          T,
         )
         .to(
           panel,
           {
             width: PAN.w,
-            duration: 0.8,
-            ease: "elastic.out(1,.48)",
+            duration: 0.7,
+            ease: "elastic.out(1,.55)",
           },
-          0.68,
+          T,
         )
         .to(
           panel,
           {
             height: PAN.h,
             borderRadius: PAN.h / 2,
-            duration: 0.75,
-            ease: "elastic.out(1,.52)",
+            duration: 0.6,
+            ease: "elastic.out(1,.6)",
           },
-          0.7,
+          T,
+        )
+        .set(
+          goo,
+          {
+            opacity: 0,
+          },
+          T + 0.2,
         )
         .fromTo(
           dbtns,
@@ -332,18 +308,18 @@ export default function island(deck: DeckContext) {
             opacity: 1,
             filter: "blur(0px)",
             scale: 1,
-            duration: 0.5,
+            duration: 0.45,
             stagger: {
-              each: 0.035,
+              each: 0.03,
               from: "center",
             },
             ease: "back.out(2.2)",
           },
-          0.78,
+          T + 0.08,
         )
         .add(() => {
           deck.islReady = true;
-        }, 1.1);
+        }, T + 0.45);
     } else {
       const tl = (deck.islTl = gsap.timeline());
       gsap.set(dock, {
@@ -768,4 +744,12 @@ export default function island(deck: DeckContext) {
     x: X(0) + 40,
     y: 96,
   });
+  /* ================= motion ================= */
+  deck.loops = [];
+  function loop(t, v) {
+    if (still) return;
+    const tw = gsap.to(t, v);
+    deck.loops.push(tw);
+    return tw;
+  }
 }
