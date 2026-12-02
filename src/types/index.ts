@@ -18,7 +18,7 @@ export interface Doc {
   sync?: { modeKey?: string; langKey?: string; langHash?: boolean };
 }
 
-export interface Deck { slug: string; title: Localized; summary: Localized; updated: string; slides: number; src: string }
+export interface Deck { slug: string; title: Localized; summary: Localized; updated: string; slides: number; src: string; thumb?: string }
 
 export interface TimelineItem { title: Localized; place: Localized; period: string; periodEn?: string; note?: Localized }
 

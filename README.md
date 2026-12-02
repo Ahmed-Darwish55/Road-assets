@@ -23,6 +23,7 @@ src/
                   PageHeader, SectionBand, EmptyState, NotFound
     layout/       Nav, ViewerLayout (+ EmbeddedPage)
     road/         SignCard and SignGrid: anything with a destination, drawn as a highway sign
+    media/        MediaCard and MediaGrid: a card led by a large screenshot (used by presentations)
   config/env.ts   Every environment value, parsed and typed in one place
   data/           All content as JSON: docs, categories, decks, team, i18n/ar + i18n/en
   features/
