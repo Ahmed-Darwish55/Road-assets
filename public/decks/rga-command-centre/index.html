@@ -765,6 +765,10 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 /* v75 · the app icon that travels between the bar and the screen: clear glass, never white */
 #appdrop{position:absolute;left:50%;top:50%;z-index:62;display:none;place-items:center;pointer-events:none;color:#f3f1e8;background:linear-gradient(180deg,rgba(190,210,203,.3),rgba(120,145,137,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1.2px rgba(255,255,255,.22),0 30px 70px -24px rgba(0,0,0,.7);will-change:transform,width,height}
 #appdrop i{display:grid;place-items:center;width:30px;height:30px}#appdrop i svg{width:30px;height:30px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+
+/* v80 · the neck that joins the notch to the drop leaving it */
+#islneck{position:absolute;left:50%;top:44px;z-index:60;background:#000;border-radius:0 0 12px 12px;pointer-events:none}
+#islpanel{z-index:59}#islneck{z-index:59}
 </style>
 </head>
 <body>
@@ -2005,49 +2009,57 @@ const dock=$('#dock'),islbg=$('.islbg',dock),pill=$('.islpill',dock),DAPPS=APPS.
 const panel=document.createElement('div');panel.id='islpanel';panel.innerHTML='<i class="psh"></i><i class="pbg"></i><svg class="prim" aria-hidden="true"><defs><linearGradient id="primg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".09"/></linearGradient></defs><path class="swell" fill-rule="evenodd"/><path class="rim"/></svg><div class="islapps"></div>';dock.after(panel);
 const pbg=$('.pbg',panel),prim=$('.prim .rim',panel),pfill=$('.prim .swell',panel),islapps=$('.islapps',panel);dock.querySelector('.islapps')?.remove();
 const GLYPH='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.4"/></svg>';
-const ISL={idle:{width:132,height:38},live:{width:176,height:38}},DROP=26,PAN={w:28+DAPPS.length*58+(DAPPS.length-1)*12,h:86},FALL=-(118-31);
+const ISL={idle:{width:132,height:38},live:{width:196,height:38}},DROP=26,PAN={w:28+DAPPS.length*58+(DAPPS.length-1)*12,h:86},FALL=-(118-31);
 const BG={black:'rgba(0,0,0,1)',glass:'rgba(58,58,62,.6)',hot:'rgba(96,96,102,1)'};
 pill.innerHTML=GLYPH+'<i></i>';gsap.set(dock,{xPercent:-50,...ISL.idle});gsap.set(panel,{xPercent:-50,yPercent:-50,...ISL.idle,borderRadius:ISL.idle.height/2,y:FALL,opacity:0});
 DAPPS.forEach(a=>{const b=document.createElement('button');b.className='app';b.dataset.id=a.id;b.setAttribute('aria-label',a.n);b.innerHTML=`<i class="aico">${ic(a.i,'currentColor',1.7)}</i><span>${a.n}</span>`;b.addEventListener('click',()=>live===a.id?island(false):openApp(a.id),false);islapps.appendChild(b)});
 const dbtns=$$('.app',panel);let islOpen=false,islT=0,islTl=null;
 const inIsland=t=>dock.contains(t)||panel.contains(t);
-function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTweensOf(bul);bul.a=0;const was=islOpen;islOpen=open;panel.classList.toggle('open',open);dock.classList.toggle('away',open);pill.setAttribute('aria-expanded',open);
+const neck=document.createElement('i');neck.id='islneck';stage.appendChild(neck);gsap.set(neck,{xPercent:-50,opacity:0});
+function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTweensOf(bul);bul.a=0;const was=islOpen;islOpen=open;panel.classList.toggle('open',open);pill.setAttribute('aria-expanded',open);
   const rest=live?ISL.live:ISL.idle;
-  if(still){gsap.set(dock,{...rest,opacity:open?0:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(panel,open?{width:PAN.w,height:PAN.h,borderRadius:PAN.h/2,y:0,opacity:1}:{opacity:0});gsap.set(dbtns,{opacity:open?1:0});outline();islReady=open;return}
-  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg]);gsap.killTweensOf(dbtns);
+  if(still){gsap.set(dock,{...rest,opacity:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(panel,open?{width:PAN.w,height:PAN.h,borderRadius:PAN.h/2,y:0,opacity:1}:{opacity:0});gsap.set(dbtns,{opacity:open?1:0});outline();islReady=open;return}
+  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg,neck]);gsap.killTweensOf(dbtns);
   if(open){
-    /* the notch itself comes down: the panel starts as an exact copy of it, in its place, and takes over from it */
-    gsap.set(panel,{width:+gsap.getProperty(dock,'width'),height:ISL.idle.height,borderRadius:ISL.idle.height/2,y:FALL,opacity:0,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});
-    islTl=gsap.timeline()
-      /* it swells and lights up */
-      .to(dock,{scale:1.12,duration:.1,ease:'power2.out'},0).to(islbg,{backgroundColor:BG.hot,duration:.1},0)
-      .to(pill,{opacity:0,duration:.08},.03)
-      .set(panel,{opacity:1},.1).set(dock,{opacity:0,scale:1},.1).set(islbg,{backgroundColor:BG.black},.1)
-      /* it falls, stretched by its speed, turning to glass on the way */
-      .to(panel,{y:0,duration:.26,ease:'power2.in'},.1)
-      .fromTo(panel,{scaleX:1.12,scaleY:1.12},{scaleX:.9,scaleY:1.45,duration:.18,ease:'power2.in'},.1)
-      .to(panel,{scaleX:1.14,scaleY:.72,duration:.08,ease:'power1.out'},.28)
-      .fromTo(pbg,{backgroundColor:BG.hot},{backgroundColor:BG.glass,duration:.3},.1)
+    /* v80 · the notch stays where it is. A drop swells under it, hangs by a thinning neck, breaks off, falls and spreads into the panel */
+    const w0=+gsap.getProperty(dock,'width');
+    gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});
+    gsap.set(panel,{width:w0*.7,height:ISL.idle.height*.8,borderRadius:ISL.idle.height/2,y:FALL+2,opacity:1,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});
+    gsap.set(neck,{opacity:1,width:w0*.62,height:0});const prim=panel.querySelector('.prim');gsap.set(prim,{opacity:0});
+    islTl=gsap.timeline().to(prim,{opacity:1,duration:.25},.34)
+      /* the notch sags as the drop gathers under it */
+      .to(dock,{scaleY:1.22,scaleX:1.04,duration:.14,ease:'power2.out'},0)
+      .to(panel,{y:FALL+20,duration:.16,ease:'power1.in'},0)
+      /* the drop pulls away; the neck between them thins */
+      .to(panel,{y:FALL+58,duration:.16,ease:'power2.in'},.16)
+      .to(neck,{height:54,width:7,duration:.2,ease:'power2.in'},.1)
+      .set(neck,{opacity:0},.3)
+      /* it breaks: the notch springs back, the drop falls, turning to glass */
+      .to(dock,{scaleY:1,scaleX:1,duration:.55,ease:'elastic.out(1.1,.35)'},.3)
+      .to(panel,{y:0,duration:.14,ease:'power1.in'},.32)
+      .to(panel,{scaleX:.88,scaleY:1.4,duration:.14,ease:'power2.in'},.32)
+      .to(pbg,{backgroundColor:BG.glass,duration:.3},.24)
+      .to(panel,{scaleX:1.14,scaleY:.72,duration:.07,ease:'power1.out'},.46)
       /* it lands and spreads into the panel, bouncing */
-      .to(panel,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.45)'},.36)
-      .to(panel,{width:PAN.w,duration:.75,ease:'elastic.out(1,.5)'},.36)
-      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.7,ease:'elastic.out(1,.55)'},.38)
-      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.46)
-      .add(()=>{islReady=true},.8)}
+      .to(panel,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.45)'},.53)
+      .to(panel,{width:PAN.w,duration:.75,ease:'elastic.out(1,.5)'},.5)
+      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.7,ease:'elastic.out(1,.55)'},.52)
+      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.6)
+      .add(()=>{islReady=true},.95)}
   else{
-    const tl=islTl=gsap.timeline();
-    if(was){gsap.set(dock,{...rest,opacity:0,scale:1});gsap.set(pill,{opacity:0});
-      /* the same motion backwards: the panel gathers into the notch's shape, rises to its place and becomes the notch again */
+    const tl=islTl=gsap.timeline();gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});gsap.set(neck,{opacity:0});
+    tl.to(dock,{...rest,duration:.55,ease:'elastic.out(1,.6)'},0);
+    if(was){
+      /* backwards: the panel gathers into a drop, rises and is taken back into the notch */
       tl.to(dbtns,{opacity:0,filter:'blur(8px)',scale:.4,duration:.14,ease:'power2.in'},0)
-        .to(panel,{width:rest.width,height:rest.height,borderRadius:rest.height/2,duration:.26,ease:'power3.in'},.04)
+        .to(panel,{width:rest.width*.7,height:rest.height*.8,borderRadius:rest.height/2,duration:.26,ease:'power3.in'},.04)
         .to(pbg,{backgroundColor:BG.black,duration:.3},.14)
-        .to(panel,{y:FALL,duration:.2,ease:'power2.in'},.3)
+        .to(panel,{y:FALL+2,duration:.2,ease:'power2.in'},.3)
         .to(panel,{scaleX:.9,scaleY:1.4,duration:.2,ease:'power2.in'},.3)
-        .set(panel,{opacity:0,scaleX:1,scaleY:1},.5).set(dock,{opacity:1},.5)
-        .to(pill,{opacity:1,duration:.2},.5)}
-    else{gsap.set(panel,{opacity:0});gsap.set(dock,{opacity:1});gsap.set(pill,{opacity:1});tl.to(dock,{...rest,duration:.5,ease:'elastic.out(1,.7)'},0)}
-    /* it lands back with a squash and lights up for a moment */
-    if(was||flash){const t=was?.5:0;tl.fromTo(dock,{scaleX:1.16,scaleY:.8},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.42)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
+        .set(panel,{opacity:0,scaleX:1,scaleY:1},.5)}
+    else gsap.set(panel,{opacity:0});
+    /* the notch takes it in with a squash and lights up for a moment */
+    if(was||flash){const t=was?.5:0;tl.fromTo(dock,{scaleX:1.12,scaleY:1.3},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.42)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
 pill.addEventListener('click',()=>island(!islOpen),false);
 /* the panel closes once the pointer has been on it and left; the notch is under the pointer when it opens, so leaving the notch does not count */
 let islReady=false,islIn=false;
@@ -2181,13 +2193,16 @@ function openApp(id,origin){if(busy||modal||appBusy)return;const a=APPS.find(x=>
     /* v78 · one unbroken spring, as on the iPhone: the icon travels and grows at the same time, no stop on the way */
     const SP='elastic.out(1,.78)';
     gsap.timeline({onComplete:()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot)gsap.set(hot,{opacity:1})}})
-      .to(drop,{x:0,y:0,width:1600,height:900,duration:.95,ease:SP},0)
-      .to(drop,{borderRadius:34,duration:.3,ease:'power2.out'},0)
-      .to(dglyph,{scale:6,opacity:0,duration:.3,ease:'power2.out'},.02)
-      .to(world,{opacity:0,duration:.3,ease:'power1.out'},.05)
-      .fromTo(appEl,{opacity:0},{opacity:1,duration:.24,ease:'power1.out'},.16)
-      .fromTo(appEl,{scale:.9},{scale:1,duration:.8,ease:SP},.14)
-      .to(drop,{opacity:0,duration:.25},.45)
+      /* v79 · it comes down to the middle of the page first, and opens from there, without stopping */
+      .to(drop,{x:0,y:0,duration:.34,ease:'power2.out'},0)
+      .to(drop,{width:86,height:86,borderRadius:43,duration:.2,ease:'power1.in'},0)
+      .to(drop,{width:1600,height:900,duration:.95,ease:SP},.2)
+      .to(drop,{borderRadius:34,duration:.3,ease:'power2.out'},.2)
+      .to(dglyph,{scale:1.6,duration:.2,ease:'power1.in'},0).to(dglyph,{scale:6,opacity:0,duration:.3,ease:'power2.out'},.2)
+      .to(world,{opacity:0,duration:.3,ease:'power1.out'},.2)
+      .fromTo(appEl,{opacity:0},{opacity:1,duration:.24,ease:'power1.out'},.36)
+      .fromTo(appEl,{scale:.9},{scale:1,duration:.8,ease:SP},.34)
+      .to(drop,{opacity:0,duration:.25},.65)
       .add(()=>{pillFor(a);island(false)},.12)}
   $('#close').focus()}
 function closeApp(){if(!live||appBusy)return;const btn=liveBtn,a=APPS.find(x=>x.id===live);
