@@ -1026,6 +1026,10 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .bdC[data-th="hj"] .bdt{background:linear-gradient(180deg,#1d1d1b,#0c0c0b);color:#f1e3b0}.bdC[data-th="hj"] .bdt::after{background-color:#151513;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cg fill='none' stroke='%23E3C64A' stroke-opacity='.9' stroke-width='1.1'%3E%3Cpath d='M9 2l2.050 4.950L16 9l-4.950 2.050L9 16l-2.050-4.950L2 9l4.950-2.050zM4.050 4.050h9.900v9.900h-9.900z'/%3E%3Cpath d='M27 2l2.050 4.950L34 9l-4.950 2.050L27 16l-2.050-4.950L20 9l4.950-2.050zM22.050 4.050h9.900v9.900h-9.900z'/%3E%3C/g%3E%3C/svg%3E");border-top:1px solid #C9A227}
 .bdC[data-th="hj"] .bdocc{background:rgba(201,162,39,.16);box-shadow:inset 0 0 0 1px rgba(201,162,39,.6)}
 .bdC[data-th="nd"]{border-color:rgba(0,108,53,.7)}.bdC[data-th="hj"]{border-color:rgba(201,162,39,.6)}
+/* v114 · Hajj entities as an ordered list */
+.hjO{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px}.hjO li{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;font-weight:600;line-height:1.5}
+.hjO b{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:900;color:#1a1a12;background:var(--gold-hi);margin-top:1px}
+.hj3{grid-template-columns:500px 1fr;gap:30px}.hjT{gap:12px}.hj3 .lead{font-size:16.5px;margin-top:4px}.hj3 .hjF li{font-size:15.5px;padding:5px 0}.hj3 .hjF i{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -1423,7 +1427,7 @@ const LIFE=['مقترح','مصمَّم','قيد التنفيذ','مُسلَّم'
 const LOOP=['تسجيل الأصل','المسح والفحص','تقييم الحالة','توصية وبرنامج','أمر عمل وتنفيذ','تحقق واستلام','تحديث الأصل'];
 const UCS=['ألوان طلاء حواف الأرصفة','العلامات الكيلومترية','اللوحات المرورية','معاملات الرصف','الحوادث','العلامات الأرضية','الحواجز الجانبية','مناطق العمل والتحويلات','فحوص الجسور والأنفاق','زمن الاستجابة للبلاغات','السرعات ومستوى الخدمة'];
 const UXP=[['عربي أولًا','من اليمين إلى اليسار، مع تسمية إنجليزية لكل عنصر.'],['كود المنصات الحكومي','مكونات ورموز التصميم المعتمدة للجهات الحكومية.'],['إتاحة للجميع','لوحة المفاتيح، قارئ الشاشة، وهدف لمس لا يقل عن 44 بكسل.'],['الحالة ليست لونًا فقط','كل حالة لها نص وأيقونة مع اللون.'],['متجاوب','من عرض الجوال إلى الشاشة العريضة دون تمرير جانبي.'],['هوية الهيئة','الأخضر والذهبي ورمادي الطريق في كل شاشة.']];
-const ENTITIES=['الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة','أمانة العاصمة المقدسة','هيئة تطوير المدينة','أمانة المدينة','اللجنة العليا للحج والعمرة'];
+const ENTITIES=['اللجنة العليا للحج والعمرة','الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة','وزارة الحج والعمرة','الهيئة العامة للعناية بالمسجد الحرام والمسجد النبوي','هيئة تطوير منطقة المدينة المنورة','النقابة العامة للسيارات','معهد خادم الحرمين الشريفين لأبحاث الحج والعمرة والزيارة'];
 const FIELD=['بيانات الجهاز والموقع','متابعة المسار','التحكم بالكاميرات','إسناد المهام للمقاولين','إجراءات التشغيل للفرق الميدانية'];
 
 const CH_I=['shield','antenna','team','link','cloud'];
@@ -2268,7 +2272,7 @@ const HJR=['M760 52C668 74 596 150 470 235','M760 392C676 366 588 304 470 235','
 add(7,'قادم','الحج والعمرة… و<em>المركز في يد الميدان</em>',`<div class="hj3">
  <div class="hjT">
   <div><h3 data-in>تكاملات جاهزية الحج والعمرة</h3><p class="lead" data-in>غرفة عمليات للطرق التي يسلكها ضيوف الرحمن خارج النطاق العمراني.</p>
-   <div class="hjE">${ENTITIES.map(e=>`<span class="pop">${e}</span>`).join('')}</div></div>
+   <ol class="hjO">${ENTITIES.map((e,i)=>`<li class="rise"><b>${i+1}</b>${e}</li>`).join('')}</ol></div>
   <i class="hjhr"></i>
   <div><h3 data-in>تطبيق ميداني على أجهزة الاتصال</h3><ul class="hjF">${FIELD.map((f,k)=>`<li class="rise"><i>${ic(['pin','route','cam','tasks','clip'][k])}</i>${f}</li>`).join('')}</ul></div>
  </div>
