@@ -1,87 +1,80 @@
-# Road Docs
+# Road Docs Hub
 
-The team's documentation hub: classifications, integration references and guides, each on its own stable link.
+The team's reference site for road systems: documents, presentations and the team. React 18 + TypeScript + Vite, with GSAP for motion and three.js for the 3D road on the home page. Arabic (RTL) and English, light and dark.
 
-| Link | Page |
-| --- | --- |
-| `/` | Home |
-| `/docs` | Every document, as cards or as a sidebar list |
-| `/team` | The team along the road, or as a structure of ID cards; `/team/<id>` opens the member wearing their card, with a CV sheet (edit `src/team.js`, photos go in `public/team/`) |
-| `/road-assets-tree` | Road Assets Tree: 2 classifications, 12 families, 279 assets and components |
-| `/tomtom-travel-time` | Travel time between traffic counters with the TomTom Routing API |
-| `/admin-boundaries-map` | Administrative boundaries map: the 13 regions and the Eastern Province in detail |
-
-Arabic and English, light and dark. The hub passes its language and theme to each page.
-
-## Run locally
+## Run
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # optional: every value has a default
+npm run dev                  # http://localhost:5173
+npm run build                # type-check, then build to dist/
+npm run preview
 ```
 
-`npm run build` writes the site to `dist/`. Vercel builds it on every push using `vercel.json`.
+## Structure
 
-## Adding a presentation
-
-Presentations live under the **Presentations** tab (`/presentations`) and are listed in `src/decks.js`.
-
-1. Put the deck at `public/decks/<slug>/index.html` (with any files it loads next to it).
-2. Add an entry to `DECKS` in `src/decks.js`:
-
-```js
-{
-  slug: "my-deck",
-  title: { ar: "…", en: "…" },
-  summary: { ar: "…", en: "…" },
-  updated: "2026-11-30",
-  slides: 31,
-  src: "/decks/my-deck/index.html",
-}
+```
+src/
+  app/            App shell, routes, PreferencesProvider (language, theme, docs view), ErrorBoundary
+  assets/images/  Images imported by the app (Vite fingerprints them)
+  components/
+    ui/           Generic pieces: Button, Icon, PillToggle, SegmentedControl, Chips, SearchInput,
+                  PageHeader, SectionBand, EmptyState, NotFound
+    layout/       Nav, ViewerLayout (+ EmbeddedPage)
+    road/         SignCard and SignGrid: anything with a destination, drawn as a highway sign
+    media/        MediaCard and MediaGrid: a card led by a large screenshot (used by presentations)
+  config/env.ts   Every environment value, parsed and typed in one place
+  data/           All content as JSON: docs, categories, decks, team, i18n/ar + i18n/en
+  features/
+    home/         HomePage, Hero, HeroScene (flat SVG), HeroScene3D (three.js), road.ts (shared geometry)
+    docs/         DocsPage, DocViewer, DocsSidebar, DocSign, ViewToggle, registry
+    decks/        DecksPage, DeckViewer, registry
+    team/         TeamPage, OrgChart, RoadLanes, Badge, Wearer, Cv, IdCard, Person, usePendulum, registry
+  hooks/          useDocumentTitle
+  lib/            motion (GSAP helpers), i18n, storage
+  styles/         One CSS file per area, imported in order by index.css
+  types/          Shared types
+public/pages/     Standalone HTML documents, shown inside the viewer
+public/decks/     Standalone presentations
 ```
 
-It opens at `/presentations/my-deck`. This repository and its site are public: only add decks that may be seen by anyone.
+Imports use the `@/` alias for `src/`.
 
-## Adding a page
+## Content lives in JSON
 
-Every page is one entry in `src/docs.js`. There are two kinds.
+| To change | Edit |
+|---|---|
+| A document card | `src/data/docs.json` (`src` is its folder under `public/pages/`) |
+| Categories and their colours | `src/data/categories.json` |
+| A presentation | `src/data/decks.json` (`src` is its folder under `public/decks/`) |
+| A team member | `src/data/team.json`; the photo goes in `src/assets/images/team/` and `photo` is its file name |
+| Any interface text | `src/data/i18n/ar.json` and `en.json` (`{n}` style placeholders are filled by `t("key", { n })`) |
 
-**A standalone HTML page** (a single self-contained file):
+A document can also be a React page: leave `src` out of its entry in `docs.json` and register the component in `src/features/docs/registry.ts` (`REACT_PAGES`).
 
-1. Put it at `public/pages/<slug>/index.html`.
-2. Add an entry to `DOCS` in `src/docs.js`:
+## Environment
 
-```js
-{
-  slug: "my-page",
-  category: "guides",            // a key of CATEGORIES
-  icon: "doc",                    // tree | route | doc
-  title: { ar: "…", en: "…" },
-  summary: { ar: "…", en: "…" },
-  updated: "2026-11-24",
-  src: "/pages/my-page/index.html",
-}
-```
+See `.env.example`. Only `VITE_*` values reach the browser, so no secret may go in them.
 
-**A React page**:
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_PAGES_BASE` | `/pages` | Where standalone documents are served from |
+| `VITE_DECKS_BASE` | `/decks` | Where presentations are served from |
+| `VITE_DEFAULT_LANG` | `ar` | Language on a first visit |
+| `VITE_DEFAULT_THEME` | `system` | Theme on a first visit |
+| `VITE_HERO_3D` | `true` | `false` shows the flat road instead of the three.js scene |
 
-1. Create `src/pages/MyPage.jsx` with a default export. It receives a `lang` prop (`"ar"` or `"en"`).
-2. Add the same entry, with `load` instead of `src`:
+## Performance notes
 
-```js
-load: () => import("./pages/MyPage.jsx"),
-```
+- Every page except the home page is a lazy route chunk; `react`, `gsap` and `three` are separate long-lived chunks.
+- three.js is downloaded only when the 3D hero is shown. It renders only while on screen and the tab is in front, caps the pixel ratio at 2, and falls back to the SVG road without WebGL.
+- `prefers-reduced-motion` turns every animation off.
 
-The page is then live at `/<slug>` and appears on the hub. To add a category, add a key to `CATEGORIES` in the same file.
+## Routes
 
----
+`/` home · `/docs` · `/presentations` · `/presentations/:slug` · `/team` · `/team/:id` · `/:slug` a document (`/road-assets-tree`, `/tomtom-travel-time`, `/admin-boundaries-map`).
 
-# مركز التوثيق
+## Deploy
 
-مرجع الفريق: التصنيفات، مراجع التكامل، والأدلة، ولكل صفحة رابط ثابت.
-
-- `/` الرئيسية، `/docs` كل الوثائق (بطاقات أو قائمة جانبية)، `/team` الفريق (يُعدَّل من `src/team.js`).
-- `/road-assets-tree` شجرة أصول الطرق.
-- `/tomtom-travel-time` زمن الرحلة بين العدادات عبر TomTom.
-
-لإضافة صفحة: ضع الملف في `public/pages/<slug>/index.html` (أو مكوّن React في `src/pages/`) ثم أضف سطرًا في `src/docs.js` كما في القسم الإنجليزي أعلاه.
+Vercel builds with `npm run build` and serves `dist/`; `vercel.json` sends every path except `pages/`, `decks/` and `assets/` to the app.

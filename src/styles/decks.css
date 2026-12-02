@@ -1,0 +1,24 @@
+/* presentations tab: empty state */
+.noshow{display:grid;justify-items:center;gap:6px;text-align:center;padding:72px 20px;border:2px dashed var(--line,rgba(127,127,127,.35));border-radius:20px;color:var(--muted)}
+.noshow svg{width:120px;height:96px;margin-bottom:10px}
+.noshow b{font-size:20px;font-weight:800;color:var(--text)}
+.noshow p{font-size:15px;color:var(--text2)}
+.links a{white-space:nowrap}.links .short{display:none}
+@media (max-width:620px){.links .full{display:none}.links .short{display:inline}}
+@media (max-width:480px){.nav{gap:10px;padding-inline:10px}.links{gap:0}.links a{padding:4px 5px;font-size:13px}.tools{gap:6px}.pill button,.pill .knob{width:28px;height:28px}.pill.is-dark .knob,.pill.is-ar .knob{inset-inline-start:33px}}
+
+/* Presentations: a stage card with the deck's own screenshot — deliberately unlike the road-sign cards of the documents */
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px;margin-top:28px}
+.show{display:grid;grid-template-rows:auto 1fr;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line,rgba(127,127,127,.25));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.show:hover,.show:focus-visible{transform:translateY(-6px);border-color:var(--gold,#B99C16);box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.show .shot{position:relative;display:block;aspect-ratio:16/10;background:#3d6659;overflow:hidden}
+.show .shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.show:hover .shot img{transform:scale(1.04)}
+.show .noshot{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 38%,#6fa392,#2c4d43)}
+.show .play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(20,35,31,.55);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.2),0 14px 30px -10px rgba(0,0,0,.6);opacity:0;transform:scale(.7);transition:opacity .3s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.show .play svg{width:30px;height:30px;fill:#e3c64a}.show:hover .play,.show:focus-visible .play{opacity:1;transform:none}
+.show .count{position:absolute;inset-inline-start:14px;bottom:14px;padding:5px 14px;border-radius:99px;font-size:13.5px;font-weight:700;color:#1a1a12;background:#e3c64a}
+.show .meta{display:flex;flex-direction:column;gap:6px;padding:20px 24px 20px}
+.show .meta b{font-size:21px;line-height:1.45}.show .alt{font-size:14px;opacity:.6}.show .sum{margin-top:6px;font-size:15.5px;opacity:.82;line-height:1.7}
+.show .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line,rgba(127,127,127,.25))}.show .row .when{font-size:13.5px;opacity:.65}
+.show .go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold,#B99C16);color:#1a1a12;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.show:hover .go{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.show,.show .shot img,.show .play,.show .go{transition:none}}

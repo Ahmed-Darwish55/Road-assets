@@ -1,0 +1,9 @@
+/* sections */
+.band,.docs,.teampage{max-width:1240px;margin:0 auto;padding:54px clamp(16px,3vw,40px) 10px}
+.docs,.teampage{padding-top:34px;padding-bottom:60px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head h2,.head h1{font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.3}
+.head h1>span{display:block;overflow:hidden}.head h1>span>span{display:block}
+.head p{color:var(--text2);font-size:15.5px}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;text-decoration:none;color:var(--primary)}
+html[data-mode="dark"] .more{color:var(--b-net)}

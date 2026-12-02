@@ -1,13 +1,16 @@
 import gsap from "gsap";
+import type { Mode } from "@/types";
+
+type Els = ArrayLike<Element>;
 
 export const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const page = document.documentElement;
 
 // Cards open from their leading edge, one after another.
-export function bloom(els, step = 0.07) {
+export function bloom(els: Els, step = 0.07) {
   if (still || !els.length) return;
   const origin = page.dir === "rtl" ? "100% 50%" : "0% 50%";
-  [...els].forEach((el, i) =>
+  Array.from(els).forEach((el, i) =>
     gsap.fromTo(
       el,
       { autoAlpha: 0, scale: 0.3, transformOrigin: origin },
@@ -17,13 +20,13 @@ export function bloom(els, step = 0.07) {
 }
 
 // A pressed control springs back.
-export function pop(el) {
+export function pop(el: Element | null) {
   if (still || !el) return;
   gsap.fromTo(el, { scale: 0.86 }, { scale: 1, duration: 0.75, ease: "elastic.out(1.1,0.42)", overwrite: true, clearProps: "transform" });
 }
 
 // The new theme opens as a circle from the button that was pressed.
-export function themeReveal(button, next, apply) {
+export function themeReveal(button: Element, next: Mode, apply: () => void) {
   if (!document.startViewTransition || still) return apply();
   const r = button.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -41,7 +44,7 @@ export function themeReveal(button, next, apply) {
 
 // Switching language turns the whole page over like a leaf of a book.
 let turning = false;
-export function pageTurn(el, toArabic, swap) {
+export function pageTurn(el: HTMLElement | null, toArabic: boolean, swap: () => void) {
   if (turning) return;
   if (still || !el || !el.animate) return swap();
   turning = true;
@@ -66,7 +69,7 @@ export function pageTurn(el, toArabic, swap) {
 }
 
 // A line draws itself from its start, like a road being laid.
-export function drawIn(paths, opts = {}) {
+export function drawIn(paths: Iterable<SVGGeometryElement>, opts: { duration?: number; delay?: number } = {}) {
   if (still) return;
   [...paths].forEach((p, i) => {
     const len = p.getTotalLength();
@@ -78,16 +81,16 @@ export function drawIn(paths, opts = {}) {
 }
 
 // Lines of a headline rise into place one after another.
-export function rise(els, delay = 0) {
+export function rise(els: Els, delay = 0) {
   if (still || !els.length) return;
   gsap.fromTo(els, { yPercent: 110 }, { yPercent: 0, duration: 0.9, delay, stagger: 0.09, ease: "power4.out", clearProps: "transform" });
 }
 
 // Things below the fold open as they scroll into view.
-export function onReveal(els, play) {
+export function onReveal(els: Els, play: (el: Element) => void): () => void {
   if (still || !("IntersectionObserver" in window)) return () => {};
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); play(e.target); } }), { threshold: 0.18 });
-  [...els].forEach((el) => io.observe(el));
+  Array.from(els).forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
 export { gsap };
