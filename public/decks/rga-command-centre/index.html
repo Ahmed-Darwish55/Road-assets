@@ -308,11 +308,11 @@ kbd{display:inline-grid;place-items:center;min-width:38px;height:34px;border:1px
 #islpanel .pbg{position:absolute;inset:0;border-radius:inherit;background:rgba(58,58,62,.6);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
 #islpanel .prim{position:absolute;left:0;top:-16px;width:100%;height:calc(100% + 32px);overflow:visible;pointer-events:none}
 #islpanel .prim .rim{fill:url(#primg);stroke:rgba(255,255,255,.24);stroke-width:1.2}
-#islpanel .prim .swell{fill:rgba(66,70,70,.78)}
+#islpanel .prim .swell{fill:rgba(58,62,62,.7)}
 .islapps{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:12px;direction:rtl}
 .app{width:58px;height:58px;position:relative;color:#fff;transition:scale .22s cubic-bezier(.2,.9,.3,1.3),translate .22s cubic-bezier(.2,.9,.3,1.3)}
 /* icons sit straight on the glass, as in Apple's glass bars; only the one under the pointer (or the open one) gets a glass bubble */
-.app .aico{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,0);box-shadow:inset 0 1px 0 rgba(255,255,255,0),0 0 0 0 rgba(255,255,255,0);transition:background .22s,box-shadow .22s}
+.app .aico{width:50px;height:50px;margin:4px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,0);box-shadow:inset 0 1px 0 rgba(255,255,255,0),0 0 0 0 rgba(255,255,255,0);transition:background .22s,box-shadow .22s}
 .app .aico svg{width:30px;height:30px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
 .app:hover .aico,.app:focus-visible .aico{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1.5px rgba(255,255,255,.34),0 12px 22px -8px rgba(0,0,0,.55)}
 .app:active .aico{background:rgba(255,255,255,.36)}
@@ -753,6 +753,14 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .exib{fill:var(--bgs);stroke:var(--mute);stroke-width:2;transition:fill .4s,stroke .4s}.exic{stroke:var(--mute);transition:stroke .4s}
 .exsg.on .expl{fill:#35594f;stroke:#e3c64a}.exsg.on .extt{fill:#fff}.exsg.on .exsb{fill:#f0d968}
 .exsg.on .exib{fill:#e3c64a;stroke:#e3c64a}.exsg.on .exic{stroke:#1a1a12}
+/* v74: road lifecycle as a camera tour */
+.rl2{position:relative;height:100%;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.1)}
+.rl2 svg{overflow:hidden}
+.rlnav{position:absolute;left:18px;bottom:16px;display:flex;gap:8px;direction:rtl;padding:7px;border-radius:26px;background:rgba(12,17,16,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.rlnav button{width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:800;color:#cfd6d3;display:grid;place-items:center;transition:background .25s,color .25s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.rlnav button svg{width:18px;height:18px}
+.rlnav button:hover{background:rgba(255,255,255,.14);scale:1.1}
+.rlnav button.on{background:#e3c64a;color:#1a1a12}
 </style>
 </head>
 <body>
@@ -1656,111 +1664,106 @@ add(5,'نموذج البيانات الموحّد','هوية واحدة لكل �
  <div class="chips" data-in style="margin-top:22px">${chipI('checkC','15 / 15 فحصًا ناجحًا')}${chipI('checkC','0 أخطاء في اختبار التحميل')}${chipI('checkC','71 / 71 اختبار قيود')}</div></div></div>`,
  (tl,sc)=>{if(!sc.dataset.b){sc.dataset.b=1;const g=$('.doms',sc),h=e=>{const d=e.target.closest('.dom');if(d)openApp('tree-'+d.dataset.d,d)};g.addEventListener('click',h);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h(e)}})}});
 
-/* road lifecycle: the whole life of a road in six stages (the asset lifecycle statuses), with our part — operation after handover — lit and alive */
-const RLZ=[[1204,1354],[1044,1194],[864,1034],[704,854],[164,694],[0,154]],RLM=RLZ.map(z=>(z[0]+z[1])/2);
-const rlIcon=(k,x,y,s,c)=>`<g transform="translate(${x-12*s} ${y-12*s}) scale(${s})" fill="none" stroke="${c}" stroke-width="${(2/s+.9).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</g>`;
-const rlCar=(c,flip)=>`<g${flip?' transform="scale(-1 1)"':''}><ellipse cx="0" cy="13" rx="27" ry="3.5" fill="#000" opacity=".3"/><path d="M-26 9v-8q0-4 4-4h6l6-9h17l8 9h8q4 0 4 4v8z" fill="${c}"/><path d="M-8-3l4-6h7v6zM6-3v-6h6l5 6z" fill="#1b2522" opacity=".75"/><circle cx="-14" cy="10" r="5.5" fill="#101614"/><circle cx="14" cy="10" r="5.5" fill="#101614"/><circle cx="-14" cy="10" r="2" fill="#8a9391"/><circle cx="14" cy="10" r="2" fill="#8a9391"/></g>`;
-add(5,'دورة حياة الطريق','دورة حياة الطريق كاملة… <em>والجزء الخاص بنا</em>',`<svg id="rlc" viewBox="0 0 1354 506" style="width:100%;height:100%;display:block;overflow:visible">
- <defs><linearGradient id="rlBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c64a" stop-opacity=".2"/><stop offset=".55" stop-color="#e3c64a" stop-opacity=".05"/><stop offset="1" stop-color="#e3c64a" stop-opacity=".12"/></linearGradient>
-  <linearGradient id="rlAs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a36"/><stop offset="1" stop-color="#171e1c"/></linearGradient>
-  <pattern id="rlGrid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="var(--mute)" stroke-opacity=".45" stroke-width=".8"/></pattern>
-  <pattern id="rlGrav" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--mute)"/><circle cx="6.5" cy="6" r="1" fill="var(--mute)" opacity=".7"/></pattern>
-  <clipPath id="rlClip"><rect x="166" y="286" width="526" height="96"/></clipPath></defs>
-
- <!-- the lit zone behind everything -->
- <rect id="rlBeamR" x="164" y="34" width="530" height="466" rx="22" fill="url(#rlBeam)"/>
-
- <!-- 1 proposed: a route that exists only as a dashed line on the map -->
- <g class="rlz dim"><g class="rli">
-  <path d="M1354 304H1204M1354 358H1204" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="9 9" fill="none"/>
-  <path d="M1340 250q-30-44-62-10t-60-22" stroke="var(--mute)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" fill="none"/>
-  ${rlIcon('pin',1279,214,2.6,'var(--mute)')}</g></g>
-
- <!-- 2 designed: the same road as a drawing -->
- <g class="rlz dim"><g class="rli">
-  <rect x="1052" y="150" width="134" height="112" rx="6" fill="url(#rlGrid)" stroke="var(--mute)" stroke-width="1.6"/>
-  <path d="M1066 232h106M1066 222v20M1172 222v20" stroke="var(--mute)" stroke-width="1.6" fill="none"/><path d="M1070 176h60M1070 190h86M1070 204h44" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-  <path d="M1194 304H1044M1194 358H1044" stroke="var(--mute)" stroke-width="2" fill="none"/><path d="M1194 331H1044" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="16 5 3 5" fill="none"/>
-  <path d="M1060 296v-10M1178 296v-10M1060 291h118" stroke="var(--mute)" stroke-width="1.3" fill="none"/></g></g>
-
- <!-- 3 under construction: half gravel, half fresh asphalt -->
- <g class="rlz dim"><g class="rli">
-  <rect x="864" y="296" width="170" height="70" fill="url(#rlGrav)" opacity=".8"/><rect x="950" y="296" width="84" height="70" fill="url(#rlAs)"/><path d="M1034 296H864M1034 366H864" stroke="var(--mute)" stroke-width="2"/>
-  <g transform="translate(934 268)"><rect x="-4" y="-34" width="40" height="26" rx="4" fill="var(--mute)"/><rect x="2" y="-48" width="22" height="16" rx="3" fill="none" stroke="var(--mute)" stroke-width="3"/><circle cx="-12" cy="6" r="20" fill="var(--panel)" stroke="var(--mute)" stroke-width="4"/><circle cx="30" cy="12" r="13" fill="var(--panel)" stroke="var(--mute)" stroke-width="4"/><path d="M-12-14v40M-32 6h40" stroke="var(--mute)" stroke-width="2"/></g>
-  ${[878,900].map(x=>`<path d="M${x} 292l8-26 8 26z" fill="var(--mute)"/><path d="M${x+3.4} 281h9.2" stroke="var(--panel)" stroke-width="3"/>`).join('')}</g></g>
-
- <!-- 4 delivered: finished, ribbon still across it -->
- <g class="rlz dim"><g class="rli">
-  <rect x="704" y="296" width="150" height="70" fill="url(#rlAs)"/><path d="M854 296H704M854 366H704" stroke="var(--mute)" stroke-width="2"/><path d="M854 331H704" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="20 16"/>
-  <path d="M734 296v-66M824 296v-66" stroke="var(--mute)" stroke-width="5" stroke-linecap="round"/><path d="M734 240q45 26 90 0" stroke="var(--mute)" stroke-width="5" fill="none"/><path d="M779 253l-11 22 11-7 11 7z" fill="var(--mute)"/><circle cx="779" cy="252" r="8" fill="var(--mute)"/>
-  ${rlIcon('checkC',779,190,2,'var(--mute)')}</g></g>
-
- <!-- 6 removed / retired -->
- <g class="rlz dim"><g class="rli">
-  <rect x="0" y="296" width="154" height="70" fill="url(#rlAs)" opacity=".5"/><path d="M154 296H0M154 366H0" stroke="var(--mute)" stroke-width="2" stroke-dasharray="14 9"/>
-  <path d="M130 304l-18 20 12 14-20 22M70 300l10 22-16 16 8 24M30 306l-10 18 14 16" stroke="var(--mute)" stroke-width="2" fill="none" stroke-linejoin="round"/>
-  ${rlIcon('trash',77,214,2.4,'var(--mute)')}</g></g>
-
- <!-- 5 operational: ours. A working road: traffic, a message sign, a camera, a counter, a maintenance crew, all reporting to the platform -->
- <g class="rlz on"><g class="rli" id="rlOn">
-  <rect x="164" y="296" width="530" height="70" fill="url(#rlAs)"/><path d="M694 296H164M694 366H164" stroke="#e3c64a" stroke-width="3"/><path id="rlLane" d="M694 331H164" stroke="#f3f1e8" stroke-opacity=".75" stroke-width="3" stroke-dasharray="26 20"/>
-  <g id="rlLoopG"><rect x="336" y="302" width="34" height="24" rx="3" fill="none" stroke="#e3c64a" stroke-width="2.5"/><rect x="336" y="336" width="34" height="24" rx="3" fill="none" stroke="#e3c64a" stroke-width="2.5"/></g>
-  <rect x="300" y="262" width="22" height="30" rx="3" fill="#35594f" stroke="#e3c64a" stroke-width="2"/><path d="M305 271h12M305 278h12" stroke="#e3c64a" stroke-width="2" stroke-linecap="round"/><path d="M322 280h20v22" stroke="#e3c64a" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
-  <g clip-path="url(#rlClip)"><g id="rlCars">${[['#e3c64a',314,0],['#f3f1e8',314,0],['#7fb5a5',349,1],['#d98a80',349,1]].map(c=>`<g class="rlcar" data-y="${c[1]}" data-r="${c[2]}">${rlCar(c[0],c[2])}</g>`).join('')}</g></g>
-  <!-- message sign on a gantry -->
-  <path d="M634 296V196M634 204H550" stroke="#8a9391" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="538" y="186" width="92" height="42" rx="6" fill="#101614" stroke="#8a9391" stroke-width="3"/><g id="rlSign"><path d="M548 200h72M548 214h50" stroke="#f0b429" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/></g>
-  <!-- camera -->
-  <path d="M476 296V204" stroke="#8a9391" stroke-width="6" stroke-linecap="round"/><path id="rlScan" d="M464 214L386 292h100z" fill="#7fb5a5" opacity=".22"/><g transform="translate(450 196)"><rect x="0" y="0" width="40" height="20" rx="5" fill="#4D7F71" stroke="#e3c64a" stroke-width="2"/><path d="M0 6l-10-4v16l10-4z" fill="#4D7F71" stroke="#e3c64a" stroke-width="2" stroke-linejoin="round"/><circle id="rlRec" cx="31" cy="10" r="3.5" fill="#e0524a"/></g>
-  <!-- maintenance crew -->
-  <g transform="translate(222 296)"><rect x="-34" y="-30" width="46" height="26" rx="3" fill="#B99C16"/><path d="M12-22h14l8 10v8H12z" fill="#e3c64a"/><rect x="16" y="-18" width="9" height="8" rx="1.5" fill="#1b2522" opacity=".7"/><circle cx="-20" cy="-2" r="6.5" fill="#101614"/><circle cx="20" cy="-2" r="6.5" fill="#101614"/><rect id="rlBeacon" x="-14" y="-38" width="14" height="8" rx="3" fill="#f0b429"/><circle id="rlGlow" cx="-7" cy="-34" r="16" fill="#f0b429" opacity="0"/></g>
-  ${[258,276].map(x=>`<path d="M${x} 294l7-22 7 22z" fill="#e06a2c"/><path d="M${x+2.8} 285h8.4" stroke="#fff" stroke-width="2.6"/>`).join('')}
-  <!-- everything reports to the platform -->
-  <g id="rlLinks" fill="none" stroke="#e3c64a" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"><path d="M584 186Q570 140 480 118"/><path d="M470 196Q466 150 446 124"/><path d="M311 262Q320 160 392 118"/><path d="M215 258Q230 120 344 100"/></g>
-  <g id="rlDots">${[[584,186,480,118],[470,196,446,124],[311,262,392,118],[215,258,344,100]].map(d=>`<circle r="4.5" fill="#f0d968" data-p="${d.join(',')}"/>`).join('')}</g>
-  <g id="rlHub"><rect x="344" y="78" width="170" height="44" rx="22" fill="#4D7F71" stroke="#B99C16" stroke-width="3"/><text x="429" y="107" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">المنصة <tspan fill="#f0d968">الموحّدة</tspan></text></g>
- </g></g>
-
- <!-- frame and tag of our zone, and the handover line it starts from -->
- <rect id="rlFrame" x="164" y="34" width="530" height="466" rx="22" fill="none" stroke="#e3c64a" stroke-width="3"/>
- <g id="rlTag"><rect x="344" y="14" width="170" height="40" rx="20" fill="#e3c64a"/><text x="429" y="41" text-anchor="middle" font-size="19" font-weight="900" fill="#1a1a12">الجزء الخاص بنا</text></g>
- <g id="rlAfter"><path d="M699 172V404" stroke="#e3c64a" stroke-width="2.5" stroke-dasharray="6 6"/><rect x="641" y="136" width="116" height="34" rx="17" fill="var(--bgs)" stroke="#e3c64a" stroke-width="2"/><text x="699" y="159" text-anchor="middle" font-size="16" font-weight="800" fill="var(--gold-hi)">بعد التسليم</text></g>
-
- <!-- the stages, in order, along one line -->
- <path id="rlRail" d="M1340 420H14" stroke="var(--mute)" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/><path id="rlRailOn" d="M694 420H164" stroke="#e3c64a" stroke-width="4" stroke-linecap="round"/>
- ${LIFE.map((n,i)=>{const on=i==4,x=RLM[i];return `<g class="rln${on?' on':''}"><circle cx="${x}" cy="420" r="${on?17:14}" fill="${on?'#e3c64a':'var(--bgs)'}" stroke="${on?'#e3c64a':'var(--mute)'}" stroke-width="2.5"/><text x="${x}" y="${on?427:425.5}" text-anchor="middle" font-size="${on?19:15}" font-weight="900" fill="${on?'#1a1a12':'var(--mute)'}" style="direction:ltr">${i+1}</text>
-  <text x="${x}" y="${on?460:462}" text-anchor="middle" font-size="${on?16:17}" font-weight="${on?800:700}" fill="${on?'var(--gold-hi)':'var(--mute)'}">${n}</text>${on?`<text x="${x}" y="488" text-anchor="middle" font-size="24" font-weight="900" fill="var(--ink)">التشغيل والصيانة</text>`:''}</g>`}).join('')}
-</svg>`,
- (tl,sc)=>{const dim=$$('.rlz.dim .rli',sc),nodes=$$('.rln',sc),order=[0,1,2,3,5];
-  gsap.set($$('.rlz.dim',sc),{opacity:.36});
-  /* the line of stages draws first, then each stage that is not ours appears, quietly */
-  tl.from('#rlRail',{scaleX:0,transformOrigin:'100% 50%',duration:1.1,ease:'power2.inOut'},.2)
-    .from(nodes,{opacity:0,y:10,duration:.4,stagger:.12,ease:'power2.out'},.4)
-    .from(order.slice(0,4).map(k=>dim[k]),{opacity:0,y:16,duration:.5,stagger:.22,ease:'power2.out'},.5)
-    .from(dim[4],{opacity:0,y:16,duration:.5},1.9)
-  /* then the handover line, and our zone lights up and comes alive */
-    .from('#rlAfter',{opacity:0,scaleY:0,transformOrigin:'50% 100%',duration:.5,ease:'back.out(1.6)'},1.5)
-    .from('#rlBeamR',{opacity:0,duration:.8},1.8)
-    .fromTo('#rlFrame',{strokeDasharray:2000,strokeDashoffset:2000},{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},1.8)
-    .from('#rlRailOn',{scaleX:0,transformOrigin:'100% 50%',duration:.7,ease:'power2.out'},2)
-    .from('#rlOn',{opacity:0,y:20,duration:.7,ease:'power3.out'},2.05)
-    .from('#rlTag',{opacity:0,scale:.3,transformOrigin:'50% 50%',duration:.6,ease:'back.out(2.2)'},2.5)
-    .from('#rlHub',{opacity:0,scale:.5,transformOrigin:'50% 50%',duration:.5,ease:'back.out(2)'},2.6)
-    .from('#rlLinks path',{opacity:0,duration:.4,stagger:.1},2.8);
-  const cars=$$('.rlcar',sc);
-  cars.forEach((c,k)=>{const r=c.dataset.r=='1',from=r?130:730,to=r?730:130;gsap.set(c,{x:still?(k*150+230):from,y:+c.dataset.y})});
-  tl.add(()=>{
-   cars.forEach((c,k)=>{const r=c.dataset.r=='1';loop(c,{x:r?730:130,duration:5.2+k*.7,delay:k*1.35,ease:'none',repeat:-1})});
-   loop('#rlLane',{strokeDashoffset:-46,duration:1,ease:'none',repeat:-1});
-   loop('#rlScan',{opacity:.5,duration:1.1,yoyo:true,repeat:-1,ease:'sine.inOut'});
-   loop('#rlRec',{opacity:.15,duration:.6,yoyo:true,repeat:-1});
-   loop('#rlLoopG',{opacity:.3,duration:.7,yoyo:true,repeat:-1,ease:'sine.inOut'});
-   loop('#rlBeacon',{fill:'#fff2c4',duration:.35,yoyo:true,repeat:-1});loop('#rlGlow',{opacity:.3,duration:.35,yoyo:true,repeat:-1});
-   loop('#rlSign path',{strokeDashoffset:-20,duration:1.2,ease:'none',repeat:-1});
-   loop('#rlFrame',{strokeOpacity:.55,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
-   $$('#rlDots circle',sc).forEach((d,k)=>{const p=d.dataset.p.split(',').map(Number);gsap.set(d,{x:p[0],y:p[1],opacity:0});
-    const m=gsap.timeline({repeat:-1,delay:k*.5,repeatDelay:.4}).set(d,{x:p[0],y:p[1],opacity:1}).to(d,{x:p[2],y:p[3],duration:1.3,ease:'power1.in'}).to(d,{opacity:0,duration:.15}).to('#rlHub',{scale:1.05,transformOrigin:'50% 50%',duration:.12,yoyo:true,repeat:1},'<');loops.push(m)});
-  },2.7);
-  if(still)gsap.set('#rlDots circle',{opacity:0});});
+/* road lifecycle: a camera follows one road through its six statuses (and the event that moves it from each to the next), one stage at a time,
+   then pulls back to show the whole road with only our stage lit. Drawn as an engineering plan, not as pictures. */
+const RLP=[[2708,0],[1354,0],[0,0],[0,520],[1354,520],[2708,520]],RLEN=['PROPOSED','DESIGNED','UNDER CONSTRUCTION','DELIVERED','OPERATIONAL','REMOVED'];
+const RLGATE=[['اعتماد التصميم',2868,330,0],['بدء التنفيذ',1514,330,0],['استلام الأصل',215,590,1],['التشغيل / الافتتاح',1194,850,0],['الإزالة من الموقع',2548,850,0]];
+const RLD='M4062 330H500C120 330 120 850 500 850H4062',RLCLIP=[[2708,0,1354,520],[1354,0,1354,520],[0,0,1354,590],[0,590,1354,450],[1354,520,1354,520],[2708,520,1354,520]];
+const rlHead=i=>{const [px,py]=RLP[i];return `<g class="rlh"><text x="${px+1306}" y="${py+142}" font-size="158" font-weight="900" fill="none" stroke="#e3c64a" stroke-width="2" stroke-opacity=".5" text-anchor="end" style="direction:ltr">0${i+1}</text>
+ <text x="${px+1076}" y="${py+92}" font-size="60" font-weight="900" fill="var(--ink)">${LIFE[i]}</text><text x="${px+1076}" y="${py+130}" font-size="18" font-weight="700" fill="var(--gold-hi)" text-anchor="end" letter-spacing="4" style="direction:ltr">${RLEN[i]}</text></g>`};
+add(5,'دورة حياة الطريق','دورة حياة الطريق كاملة… <em>والجزء الخاص بنا</em>',`<div class="rl2"><svg id="rl2" viewBox="0 0 1354 520" style="width:100%;height:100%;display:block">
+ <defs>${RLCLIP.map((c,i)=>`<clipPath id="rlc${i}"><rect x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}"/></clipPath>`).join('')}
+  <clipPath id="rlPave"><rect id="rlPaveR" x="1354" y="0" width="0" height="590"/></clipPath>
+  <pattern id="rlHat" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="rgba(227,198,74,.07)"/><path d="M0 0V12" stroke="var(--mute)" stroke-width="2"/></pattern>
+  <filter id="rlBlur" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
+  <radialGradient id="rlSpot"><stop offset="0" stop-color="#e3c64a" stop-opacity=".2"/><stop offset="1" stop-color="#e3c64a" stop-opacity="0"/></radialGradient></defs>
+ <g id="rlW">
+  <!-- 1 proposed: only a corridor on the terrain, and the points surveyed along it -->
+  <g class="rlst" data-i="0"><g class="rlx">
+   ${[[150,-60],[205,40],[430,-30],[470,50]].map(c=>`<path class="rld" d="M2708 ${c[0]}c220 ${c[1]} 440 ${-c[1]} 680 ${c[1]*.4}s460 ${-c[1]} 674 ${c[1]*.6}" fill="none" stroke="var(--ink)" stroke-opacity=".16" stroke-width="1.5"/>`).join('')}
+   <path class="rld" d="M4062 270H2708M4062 390H2708" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="14 10" fill="none"/>
+   <path class="rld" d="M4062 330H2708" stroke="#e3c64a" stroke-width="2.5" stroke-dasharray="2 13" stroke-linecap="round" fill="none"/>
+   ${[3890,3600,3310,3020].map(x=>`<g class="rlpt"><circle cx="${x}" cy="330" r="13" fill="none" stroke="#e3c64a" stroke-width="2"/><path d="M${x-22} 330h44M${x} 308v44" stroke="#e3c64a" stroke-width="1.6"/><circle cx="${x}" cy="330" r="3" fill="#e3c64a"/></g>`).join('')}</g>${rlHead(0)}</g>
+  <!-- 2 designed: the same corridor, now a drawing with edges, centre line, stations and dimensions -->
+  <g class="rlst" data-i="1"><g class="rlx">
+   <rect x="1354" y="295" width="1354" height="70" fill="rgba(227,198,74,.06)"/>
+   <path class="rld" d="M2708 295H1354M2708 365H1354" stroke="var(--ink)" stroke-opacity=".75" stroke-width="2" fill="none"/>
+   <path class="rld" d="M2708 330H1354" stroke="#e3c64a" stroke-width="1.8" stroke-dasharray="26 7 4 7" fill="none"/>
+   <path class="rld" d="M${Array.from({length:15},(_,k)=>`${2660-k*90} 365v14`).join('M')}" stroke="var(--ink)" stroke-opacity=".6" stroke-width="1.6" fill="none"/>
+   <path class="rld" d="M2620 236H1442M2620 224v24M1442 224v24M2600 229l20 7-20 7M1462 229l-20 7 20 7" stroke="var(--gold-hi)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+   <path class="rld" d="M2030 260v-24M2030 400v36" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/>
+   <g class="rld2"><path d="M1470 470h330l-34-34h-262z" fill="rgba(227,198,74,.08)" stroke="var(--ink)" stroke-opacity=".7" stroke-width="1.8" stroke-linejoin="round"/><path d="M1487 453h296M1504 436h262" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.3"/><path d="M1635 428v-18M1635 470v14" stroke="#e3c64a" stroke-width="1.5" stroke-dasharray="3 4"/></g></g>${rlHead(1)}</g>
+  <!-- 3 under construction: earthworks, and the pavement advancing over them -->
+  <g class="rlst" data-i="2"><g class="rlx">
+   <g clip-path="url(#rlc2)"><path d="${RLD}" fill="none" stroke="url(#rlHat)" stroke-width="70"/></g>
+   <path class="rld" d="M1354 293H500M1354 367H500" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="10 8" fill="none"/>
+   <g clip-path="url(#rlPave)"><rect x="500" y="292" width="854" height="76" fill="#B99C16"/><rect x="500" y="295" width="854" height="70" fill="#1b2421"/></g>
+   <path id="rlFront" d="M1354 286v88" stroke="#f0d968" stroke-width="4" stroke-linecap="round"/>
+   ${[1260,1100,940,780,620].map(x=>`<path class="rlpt" d="M${x} 278l7 12h-14zM${x} 382l7-12h-14z" fill="var(--gold-hi)"/>`).join('')}</g>${rlHead(2)}</g>
+  <!-- 4 delivered: complete, marked and accepted -->
+  <g class="rlst" data-i="3"><g class="rlx">
+   <g clip-path="url(#rlc3)"><path d="${RLD}" fill="none" stroke="#B99C16" stroke-width="76"/><path d="${RLD}" fill="none" stroke="#1b2421" stroke-width="70"/><path id="rlMark" d="${RLD}" fill="none" stroke="#f3f1e8" stroke-opacity=".8" stroke-width="3" stroke-dasharray="26 22"/></g>
+   <g id="rlSeal" transform="translate(300 250)"><circle r="62" fill="none" stroke="#e3c64a" stroke-width="2" stroke-dasharray="3 7"/><circle class="rld" r="50" fill="rgba(227,198,74,.08)" stroke="#e3c64a" stroke-width="3"/><path class="rld" d="M-22 2l15 16 30-34" fill="none" stroke="#f0d968" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>${rlHead(3)}</g>
+  <!-- 5 operational: ours. Traffic on it, readings rising from it, the three operating domains above it -->
+  <g class="rlst on" data-i="4"><g class="rlx">
+   <ellipse cx="2031" cy="850" rx="640" ry="230" fill="url(#rlSpot)"/>
+   <rect x="1354" y="812" width="1354" height="76" fill="#B99C16"/><rect x="1354" y="815" width="1354" height="70" fill="#1b2421"/><path id="rlLane5" d="M1354 850H2708" stroke="#f3f1e8" stroke-opacity=".7" stroke-width="3" stroke-dasharray="26 22"/>
+   <g id="rlFlow"><path d="M1354 832H2708" stroke="#f0d968" stroke-width="7" stroke-linecap="round" stroke-dasharray="90 360" filter="url(#rlBlur)" class="rlf1"/><path d="M1354 832H2708" stroke="#fff6cf" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="90 360" class="rlf1"/>
+    <path d="M1354 868H2708" stroke="#7fb5a5" stroke-width="7" stroke-linecap="round" stroke-dasharray="70 300" filter="url(#rlBlur)" class="rlf2"/><path d="M1354 868H2708" stroke="#dff3ec" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="70 300" class="rlf2"/></g>
+   ${[['السلامة',2420],['الصيانة',2031],['المسح والتقييم',1642]].map((d,k)=>`<g class="rldom"><path class="rld" d="M${d[1]} 812V756" stroke="#e3c64a" stroke-width="2" stroke-dasharray="3 6" fill="none"/><circle class="rlring" cx="${d[1]}" cy="850" r="13" fill="none" stroke="#f0d968" stroke-width="2.5"/><circle cx="${d[1]}" cy="850" r="5" fill="#f0d968"/>
+    <rect x="${d[1]-112}" y="706" width="224" height="50" rx="25" fill="#35594f" stroke="#e3c64a" stroke-width="2.2"/><text x="${d[1]}" y="739" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">${d[0]}</text>
+    <circle class="rlup" r="5" fill="#f0d968" data-x="${d[1]}"/></g>`).join('')}
+   <g class="rlhubg"><path class="rld" d="M2420 706V680H1642V706M2031 706V680M1912 680V628" fill="none" stroke="#e3c64a" stroke-width="2" stroke-dasharray="3 6"/><rect x="1794" y="576" width="236" height="52" rx="26" fill="#4D7F71" stroke="#B99C16" stroke-width="3"/><text x="1912" y="610" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">المنصة <tspan fill="#f0d968">الموحّدة</tspan></text></g>
+   ${['الحالة','العيوب','الفحص','الحوادث','أوامر العمل'].map((c,k)=>{const x=2530-k*250;return `<g class="rlchip"><path d="M${x} 888v26" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="3 4"/><rect x="${x-82}" y="914" width="164" height="42" rx="21" fill="var(--bgs)" stroke="var(--gold-hi)" stroke-width="1.6"/><text x="${x}" y="941" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${c}</text></g>`}).join('')}</g>${rlHead(4)}</g>
+  <!-- 6 removed, and after it retired -->
+  <g class="rlst" data-i="5"><g class="rlx">
+   ${Array.from({length:9},(_,k)=>{const x=2708+k*118,w=Math.max(30,104-k*9);return `<g class="rlblk" opacity="${(1-k*.1).toFixed(2)}"><rect x="${x}" y="812" width="${w}" height="76" fill="#B99C16"/><rect x="${x}" y="815" width="${w}" height="70" fill="#1b2421"/></g>`}).join('')}
+   <path class="rld" d="M2708 815H3900M2708 885H3900" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="12 9" fill="none"/>
+   <g id="rlEnd"><circle cx="3940" cy="850" r="34" fill="var(--bgs)" stroke="var(--mute)" stroke-width="2.5"/><path d="M3926 836l28 28M3954 836l-28 28" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><text x="3940" y="928" text-anchor="middle" font-size="24" font-weight="800" fill="var(--mute)">مُتقاعد</text></g></g>${rlHead(5)}</g>
+  <!-- the event that moves the road from one status to the next -->
+  ${RLGATE.map((g,i)=>g[3]?`<g class="rlgate"><path d="M${g[1]-56} ${g[2]}h112" stroke="#e3c64a" stroke-width="3"/><path d="M${g[1]} ${g[2]-9}l9 9-9 9-9-9z" fill="#e3c64a"/><rect x="${g[1]+78}" y="${g[2]-23}" width="186" height="46" rx="23" fill="var(--bgs)" stroke="#e3c64a" stroke-width="2"/><text x="${g[1]+171}" y="${g[2]+7}" text-anchor="middle" font-size="20" font-weight="800" fill="var(--gold-hi)">${g[0]}</text></g>`
+   :`<g class="rlgate"><path d="M${g[1]} ${g[2]-64}v128" stroke="#e3c64a" stroke-width="3"/><path d="M${g[1]} ${g[2]-9}l9 9-9 9-9-9z" fill="#e3c64a"/><rect x="${g[1]-112}" y="${g[2]-112}" width="224" height="46" rx="23" fill="var(--bgs)" stroke="#e3c64a" stroke-width="2"/><text x="${g[1]}" y="${g[2]-82}" text-anchor="middle" font-size="20" font-weight="800" fill="var(--gold-hi)">${g[0]}</text></g>`).join('')}
+  <rect id="rlOur" x="1362" y="528" width="1338" height="504" rx="34" fill="none" stroke="#e3c64a" stroke-width="9"/>
+ </g>
+ <!-- shown once the camera has pulled back -->
+ <g id="rlOv"><rect x="577" y="208" width="200" height="44" rx="22" fill="#e3c64a"/><text x="677" y="238" text-anchor="middle" font-size="21" font-weight="900" fill="#1a1a12">الجزء الخاص بنا</text><text x="677" y="476" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">التشغيل والصيانة <tspan fill="var(--gold-hi)" font-size="22" font-weight="800">· بعد التسليم</tspan></text></g>
+</svg>
+<div class="rlnav" role="group" aria-label="مراحل دورة الحياة">${LIFE.map((n,i)=>`<button data-i="${i}">${i+1}</button>`).join('')}<button data-i="6" class="all">${ic('grid','currentColor',1.9)}</button></div></div>`,
+ (tl,sc)=>{const W=$('#rlW',sc),st=$$('.rlst',sc),gates=$$('.rlgate',sc),nav=$$('.rlnav button',sc),S=1354/4062;
+  const cam=(i)=>i>5?{x:0,y:(520-1040*S)/2,scale:S}:{x:-RLP[i][0],y:-RLP[i][1],scale:1};
+  const mark=i=>nav.forEach((b,k)=>b.classList.toggle('on',k==i));
+  const dim=on=>{st.forEach((g,k)=>gsap.to(g,{opacity:on&&k!=4?.42:1,duration:still?0:.6}));gsap.to(gates,{opacity:on?.4:1,duration:still?0:.6})};
+  gsap.set(W,{svgOrigin:'0 0'});gsap.set('#rlOv,#rlOur',{opacity:0});
+  if(still){gsap.set(W,cam(6));gsap.set('#rlPaveR',{attr:{x:500,width:854}});gsap.set('#rlFront',{opacity:0});dim(true);gsap.set('#rlOv,#rlOur',{opacity:1});mark(6);return}
+  /* everything starts undrawn; each stage draws itself when the camera reaches it */
+  const draw=$$('.rld',sc);draw.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;p._L=L;p._da=p.getAttribute('stroke-dasharray')});
+  const hide=()=>{st.forEach(g=>{gsap.set($$('.rlh>*,.rlpt,.rld2,.rldom,.rlchip,.rlblk,.rlhubg,#rlEnd,#rlSeal',g),{opacity:0});});gsap.set(gates,{opacity:0,scale:.6,transformOrigin:'50% 50%'});
+   gsap.set('#rlPaveR',{attr:{x:1354,width:0}});gsap.set('#rlFront',{x:0,opacity:0});gsap.set('#rlMark,#rlFlow,#rlLane5',{opacity:0})};
+  const reveal=(i,t)=>{const g=st[i],m=gsap.timeline();
+   m.fromTo($$('.rlh>*',g),{opacity:0,y:26},{opacity:1,y:0,duration:.7,stagger:.12,ease:'power3.out'},0);
+   $$('.rld',g).forEach((p,k)=>{if(p._da&&p._da!='1 0')m.fromTo(p,{opacity:0},{opacity:p.getAttribute('opacity')==='0'?0:1,duration:.8},.25+k*.08);else m.fromTo(p,{strokeDasharray:p._L,strokeDashoffset:p._L},{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},.25+k*.08)});
+   m.to($$('.rlpt,.rld2',g),{opacity:1,duration:.4,stagger:.12},.7);
+   if(i==2)m.set('#rlFront',{opacity:1},.6).to('#rlPaveR',{attr:{x:560,width:794},duration:2.2,ease:'power1.inOut'},.6).to('#rlFront',{x:-794,duration:2.2,ease:'power1.inOut'},.6);
+   if(i==3)m.to('#rlMark',{opacity:1,duration:.6},.3).fromTo('#rlSeal',{opacity:0,scale:1.8,rotation:-30,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:.7,ease:'back.out(1.8)'},1.1);
+   if(i==4)m.to('#rlLane5,#rlFlow',{opacity:1,duration:.6},.2).to($$('.rldom',g),{opacity:1,duration:.5,stagger:.25},.8).to($$('.rlchip',g),{opacity:1,y:0,duration:.4,stagger:.12},1.7).to($$('.rlhubg',g),{opacity:1,duration:.6},2.6);
+   if(i==5)m.to($$('.rlblk',g),{opacity:(k)=>1-k*.1,duration:.35,stagger:.09},.2).to('#rlEnd',{opacity:1,duration:.5},1.6);
+   return m};
+  hide();mark(0);
+  const m=gsap.timeline({paused:true}),HOLD=[2.8,3,3.6,3,6.4,3];let t=0;
+  LIFE.forEach((n,i)=>{m.addLabel('s'+i,t);m.add(()=>mark(i),t);
+   if(i)m.to(W,{...cam(i),duration:1.5,ease:'power3.inOut'},t),t+=1.1;else gsap.set(W,cam(0));
+   m.add(reveal(i),t);t+=HOLD[i];
+   if(i<5)m.to(gates[i],{opacity:1,scale:1,duration:.5,ease:'back.out(2)'},t-.9)});
+  /* pull back: the whole road in view, everything but our stage dimmed */
+  m.addLabel('s6',t).add(()=>mark(6),t).to(W,{...cam(6),duration:1.8,ease:'power3.inOut'},t).add(()=>dim(true),t+.9)
+   .fromTo('#rlOur',{opacity:0},{opacity:1,duration:.6},t+1.5).fromTo('#rlOv',{opacity:0,y:-10},{opacity:1,y:0,duration:.6},t+1.7);
+  loops.push(m);tl.add(()=>m.play(0),.5);
+  loop($$('.rlf1',sc),{strokeDashoffset:-450,duration:2.4,ease:'none',repeat:-1});loop($$('.rlf2',sc),{strokeDashoffset:370,duration:2.9,ease:'none',repeat:-1});
+  loop($$('.rlring',sc),{attr:{r:26},opacity:0,duration:1.5,ease:'power1.out',repeat:-1,stagger:.4});
+  $$('.rlup',sc).forEach((d,k)=>{const x=+d.dataset.x;gsap.set(d,{x,y:812});const u=gsap.timeline({repeat:-1,delay:k*.5}).fromTo(d,{y:812,opacity:1},{y:758,opacity:0,duration:1.2,ease:'power1.in'});loops.push(u)});
+  loop('#rlOur',{strokeOpacity:.5,duration:1.3,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  /* the numbered buttons jump to a stage; the last one to the whole road */
+  $('.rlnav',sc).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i<6){dim(false);gsap.to('#rlOv,#rlOur',{opacity:0,duration:.3})}m.play('s'+i)});});
 
 /* 14 identity + code */
 add(5,'الهوية والترميز','الهوية شيء… و<em>الموقع شيء آخر</em>',`<div class="cdw">
@@ -1850,6 +1853,7 @@ add(6,'من الفكرة إلى الشاشة','نتفق على الشكل <em>ق
    if(k=='sk')el('path',{d:'M250 120 l40-50 30 30 40-45',fill:'none',stroke:c,'stroke-width':2.5,class:'draw'},s);
    if(k=='ui')el('path',{d:'M250 110 q60-50 120-30',fill:'none',stroke:'#B99C16','stroke-width':5,'stroke-linecap':'round',class:'draw'},s);})});
 
+const rlCar=(c,flip)=>`<g${flip?' transform="scale(-1 1)"':''}><ellipse cx="0" cy="13" rx="27" ry="3.5" fill="#000" opacity=".3"/><path d="M-26 9v-8q0-4 4-4h6l6-9h17l8 9h8q4 0 4 4v8z" fill="${c}"/><path d="M-8-3l4-6h7v6zM6-3v-6h6l5 6z" fill="#1b2522" opacity=".75"/><circle cx="-14" cy="10" r="5.5" fill="#101614"/><circle cx="14" cy="10" r="5.5" fill="#101614"/><circle cx="-14" cy="10" r="2" fill="#8a9391"/><circle cx="14" cy="10" r="2" fill="#8a9391"/></g>`;
 /* 21 dev method: six phases as signs along one road; a car passes them in order and each lights up as it is reached */
 const DEVP=[['البدء','الميثاق والتهيئة','flag'],['التخطيط','الخطة وجمع المتطلبات','clip'],['التحليل','وثائق المتطلبات واعتمادها','search'],['التصميم','البنية · البيانات · التكامل · الواجهات','pen'],['البناء والاختبار','تخصيص · تكامل · ترحيل البيانات المكانية','code'],['النشر والتمكين','الإنتاج · التدريب','upload']];
 const DVX=i=>1241-i*226,DVY=i=>i%2?232:204;
@@ -2051,9 +2055,10 @@ const PADY=16,bul={a:0,x:PAN.w/2,tx:PAN.w/2};let outKey='';
 function outline(){if(+gsap.getProperty(panel,'opacity')===0)return;
   const w=+gsap.getProperty(panel,'width'),h=+gsap.getProperty(panel,'height'),r=Math.min(w,h)/2,a=bul.a;bul.x+=(bul.tx-bul.x)*.22;
   const key=w.toFixed(1)+'|'+h.toFixed(1)+'|'+a.toFixed(2)+'|'+bul.x.toFixed(1);if(key===outKey)return;outKey=key;
-  const g=x=>a*Math.exp(-((x-bul.x)**2)/(2*52*52));let top='',bot='';
-  if(Math.abs(a)>.05&&w>2*r+12)for(let x=r;x<=w-r;x+=6){top+=`L${x.toFixed(1)} ${(PADY-g(x)).toFixed(2)}`;bot=`L${x.toFixed(1)} ${(PADY+h+g(x)).toFixed(2)}`+bot}
-  const d=`M${r} ${PADY}${top}L${w-r} ${PADY}A${r} ${r} 0 0 1 ${w-r} ${PADY+h}${bot}L${r} ${PADY+h}A${r} ${r} 0 0 1 ${r} ${PADY}Z`;
+  /* the swell is a smooth bell centred on the pointer; the round ends grow with it, so it never ends in a step */
+  const g=x=>a*Math.exp(-((x-bul.x)**2)/(2*64*64)),gl=g(r),gr=g(w-r);let top='',bot='';
+  if(Math.abs(a)>.05&&w>2*r+12)for(let x=r+6;x<w-r;x+=6){top+=`L${x.toFixed(1)} ${(PADY-g(x)).toFixed(2)}`;bot=`L${x.toFixed(1)} ${(PADY+h+g(x)).toFixed(2)}`+bot}
+  const d=`M${r} ${(PADY-gl).toFixed(2)}${top}L${w-r} ${(PADY-gr).toFixed(2)}A${(r+gr).toFixed(2)} ${(r+gr).toFixed(2)} 0 0 1 ${w-r} ${(PADY+h+gr).toFixed(2)}${bot}L${r} ${(PADY+h+gl).toFixed(2)}A${(r+gl).toFixed(2)} ${(r+gl).toFixed(2)} 0 0 1 ${r} ${(PADY-gl).toFixed(2)}Z`;
   /* the glass itself is the plain capsule; only the thin swell outside it is painted here (even-odd: outline minus capsule) */
   const cap=`M${r} ${PADY}L${w-r} ${PADY}A${r} ${r} 0 0 1 ${w-r} ${PADY+h}L${r} ${PADY+h}A${r} ${r} 0 0 1 ${r} ${PADY}Z`;
   pfill.setAttribute('d',d+cap);prim.setAttribute('d',d)}
@@ -2061,11 +2066,11 @@ gsap.ticker.add(outline);
 /* hover, as on the map tools of the admin panel: the capsule swells at the pointer and follows it, the icon under it rises and grows
    with its neighbours following, and everything springs back when the pointer leaves */
 let waveRaf=0,waveX=null;
-const wave=()=>{waveRaf=0;const k=stage.getBoundingClientRect().width/1600;dbtns.forEach(b=>{const r=b.getBoundingClientRect(),d=waveX==null?1e9:Math.abs(waveX-(r.left+r.width/2))/k,m=Math.max(0,1-d/150),e=m*m*(3-2*m);b.style.scale=(1+.26*e).toFixed(3);b.style.translate='0 '+(-5*e).toFixed(1)+'px'})};
+const wave=()=>{waveRaf=0;const k=stage.getBoundingClientRect().width/1600;dbtns.forEach(b=>{const r=b.getBoundingClientRect(),d=waveX==null?1e9:Math.abs(waveX-(r.left+r.width/2))/k,m=Math.max(0,1-d/150),e=m*m*(3-2*m);b.style.scale=(1+.14*e).toFixed(3);b.style.translate='0 '+(-3*e).toFixed(1)+'px'})};
 if(!still){
   let swollen=false;
   panel.addEventListener('mousemove',e=>{if(!islReady)return;const r=panel.getBoundingClientRect();bul.tx=(e.clientX-r.left)/r.width*PAN.w;
-    if(!swollen){swollen=true;bul.x=bul.tx;gsap.to(bul,{a:10,duration:.4,ease:'back.out(2.4)',overwrite:true})}
+    if(!swollen){swollen=true;bul.x=bul.tx;gsap.to(bul,{a:8,duration:.45,ease:'back.out(2)',overwrite:true})}
     waveX=e.clientX;if(!waveRaf)waveRaf=requestAnimationFrame(wave)},false);
   panel.addEventListener('mouseleave',()=>{if(swollen){swollen=false;gsap.to(bul,{a:0,duration:.9,ease:'elastic.out(1,.32)',overwrite:true})}waveX=null;if(!waveRaf)waveRaf=requestAnimationFrame(wave)},false)}
 else outline();
