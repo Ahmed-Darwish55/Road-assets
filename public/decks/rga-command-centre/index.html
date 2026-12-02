@@ -786,13 +786,37 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #islgoo{position:absolute;left:0;top:0;width:100%;height:190px;z-index:59;pointer-events:none;filter:url(#gooF)}
 #islgoo i{position:absolute;left:50%;background:#000;display:block}
 #islgoo .gn{top:12px;height:38px;width:132px;border-radius:19px}#islgoo .gd{top:31px;border-radius:15px}
+
+/* v83 · the word مدار as drawn in the proposal: the alif is a road with a gold point above it */
+.mwm{display:inline-flex;align-items:baseline;direction:rtl;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;--mwd:var(--night)}
+:root[data-theme="light"] .mwm{--mwd:#fff}
+.mwa{height:.9em;width:.272em;margin:0 .045em;flex:none;overflow:visible}.mwa-r path:first-child{fill:currentColor}.mwa-l{fill:none;stroke:var(--mwd);stroke-width:4.5;stroke-dasharray:16 12}.mwa-d{fill:var(--gold-hi)}
+.mwp{font-style:normal;font-size:.4em;color:var(--gold-hi);margin-inline-start:.28em}
+.madar .mwm{font-size:30px}
+/* intro */
+#intro{position:absolute;left:-150px;top:-98px;width:1600px;height:900px;pointer-events:none;overflow:visible}
+#inring{fill:none;stroke:var(--ink);stroke-opacity:.34;stroke-width:3;stroke-dasharray:1}
+#inarc{fill:none;stroke:var(--gold-hi);stroke-width:7;stroke-linecap:round;stroke-dasharray:1}
+#inroad{fill:var(--green)}#inlane{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-dasharray:11 9}
+#inpin path{fill:var(--gold-hi)}#inpin circle{fill:var(--night)}:root[data-theme="light"] #inpin circle{fill:#fff}
+.inud{fill:var(--night);stroke:var(--ink);stroke-width:2.6}:root[data-theme="light"] .inud{fill:#fff}
+.inut{font:700 10.5px Cairo,sans-serif;fill:var(--ink);fill-opacity:.82}
+.inout{fill:none;stroke:var(--ink);stroke-opacity:.14;stroke-width:1;stroke-dasharray:2 7}.insat{fill:var(--gold-hi)}
+.inp{fill:var(--ink);fill-opacity:.7}.inp.gold{fill:var(--gold-hi);fill-opacity:1}
+.intx{position:absolute;left:-40px;top:112px;width:720px;height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.intx .mwm{font-size:196px}.mwrow{height:230px;display:flex;align-items:flex-end}
+.mlat{direction:ltr;font-size:30px;font-weight:700;letter-spacing:17px;margin:14px -17px 0 0;color:var(--ink)}.mlat b{color:var(--gold-hi);font-weight:700}
+.mrule{display:block;width:420px;height:2px;margin:30px 0 26px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.mdesc{margin:0;font-size:40px;font-weight:700;line-height:1.3}.mdesc-en{margin:6px 0 0;direction:ltr;font-size:22px;color:var(--mute);letter-spacing:.3px}
+.mtag{margin:26px 0 0;display:flex;align-items:center;gap:14px;font-size:21px;color:var(--sand,var(--mute))}.mtag i{width:6px;height:6px;border-radius:50%;background:var(--gold-hi)}
+.madar .mwm span{display:inline;font-size:inherit;color:inherit}.madar .mwm{color:var(--ink)}
 </style>
 </head>
 <body>
 <div id="fit"><div id="stage">
 <div id="world">
   <div class="top">
-    <div class="mark"><i></i><div><b>الهيئة العامة للطرق</b><span>مركز القيادة والتحكم المركزي</span></div><div class="madar" aria-label="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><b>مدار <em>بلس</em></b></div></div>
+    <div class="mark"><i></i><div><b>الهيئة العامة للطرق</b><span>مركز القيادة والتحكم المركزي</span></div><div class="madar" aria-label="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div></div>
     <div class="tools"><div class="nav"><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="ico" id="th" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن (T)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button><button class="ico" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ico" id="rp" aria-label="إعادة حركة الشريحة" title="إعادة الحركة (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7"/><path d="M10.5 1L7 4l3.500 3"/></svg></button><div class="count"><b id="cur">01</b> / <span id="tot"></span></div><div class="chap" id="chap"></div></div>
   </div>
   <div id="road"><svg viewBox="0 0 1600 118" preserveAspectRatio="none">
@@ -1210,6 +1234,54 @@ const PV={'الشاشة الموحّدة للمراقبة':['screen','dash'],'ج
 const AIQ='ما الطرق الأعلى في الحوادث خلال فترة محددة، ضمن منطقة معيّنة؟';
 const S=[];
 const add=(ch,eyebrow,h,html,on)=>S.push({ch,eyebrow,h,html,on});
+
+/* intro · مدار بلس: the mark, the name and what the platform is, in the words of the logo file */
+const MUNITS=['القيادة','العمليات','الأصول','الميدان','السلامة','المراقبة','البلاغات','التحليل'];
+S.push({ch:0,on:intro,raw:`<svg id="intro" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+<div class="intx"><div class="mwrow"><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div><div class="mlat">MADAR <b>PLUS</b></div><i class="mrule"></i>
+<p class="mdesc">المنصة الموحدة لإدارة وتشغيل الطرق</p><p class="mdesc-en">Unified Road Management &amp; Operations Platform</p>
+<p class="mtag"><span>من الميدان إلى القرار</span><i></i><span dir="ltr">From Field to Decision</span></p></div>`});
+function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
+  if(!g.dataset.b){g.dataset.b=1;
+    const df=el('defs',{},g),rg=el('radialGradient',{id:'inglow'},df);el('stop',{offset:'0','stop-color':'#4D7F71','stop-opacity':'.55'},rg);el('stop',{offset:'1','stop-color':'#4D7F71','stop-opacity':'0'},rg);
+    const cp=el('clipPath',{id:'inclip'},df);el('rect',{id:'inclipr',x:40,y:60,width:150,height:150},cp);
+    el('circle',{id:'inglo',cx:C[0],cy:C[1],r:430,fill:'url(#inglow)'},g);
+    const pg=el('g',{id:'inpts'},g);let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let i=0;i<56;i++){const a=i/56*Math.PI*2,c=el('circle',{cx:C[0]+Math.cos(a)*100*K,cy:C[1]+Math.sin(a)*100*K,r:2.2+rnd()*2.6,class:i%5?'inp':'inp gold'},pg);c._from={x:(rnd()-.5)*1700-(C[0]-800)*.6,y:(rnd()-.5)*900}}
+    const m=el('g',{id:'inmk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},g);
+    const orb=el('g',{id:'inorb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
+    el('circle',{id:'inring',cx:120,cy:120,r:100,pathLength:1},m);
+    el('path',{id:'inarc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
+    const rd=el('g',{'clip-path':'url(#inclip)'},m);el('path',{id:'inroad',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{id:'inlane',d:'M112 196C106 156 134 134 144 74'},rd);
+    const pin=el('g',{id:'inpin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
+    MUNITS.forEach((n,i)=>{const a=(-90+i*45)*Math.PI/180,cx=120+Math.cos(a)*100,cy=120+Math.sin(a)*100,r=121+17*Math.abs(Math.cos(a)),u=el('g',{class:'inu'},m);
+      el('circle',{cx,cy,r:6.2,class:'inud'},u);const t=el('text',{x:120+Math.cos(a)*r,y:120+Math.sin(a)*(r-3)+4,'text-anchor':'middle',class:'inut'},u);t.textContent=n})}
+  const pts=$$('.inp',g),units=$$('.inu',g);
+  tl.from('#inglo',{opacity:0,scale:.5,transformOrigin:'50% 50%',duration:1.6,ease:'power2.out'},0)
+    /* scattered points gather onto one orbit */
+    .from(pts,{x:i=>pts[i]._from.x,y:i=>pts[i]._from.y,duration:1.5,ease:'power3.inOut',stagger:{each:.008,from:'random'}},.15)
+    .from(pts,{opacity:0,duration:.4,stagger:{each:.008,from:'random'}},.15)
+    .fromTo('#inring',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},1.25)
+    .to(pts,{opacity:0,scale:0,transformOrigin:'50% 50%',duration:.5,stagger:{each:.006,from:'random'}},1.75)
+    .from('#inorb',{opacity:0,scale:.7,svgOrigin:'120 120',duration:1,ease:'power2.out'},1.7)
+    /* the eight units take their places on it */
+    .from($$('.inud',g),{scale:0,transformOrigin:'50% 50%',duration:.5,ease:'back.out(3)',stagger:.07},1.9)
+    .from($$('.inut',g),{opacity:0,duration:.5,stagger:.07},2.0)
+    /* the road rises from the field to the decision */
+    .fromTo('#inclipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.3)
+    .from('#inpin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.0)
+    .fromTo('#inarc',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.2,ease:'power2.inOut'},2.9)
+    /* the name */
+    .from(q('.mw1,.mw2'),{yPercent:45,opacity:0,duration:.8,ease:'back.out(1.6)',stagger:.14},2.5)
+    .from(q('.mwa-r'),{scaleY:0,transformOrigin:'50% 100%',duration:.8,ease:'back.out(1.4)'},2.75)
+    .from(q('.mwa-d'),{scale:0,transformOrigin:'50% 50%',duration:.7,ease:'elastic.out(1,.4)'},3.35)
+    .from(q('.mwp'),{opacity:0,x:30,duration:.5,ease:'power2.out'},3.45)
+    .from(q('.mlat'),{opacity:0,letterSpacing:'44px',duration:.9,ease:'power2.out'},3.4)
+    .from(q('.mrule'),{scaleX:0,duration:.7,ease:'power2.out'},3.75)
+    .from(q('.mdesc,.mdesc-en,.mtag'),{opacity:0,y:22,duration:.7,ease:'power2.out',stagger:.16},3.9);
+  loop('#inorb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});
+  loop('#inlane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop(q('.mwa-l'),{strokeDashoffset:-56,duration:1.6,ease:'none',repeat:-1});
+  loop('#inglo',{opacity:.7,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'})}
 
 /* 0 cover */
 S.push({ch:0,on:hero,raw:`<svg id="hero" viewBox="0 0 1600 900" aria-hidden="true"></svg>
@@ -2100,7 +2172,7 @@ if(!still){
 else outline();
 /* first load: the pill pops in, opens once to show what it holds, then rests */
 if(!still){gsap.fromTo(dock,{scale:.2,opacity:0},{scale:1,opacity:1,duration:.8,delay:.5,ease:'elastic.out(1,.55)'});
-  setTimeout(()=>{if(!live&&!islOpen){island(true);islT=setTimeout(()=>{if(!dock.matches(':hover')&&!panel.matches(':hover'))island(false)},3200)}},1500)}
+  setTimeout(()=>{if(!live&&!islOpen){island(true);islT=setTimeout(()=>{if(!dock.matches(':hover')&&!panel.matches(':hover'))island(false)},3200)}},7200)}
 
 /* road */
 const posts=$('#posts'),first=CHAPTERS.map((_,c)=>S.findIndex(s=>s.ch===c)),PX=c=>1500-c*(1400/8),X=i=>{const c=S[i].ch,len=(c<7?first[c+1]:N)-first[c];return PX(c)-((i-first[c])/len)*(1400/8)};
