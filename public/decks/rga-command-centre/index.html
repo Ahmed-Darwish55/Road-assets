@@ -1077,6 +1077,9 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .h-nd em i{display:none}.h-nd::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#074d31 38%,rgba(7,77,49,0));z-index:1}
 .h-nd b,.h-nd span{position:relative;z-index:2}
 .bdC[data-th="nd"] .bb,.bdC[data-th="nd"] .bg-v,.bdC[data-th="nd"] .bt-d,.bdC[data-th="nd"] .bm-rt.on,.bdC[data-th="hj"] .bb,.bdC[data-th="hj"] .bg-v,.bdC[data-th="hj"] .bt-d,.bdC[data-th="hj"] .bm-rt.on{filter:none}
+/* v122 */
+#road{transform:translateY(var(--rdy,0px))}
+#stage{overflow:visible!important;clip-path:inset(calc(-1 * var(--rdy,0px)) 0 calc(-1 * var(--rdy,0px)) 0)}
 </style>
 </head>
 <body>
@@ -1315,8 +1318,9 @@ const stage=$('#stage');
 /* the stage is a tablet screen: leave room around it for the bezel */
 addEventListener('fullscreenchange',()=>fit());
 function fit(){/* v119 · the tablet fills the window, leaving a margin on every side; the 1600×900 stage sits centred inside it and the tablet's own background and road run on to its edges */
-  const fs=!!document.fullscreenElement,m=fs?.035:.05,W=innerWidth*(1-2*m),Hm=innerHeight*(1-2*m),k=Math.min(Hm/900,W/1600),H=900*k,dev=document.getElementById('dev');
-  dev.style.width=W+'px';dev.style.height=H+'px';stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k)}
+  const fs=!!document.fullscreenElement,m=Math.round(Math.min(innerWidth*(fs?.03:.05),innerHeight*(fs?.05:.08))),W=innerWidth-2*m,H=innerHeight-2*m,k=Math.min(H/900,W/1600),dev=document.getElementById('dev');
+  /* the same margin, in pixels, on all four sides; when the window is taller than the stage the bottom road drops to the tablet's edge */
+  dev.style.width=W+'px';dev.style.height=H+'px';stage.style.transform='scale('+k+')';document.documentElement.style.setProperty('--sc',k);document.documentElement.style.setProperty('--rdy',Math.max(0,(H-900*k)/2/k)+'px')}
 addEventListener('resize',fit);fit();
 
 /* ================= icons ================= */
