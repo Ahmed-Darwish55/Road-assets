@@ -1030,6 +1030,16 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .hjO{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px}.hjO li{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;font-weight:600;line-height:1.5}
 .hjO b{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:900;color:#1a1a12;background:var(--gold-hi);margin-top:1px}
 .hj3{grid-template-columns:500px 1fr;gap:30px}.hjT{gap:12px}.hj3 .lead{font-size:16.5px;margin-top:4px}.hj3 .hjF li{font-size:15.5px;padding:5px 0}.hj3 .hjF i{width:30px;height:30px}
+/* v116 · integrations patch panel */
+.igcard rect{fill:rgba(var(--ink-rgb),.05);stroke:rgba(var(--ink-rgb),.3);stroke-width:1.5}.igic{fill:rgba(227,198,74,.13)}
+.igw{fill:none;stroke:#3a4743;stroke-width:9;stroke-linecap:round}:root[data-theme="light"] .igw{stroke:#8d9a95}
+.igf{fill:none;stroke:#e3c64a;stroke-width:2.6;stroke-dasharray:6 8;stroke-linecap:round}
+.igplug rect{fill:#e3c64a}.igled{fill:none}.igled2{stroke:#14231f;stroke-width:2}
+/* v117 · integrations orbit */
+.igorb{fill:none;stroke:var(--gold-hi);stroke-opacity:.55;stroke-width:1.6}.igorb.o2{stroke:var(--ink);stroke-opacity:.2;stroke-width:1;stroke-dasharray:2 8}
+.igbm{fill:none;stroke:#e3c64a;stroke-opacity:.38;stroke-width:1.6}.igpd{fill:#fff6c8;filter:drop-shadow(0 0 5px #e3c64a)}
+.igring{fill:none;stroke:#e3c64a;stroke-width:2}
+.ignh{fill:rgba(227,198,74,.1)}.ignc{fill:var(--bgs);stroke:var(--gold-hi);stroke-width:3.2}
 </style>
 </head>
 <body>
@@ -1716,20 +1726,27 @@ add(2,'لكل فئة لوحتها','المنصة نفسها… <em>بعين كل
  (tl,sc)=>{const show=(i,a=true)=>{$$('.ptab',sc).forEach((t,k)=>t.setAttribute('aria-selected',k==i));$('#pscreen').innerHTML=PERSONAS[i][2].map(v=>{const m=PV[v]||['screen','dash'];return `<div class="v"><div class="vh"><span class="vi">${ic(m[0],'currentColor',1.7)}</span>${ill(m[1])}</div><span class="vt">${v}</span></div>`}).join('');a&&!still&&gsap.from('#pscreen .v',{y:30,opacity:0,scale:.9,duration:.45,stagger:.08,ease:'back.out(1.7)'})};
   if(!sc.dataset.b){sc.dataset.b=1;$('.ptabs',sc).addEventListener('click',e=>{const t=e.target.closest('.ptab');if(t)show(+t.dataset.i)})}show(0,false);tl.from('#pscreen .v',{y:30,opacity:0,duration:.45,stagger:.08},.7)});
 
-/* 12 integrations · v112: only what is done, as stations on one road that runs into the platform; no counts */
-add(2,'التكاملات','نقاط التكامل… <em>ما تمّ ربطه بالمنصة</em>',(()=>{const D=INTEG.map((x,i)=>[x[0],IG_I[i],x[1]]).filter(x=>x[2]=='done'),n=D.length,X=i=>1250-i*(1010/(n-1)),Y=i=>i%2?318:206,
-  P='M1354 262C1320 262 1300 206 1250 206'+D.slice(1).map((_,k)=>{const i=k+1,h=(X(k)-X(i))/2;return `S${X(i)+h} ${Y(i)} ${X(i)} ${Y(i)}`}).join('')+`S150 262 96 262`;
- return `<svg id="igs" viewBox="0 0 1354 524" style="width:100%;height:100%;overflow:visible"><path class="igr" d="${P}" fill="none" stroke="#B99C16" stroke-width="54"/><path class="igr" id="igP" d="${P}" fill="none" stroke="#1b2522" stroke-width="47"/><path id="igL" d="${P}" fill="none" stroke="#f3f1e8" stroke-opacity=".65" stroke-width="3" stroke-dasharray="22 18"/>
- ${D.map((x,i)=>{const px=X(i),py=Y(i),up=!(i%2),ty=up?py-78:py+96;return `<g class="igst"><path d="M${px} ${up?py-58:py+40}V${up?py-40:py+58}" stroke="var(--gold-hi)" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="37" fill="var(--bgs)" stroke="var(--gold-hi)" stroke-width="4"/>${AIC(x[1],px,py,'var(--gold-hi)',1.35,1.8)}<circle class="igok" cx="${px+27}" cy="${py-27}" r="12"/><path class="igokc" d="M${px+21.500} ${py-27}l4 4 7-8"/>
-  <text x="${px}" y="${ty}" text-anchor="middle" font-size="23" font-weight="900" fill="var(--ink)">${x[0]}</text></g>`}).join('')}
- <g id="igHub"><circle cx="72" cy="262" r="70" fill="#4D7F71" stroke="#e3c64a" stroke-width="5"/><text x="72" y="254" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">المنصة</text><text x="72" y="284" text-anchor="middle" font-size="22" font-weight="900" fill="#e3c64a">الموحّدة</text></g>
- <g id="igCar"><circle r="19" fill="none" stroke="#e3c64a" stroke-opacity=".5" stroke-width="2"/><path d="M-13 0L9 -10L3 0L9 10Z" fill="#e3c64a"/></g></svg>`})(),
- (tl,sc)=>{const g=$('#igs',sc),st=$$('.igst',sc),P=$('#igP',sc),L=P.getTotalLength(),car=$('#igCar',sc),o={t:0},put=()=>{const q=P.getPointAtLength(o.t*L),q2=P.getPointAtLength(Math.min(L,o.t*L+2));car.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+180})`)};put();
-  $$('.igr',sc).forEach(r=>gsap.set(r,{strokeDasharray:L+2,strokeDashoffset:L+2}));gsap.set('#igL',{opacity:0});
-  tl.to($$('.igr',sc),{strokeDashoffset:0,duration:2.4,ease:'power1.inOut'},.3).to(o,{t:.93,duration:2.4,ease:'power1.inOut',onUpdate:put},.3).to('#igL',{opacity:1,duration:.4},2.5).to(car,{opacity:0,duration:.3},2.6)
-    .from('#igHub',{scale:0,transformOrigin:'50% 50%',duration:.8,ease:'elastic.out(1,.5)'},2.4);
-  st.forEach((x,i)=>{const at=.3+2.4*(.07+.105*i);tl.from(x,{opacity:0,y:i%2?26:-26,duration:.5,ease:'back.out(1.8)'},at).from(x.querySelectorAll('.igok,.igokc'),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(3)'},at+.35)});
-  tl.add(()=>loop('#igL',{strokeDashoffset:80,duration:1.6,ease:'none',repeat:-1}),2.9)});
+/* 12 integrations · v117: an orbit (مدار) — the platform is the glowing core, the completed integrations sit on one orbit around it and feed it with light */
+add(2,'التكاملات','نقاط التكامل… <em>ما تمّ ربطه بالمنصة</em>',(()=>{const D=INTEG.map((x,i)=>[x[0],IG_I[i],x[1]]).filter(x=>x[2]=='done'),C=[677,262],RX=540,RY=186,AN=[-150,-110,-70,-30,30,70,110,150];
+ return `<svg id="igs" viewBox="0 0 1354 524" style="width:100%;height:100%;overflow:visible"><defs><radialGradient id="igG"><stop offset="0" stop-color="#e3c64a" stop-opacity=".42"/><stop offset=".5" stop-color="#4D7F71" stop-opacity=".2"/><stop offset="1" stop-color="#4D7F71" stop-opacity="0"/></radialGradient><radialGradient id="igCore" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#77b3a0"/><stop offset="1" stop-color="#2f594c"/></radialGradient></defs>
+ <ellipse cx="${C[0]}" cy="${C[1]}" rx="330" ry="230" fill="url(#igG)" id="igGlow"/>
+ <ellipse class="igorb o2" cx="${C[0]}" cy="${C[1]}" rx="${RX*.62}" ry="${RY*.62}"/><ellipse class="igorb" id="igOrb" pathLength="1" cx="${C[0]}" cy="${C[1]}" rx="${RX}" ry="${RY}"/>
+ ${D.map((x,i)=>{const a=AN[i]*Math.PI/180,px=C[0]+Math.cos(a)*RX,py=C[1]+Math.sin(a)*RY,mx=(px+C[0])/2,my=(py+C[1])/2+(py<C[1]?-46:46);return `<path class="igbm" d="M${px.toFixed(1)} ${py.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${C[0]} ${C[1]}"/>`}).join('')}
+ <g id="igPulse"></g>
+ <g id="igHub"><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle cx="${C[0]}" cy="${C[1]}" r="92" fill="url(#igCore)" stroke="#e3c64a" stroke-width="4"/><circle cx="${C[0]}" cy="${C[1]}" r="80" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/><text x="${C[0]}" y="${C[1]-4}" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">المنصة</text><text x="${C[0]}" y="${C[1]+30}" text-anchor="middle" font-size="27" font-weight="900" fill="#f0d968">الموحّدة</text></g>
+ ${D.map((x,i)=>{const a=AN[i]*Math.PI/180,px=C[0]+Math.cos(a)*RX,py=C[1]+Math.sin(a)*RY,up=py<C[1];return `<g class="ign"><circle class="ignh" cx="${px}" cy="${py}" r="46"/><circle class="ignc" cx="${px}" cy="${py}" r="36"/>${AIC(x[1],px,py,'var(--gold-hi)',1.3,1.8)}<circle class="igok" cx="${px+27}" cy="${py-27}" r="12"/><path class="igokc" d="M${px+21.5} ${py-27}l4 4 7-8"/><text x="${px}" y="${up?py-56:py+72}" text-anchor="middle" font-size="21.5" font-weight="900" fill="var(--ink)">${x[0]}</text></g>`}).join('')}</svg>`})(),
+ (tl,sc)=>{const g=$('#igs',sc),ns=$$('.ign',sc),bs=$$('.igbm',sc),pg=$('#igPulse',sc),rg=$$('.igring',sc);pg.innerHTML='';
+  bs.forEach(p=>{const L=p.getTotalLength();p._L=L;gsap.set(p,{strokeDasharray:L,strokeDashoffset:L})});gsap.set(rg,{scale:1,opacity:0,transformOrigin:'50% 50%'});
+  tl.from('#igGlow',{opacity:0,scale:.4,transformOrigin:'50% 50%',duration:1.4,ease:'power2.out'},.2)
+    .from('#igHub',{scale:0,transformOrigin:'50% 50%',duration:.9,ease:'elastic.out(1,.55)'},.4)
+    .fromTo('#igOrb',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},.8).from('.igorb.o2',{opacity:0,duration:.8},1.2)
+    .from(ns,{scale:0,opacity:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(2.2)',stagger:.14},1.3)
+    .to(bs,{strokeDashoffset:0,duration:.7,ease:'power2.out',stagger:.14},1.6)
+    .add(()=>{gsap.set('#igOrb',{strokeDasharray:'.004 .012',strokeDashoffset:0});
+      /* light keeps travelling from every integration into the core, and the core answers with a ripple */
+      bs.forEach((p,i)=>{const d=el('circle',{r:4.5,class:'igpd'},pg),o={t:0};loop(o,{t:1,duration:1.9,ease:'power1.in',repeat:-1,delay:i*.24,repeatDelay:.5,onUpdate:()=>{const q=p.getPointAtLength(o.t*p._L);d.setAttribute('cx',q.x);d.setAttribute('cy',q.y);d.setAttribute('opacity',o.t<.08?o.t/.08:o.t>.9?(1-o.t)/.1:1)}})});
+      rg.forEach((r,i)=>loop(r,{scale:1.9,opacity:0,duration:2.4,ease:'power1.out',repeat:-1,delay:i*1.2,startAt:{scale:1,opacity:.7}}));
+      loop('#igOrb',{strokeDashoffset:-1,duration:60,ease:'none',repeat:-1});loop('#igGlow',{opacity:.7,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'})},3)});
 
 /* 6 before / after */
 add(3,'ما تحقّق','لم يكن موجودًا… <em>وأصبح موجودًا</em>',`<div class="ba"><div class="tabs" role="tablist">${WINS.map((w,i)=>`<button class="tab pop" role="tab" aria-selected="${i==0}" data-i="${i}"><span class="n">0${i+1}</span><span class="ti2">${ic(WIN_I[i])}</span>${w.t}</button>`).join('')}</div>
