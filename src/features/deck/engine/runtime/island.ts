@@ -9,7 +9,6 @@ export default function island(deck: DeckContext) {
   const { $, $$, N, el, ic, stage, still } = deck;
   const { apps, chapters } = deck.data;
   deck.island = island;
-  deck.loop = loop;
   /* dock: a Dynamic Island at the top of the screen. Opening follows the iOS 26 glass menu:
    the control swells, a drop leaves it and falls to the centre of where the panel will be, then the drop spreads into the panel with a bounce. */
   const dock = $("#dock");
@@ -744,12 +743,4 @@ export default function island(deck: DeckContext) {
     x: X(0) + 40,
     y: 96,
   });
-  /* ================= motion ================= */
-  deck.loops = [];
-  function loop(t, v) {
-    if (still) return;
-    const tw = gsap.to(t, v);
-    deck.loops.push(tw);
-    return tw;
-  }
 }
