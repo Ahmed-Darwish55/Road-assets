@@ -965,6 +965,16 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .cps{display:flex;align-items:center;gap:6px;direction:ltr}.cps b{display:inline-block;min-width:52px;text-align:center;font-size:22px;font-weight:900;color:var(--gold-hi);font-variant-numeric:tabular-nums}
 .cps button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.22);font-size:19px;font-weight:700;line-height:1;display:grid;place-items:center;color:var(--ink)}.cps button:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
 .cpgo{height:34px;padding:0 16px;border-radius:99px;background:var(--gold-hi);color:#1a1a12;font-size:15px;font-weight:900}:root[data-theme="light"] .cpgo{color:#fff}
+
+/* v98 · position rail */
+#rail{position:absolute;left:26px;top:232px;width:112px;z-index:4;direction:ltr;text-align:left;transition:opacity .4s}#rail.off{opacity:0;pointer-events:none}
+.rlh b{display:block;font-size:40px;font-weight:900;line-height:1;color:var(--gold-hi)}.rlh span{display:block;margin-top:6px;font-size:15px;font-weight:700;line-height:1.35;direction:rtl;text-align:left}
+#rail ol{list-style:none;margin:18px 0 0;padding:0;position:relative}#rail ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1.5px;background:rgba(var(--ink-rgb),.18)}
+#rail li{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:26px;cursor:pointer;padding:3px 0}
+#rail li i{flex:none;width:11.5px;height:11.5px;margin-top:3px;border-radius:50%;background:var(--bgs);border:1.5px solid rgba(var(--ink-rgb),.4);position:relative;z-index:1;transition:all .3s}
+#rail li span{display:none;font-size:12.5px;line-height:1.4;font-weight:700;direction:rtl;text-align:left;color:var(--ink)}
+#rail li.done i{background:var(--gold);border-color:var(--gold)}#rail li.on i{background:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 0 4px rgba(227,198,74,.22)}#rail li.on span{display:block}
+#rail li:hover i{border-color:var(--gold-hi)}#rail em{display:block;margin-top:12px;font-style:normal;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -2575,7 +2585,7 @@ function enter(i){const sc=$('#s'+i);if(sc._ctx){sc._ctx.revert();sc._ctx=null}l
   q('svg.idraw').forEach((sv,k)=>[...sv.children].forEach(p=>{if(!p.getTotalLength)return;const l=p.getTotalLength()+1;tl.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:.9,ease:'power2.out'},.6+k*.05)}));
   q('[data-n]').forEach(b=>{const o={v:0},n=+b.dataset.n;tl.to(o,{v:n,duration:1.3,ease:'power2.out',onUpdate(){b.textContent=Math.round(o.v).toLocaleString('en')+(b.dataset.s||'')}},.6)});
   if(still)tl.progress(1)})}
-function mark(i){const c=S[i].ch;$$('.post').forEach((p,k)=>p.classList.toggle('on',k<=c));{const cu=$('#cur'),v=String(i+1).padStart(2,'0');if(cu.textContent!==v&&!still){gsap.timeline().to(cu,{rotationX:90,duration:.14,ease:'power2.in',transformPerspective:300}).add(()=>cu.textContent=v).fromTo(cu,{rotationX:-90},{rotationX:0,duration:.34,ease:'back.out(2.4)'})}else cu.textContent=v}if(window.__cnt)window.__cnt(i);$('#chap').textContent=CHAPTERS[c]}
+function mark(i){const c=S[i].ch;$$('.post').forEach((p,k)=>p.classList.toggle('on',k<=c));{const cu=$('#cur'),v=String(i+1).padStart(2,'0');if(cu.textContent!==v&&!still){gsap.timeline().to(cu,{rotationX:90,duration:.14,ease:'power2.in',transformPerspective:300}).add(()=>cu.textContent=v).fromTo(cu,{rotationX:-90},{rotationX:0,duration:.34,ease:'back.out(2.4)'})}else cu.textContent=v}if(window.__cnt)window.__cnt(i);if(window.__rail)window.__rail(i);$('#chap').textContent=CHAPTERS[c]}
 /* v84 · between stations the deck pulls back to the map of the eight stations, drives to the next one and goes into it */
 let zm=null,zmT=null,zmO={t:0},zmPut=null;
 function zmBuild(){zm=document.createElement('div');zm.id='zmap';
@@ -2739,6 +2749,12 @@ $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(
   if(!still)gsap.fromTo(b,{scale:.8},{scale:1,duration:.4,ease:'elastic.out(1,.4)'})},false);
  addEventListener('pointerdown',e=>{if(open&&!P.contains(e.target)&&!cnt.contains(e.target))toggle(false)},false);
  addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'){toggle(false);return}if(/^\d$/.test(e.key)){const n=+(String(pick+1)+e.key)%100,v=n>=1&&n<=N?n:+e.key;if(v>=1){pick=v-1;show()}e.stopPropagation()}if(e.key==='Enter'&&!e.target.closest('button')){const t=pick;toggle(false);if(t!==cur)go(t)}},true)}
+/* v98 · where am I: a rail on the left edge — the station, and its slides one under the other with the current one named */
+{const rail=document.createElement('nav');rail.id='rail';rail.setAttribute('aria-label','موقعك في العرض');world.appendChild(rail);let lastC=-1;
+ const build=c=>{const a=first[c],b=c<7?first[c+1]:N;rail.innerHTML=`<div class="rlh"><b>0${c+1}</b><span>${CHAPTERS[c]}</span></div><ol>${S.slice(a,b).map((x,k)=>`<li data-i="${a+k}"><i></i><span>${x.eyebrow&&x.eyebrow!==CHAPTERS[c]?x.eyebrow:CHAPTERS[c]}</span></li>`).join('')}</ol><em></em>`};
+ window.__rail=i=>{const c=S[i].ch,raw=!!S[i].raw;rail.classList.toggle('off',raw);if(c!==lastC){build(c);lastC=c;if(!still&&!raw)gsap.from(rail.querySelectorAll('.rlh,li'),{opacity:0,x:-14,duration:.4,stagger:.04,ease:'power2.out',delay:.3})}
+  const ls=[...rail.querySelectorAll('li')];ls.forEach(l=>{const k=+l.dataset.i;l.classList.toggle('on',k===i);l.classList.toggle('done',k<i)});rail.querySelector('em').textContent=`${i-first[c]+1} / ${ls.length}`};
+ rail.addEventListener('click',e=>{const l=e.target.closest('li');if(l)go(+l.dataset.i)},false);window.__rail(cur)}
 window.__go=go;window.__n=N;
 mark(0);enter(0);
 })();
