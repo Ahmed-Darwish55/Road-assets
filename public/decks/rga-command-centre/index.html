@@ -836,6 +836,31 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .lpeq{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}.lpeq span{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600}.lpeq i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(227,198,74,.13);color:var(--gold-hi)}.lpeq i svg{width:19px;height:19px}
 .lpbar{display:flex;height:36px;border-radius:18px;overflow:hidden;margin-top:12px;font-size:15.5px;font-weight:700;color:#1a1a12}.lpbar div{display:grid;place-items:center;transform-origin:100% 50%}
 .lp2 #goPav{position:absolute;left:0;bottom:4px}
+
+/* v87 · six phases: figures up beside the title, the road in the middle, the cycle as one light line under it */
+.dvw{position:relative;grid-template-rows:1fr auto;align-content:stretch}.dvw>svg{align-self:center}
+.dvstat{position:absolute;left:0;top:-92px;display:flex;gap:0;direction:rtl}
+.dvstat>div{display:flex;align-items:center;gap:12px;padding:0 26px}.dvstat>div+div{border-inline-start:1.5px solid rgba(var(--ink-rgb),.16)}
+.dvstat i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(227,198,74,.13);color:var(--gold-hi)}.dvstat i svg{width:22px;height:22px}
+.dvstat b{font-size:50px;font-weight:900;line-height:1;color:var(--gold-hi)}.dvstat span{font-size:18px;color:var(--mute);white-space:nowrap}.dvstat>div{padding:0 22px}
+.dvcy{display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:6px}
+.dvcyh{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:700}.dvcyh svg{width:22px;height:22px;color:var(--gold-hi)}
+.dvcys{display:flex;align-items:center;gap:12px;font-size:18px}.dvcys span{padding:7px 18px;border-radius:99px;background:rgba(var(--ink-rgb),.07);font-weight:600}.dvcys i{font-style:normal;color:var(--gold-hi);font-weight:900}.dvcys em{font-style:normal;color:var(--mute);margin-inline-start:10px}
+
+/* v88 · Hajj and Umrah slide */
+.hj{display:grid;grid-template-columns:1.22fr 1px 1fr;gap:34px;height:100%;align-items:stretch}
+.hj h3{font-size:23px;margin:0}.hj .lead{font-size:18px;margin:4px 0 0}
+.hjA{display:flex;flex-direction:column;min-width:0}#hjS{width:100%;flex:1;min-height:0;overflow:visible;margin:4px 0 8px}
+.hjdiv{background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.6}
+.hjmoon{fill:var(--gold-hi)}.hjstar{fill:var(--gold-hi)}.hjmin{fill:var(--ink);fill-opacity:.2}
+.hjpl{fill:rgba(var(--ink-rgb),.05)}.hjring{fill:none;stroke:var(--gold-hi);stroke-opacity:.34;stroke-width:1.3;stroke-dasharray:2 7}
+.hjkf{fill:#0b0e0d;stroke:#2c3330;stroke-width:1}.hjp{fill:var(--ink);fill-opacity:.82}.hjp.g{fill:var(--gold-hi);fill-opacity:1}
+.hjrd{fill:none;stroke:#1d2623;stroke-width:22}.hjrd.e{stroke:#B99C16;stroke-width:26}.hjrl{fill:none;stroke:#f3f1e8;stroke-opacity:.7;stroke-width:2;stroke-dasharray:10 8}
+.hjE{display:flex;flex-wrap:wrap;gap:10px 12px}.hjE span{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:600;padding:8px 16px;border-radius:99px;background:rgba(var(--ink-rgb),.07)}.hjE svg{width:19px;height:19px;color:var(--gold-hi);flex:none}
+.hjB{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}.hjph{height:400px;overflow:visible}
+.hjF{list-style:none;margin:14px 0 0;padding:0}.hjF li{display:flex;align-items:center;gap:14px;font-size:20.5px;padding:13px 0;border-bottom:1px solid rgba(var(--ink-rgb),.1)}.hjF li:last-child{border-bottom:0}
+.hjF i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(227,198,74,.13);color:var(--gold-hi);flex:none}.hjF i svg{width:21px;height:21px}
+.hjB h3{white-space:nowrap;font-size:21px}.hjE{gap:8px 10px}.hjE span{padding:6px 14px;font-size:17.5px}.hj{grid-template-columns:1.16fr 1px 1fr;gap:30px}
 </style>
 </head>
 <body>
@@ -2005,7 +2030,8 @@ add(6,'كيف نبني','ست مراحل <em>لتطوير المنصة</em>',`<d
    <foreignObject x="${x-104}" y="${y+44}" width="208" height="70"><p xmlns="http://www.w3.org/1999/xhtml" class="dvds">${p[1]}</p></foreignObject></g>`}).join('')}
   <g id="dvCar"><g id="dvCarIn">${rlCar('#e3c64a',0)}</g></g>
  </svg>
- <div class="dvb">${tiles([[20,'نشاطًا في الخطة','','tasks'],[14,'دورًا في فريق التنفيذ','','team']],2)}<div class="card pop" style="border-right:5px solid var(--gold)">${hb('sync','كل دورة تكرر خمس خطوات')}<p>متطلبات ← تصميم ← بناء وتكامل ← اختبار وترحيل ← نشر وتمكين، ثم تُراجَع مع الهيئة.</p></div></div></div>`,
+ <div class="dvcy rise"><b class="dvcyh">${ic('sync')}<span>كل دورة تكرر خمس خطوات</span></b><div class="dvcys">${['متطلبات','تصميم','بناء وتكامل','اختبار وترحيل','نشر وتمكين'].map((x,i)=>`${i?'<i>←</i>':''}<span>${x}</span>`).join('')}<em>ثم تُراجَع مع الهيئة</em></div></div>
+ <div class="dvstat">${[[20,'نشاطًا في الخطة','tasks'],[14,'دورًا في فريق التنفيذ','team']].map(t=>`<div class="pop"><i>${ic(t[2])}</i><b data-n="${t[0]}">0</b><span>${t[1]}</span></div>`).join('')}</div></div>`,
  (tl,sc)=>{const path=$('#dvPath',sc),L=path.getTotalLength(),car=$('#dvCar',sc),cin=$('#dvCarIn',sc),sts=$$('.dvst',sc),at=sts.map((g,i)=>(1354-DVX(i))/1354);
   const place=t=>{const p=path.getPointAtLength(L*t),q=path.getPointAtLength(Math.min(L,L*t+2));cin.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(p.y-15).toFixed(1)}) rotate(${(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+180).toFixed(1)}) scale(1.25)`)};
   const lit=n=>sts.forEach((g,i)=>g.classList.toggle('on',i<n));
@@ -2065,13 +2091,36 @@ add(7,'التوسّع','التوسّع في المنصة… <em>تكامل مع 
        const c={t:0};gsap.set(r.car,{opacity:1});const tw=gsap.to(c,{t:1,duration:2.6+k%3*.5,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:()=>{const p=at(r,.16+c.t*.84);gsap.set(r.car,{x:p.x,y:p.y})}});loops.push(tw)},t0+1.3)});
   tl.add(()=>{loop('#exRing',{rotation:360,transformOrigin:'50% 50%',duration:16,ease:'none',repeat:-1});loop('#exHalo',{opacity:.55,duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut'})},1);});
 
-/* 24 hajj + field */
-add(7,'قادم','الحج والعمرة… و<em>المركز في يد الميدان</em>',`<div class="split" style="grid-template-columns:1fr 1fr">
- <div><h3 data-in style="font-size:22px">تكاملات جاهزية الحج والعمرة</h3><p class="lead" data-in style="font-size:18px;margin-top:4px">غرفة عمليات للطرق التي يسلكها ضيوف الرحمن خارج النطاق العمراني.</p>
- <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px">${ENTITIES.map(e=>`<div class="chip pop" style="border-style:dashed;justify-content:flex-start;border-radius:14px;padding:16px 20px;font-size:20px"><span class="ci">${ic('building')}</span>${e}</div>`).join('')}</div></div>
- <div style="display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:center"><svg viewBox="0 0 230 440" class="pop" style="height:440px"><rect x="20" y="6" width="190" height="428" rx="30" fill="#0d1714" stroke="var(--gold-hi)" stroke-width="4"/><rect x="34" y="40" width="162" height="290" rx="10" fill="var(--panel)"/><path class="draw" d="M50 300 C80 240 120 270 140 200 S180 120 185 70" fill="none" stroke="var(--gold-hi)" stroke-width="4" stroke-dasharray="9 8"/><circle id="ptt" cx="115" cy="380" r="30" fill="#A8483D" stroke="#f3f1e8" stroke-width="3"/><circle class="pop" cx="185" cy="70" r="9" fill="#e3c64a"/><circle class="pop" cx="50" cy="300" r="9" fill="#4D7F71" stroke="#f3f1e8" stroke-width="2"/></svg>
- <div><h3 data-in style="font-size:22px">تطبيق ميداني على أجهزة الاتصال</h3><div style="height:12px"></div><ul>${FIELD.map((f,k)=>`<li class="rise" style="display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.5;padding:13px 16px;margin-bottom:10px;border-radius:10px;border:1px dashed var(--line);background:var(--card)"><span class="li-i">${ic(['pin','route','cam','tasks','clip'][k])}</span>${f}</li>`).join('')}</ul></div></div></div>`,
- ()=>loop('#ptt',{attr:{r:34},duration:.9,yoyo:true,repeat:-1,ease:'sine.inOut'}));
+/* 24 hajj + field · v88: the Kaaba, the tawaf around it and the road that leads there; the field device beside it. Same words as before */
+add(7,'قادم','الحج والعمرة… و<em>المركز في يد الميدان</em>',`<div class="hj">
+ <div class="hjA"><h3 data-in>تكاملات جاهزية الحج والعمرة</h3><p class="lead" data-in>غرفة عمليات للطرق التي يسلكها ضيوف الرحمن خارج النطاق العمراني.</p>
+  <svg id="hjS" viewBox="0 0 640 250" aria-hidden="true">
+   <g class="hjsky"><path class="hjmoon" d="M96 30a26 26 0 1 0 22 40a21 21 0 1 1 -22 -40z"/>${[[150,28,2.2],[196,62,1.6],[60,84,1.8],[236,24,1.4],[470,34,2],[540,70,1.5],[590,30,1.8],[420,66,1.3]].map(q=>`<circle class="hjstar" cx="${q[0]}" cy="${q[1]}" r="${q[2]}"/>`).join('')}</g>
+   ${[[120,1],[530,-1]].map(q=>`<g class="hjmin" transform="translate(${q[0]} 0)"><path d="M-7 196V92h14v104zM-11 92h22l-4 -9h-14zM-5 83V60h10v23zM-8 60h16l-8 -22z"/><circle cx="0" cy="32" r="3"/></g>`).join('')}
+   <ellipse class="hjpl" cx="320" cy="196" rx="268" ry="40"/>
+   ${[[236,35],[184,27],[132,19]].map((r,k)=>`<ellipse class="hjring" cx="320" cy="196" rx="${r[0]}" ry="${r[1]}"/>`).join('')}
+   <g id="hjBack"></g>
+   <g id="hjK"><path d="M276 196V74l32 -13h66l-32 13z" fill="#1c211f"/><path class="hjkf" d="M276 74h66v122h-66z"/><path d="M342 74l32 -13v122l-32 13z" fill="#191e1c"/>
+    <path d="M276 100h66v13h-66z" fill="#e3c64a"/><path d="M342 100l32 -13v13l-32 13z" fill="#b99c16"/><path d="M282 105h54" stroke="#1a1a12" stroke-width="1.6" stroke-dasharray="7 4"/>
+    <path d="M316 196v-44h17v44z" fill="#e3c64a"/><path d="M324.500 152v44" stroke="#8a7308" stroke-width="1.2"/></g>
+   <g id="hjFront"></g>
+   <path class="hjrd e" d="M640 246C560 246 520 232 470 226"/><path class="hjrd" d="M640 246C560 246 520 232 470 226"/><path class="hjrl" id="hjRL" d="M640 246C560 246 520 232 470 226"/>
+  </svg>
+  <div class="hjE">${ENTITIES.map(e=>`<span class="pop">${ic('building')}${e}</span>`).join('')}</div></div>
+ <i class="hjdiv"></i>
+ <div class="hjB"><svg viewBox="0 0 230 460" class="pop hjph"><path d="M168 30V2" stroke="var(--gold-hi)" stroke-width="7" stroke-linecap="round"/><rect x="20" y="26" width="190" height="428" rx="30" fill="#0d1714" stroke="var(--gold-hi)" stroke-width="4"/><path d="M92 46h46" stroke="#f3f1e8" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/><rect x="34" y="64" width="162" height="282" rx="10" fill="#1f2a27"/><path class="draw" d="M50 316 C80 256 120 286 140 216 S180 136 185 92" fill="none" stroke="#e3c64a" stroke-width="4" stroke-dasharray="9 8"/><circle id="ptt" cx="115" cy="398" r="30" fill="#4D7F71" stroke="#f3f1e8" stroke-width="3"/><circle class="pop" cx="185" cy="92" r="9" fill="#e3c64a"/><circle class="pop" cx="50" cy="316" r="9" fill="#4D7F71" stroke="#f3f1e8" stroke-width="2"/></svg>
+  <div><h3 data-in>تطبيق ميداني على أجهزة الاتصال</h3><ul class="hjF">${FIELD.map((f,k)=>`<li class="rise"><i>${ic(['pin','route','cam','tasks','clip'][k])}</i>${f}</li>`).join('')}</ul></div></div></div>`,
+ (tl,sc)=>{const g=$('#hjS',sc),bk=$('#hjBack',g),fr=$('#hjFront',g);
+  if(!g.dataset.b){g.dataset.b=1;let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+   [[236,35,20],[184,27,16],[132,19,12]].forEach((r,k)=>{for(let i=0;i<r[2];i++){const c=el('circle',{r:2.6+rnd()*1.4,class:'hjp'+(i%4?'':' g')},fr);c._e={rx:r[0],ry:r[1],a:i/r[2]*360+rnd()*10,k}}})}
+  const ps=$$('.hjp',g),o={t:0},put=()=>ps.forEach(c=>{const e=c._e,a=(e.a-o.t*(1+e.k*.35))*Math.PI/180,y=196+Math.sin(a)*e.ry,back=Math.sin(a)<0;c.setAttribute('cx',320+Math.cos(a)*e.rx);c.setAttribute('cy',y);const want=back?bk:fr;if(c.parentNode!==want)want.appendChild(c)});put();
+  tl.from('#hjK',{y:26,opacity:0,duration:.9,ease:'power3.out'},.5).from($$('.hjring',g),{scale:.4,opacity:0,transformOrigin:'50% 50%',duration:.9,stagger:.12,ease:'power2.out'},.7)
+    .from(ps,{opacity:0,duration:.6,stagger:.01},1.1).from($$('.hjmin',g),{y:30,opacity:0,duration:.8,stagger:.15,ease:'power2.out'},.6)
+    .from('.hjmoon',{scale:0,rotation:-40,transformOrigin:'50% 50%',duration:.8,ease:'back.out(2)'},.9).from($$('.hjstar',g),{opacity:0,scale:0,transformOrigin:'50% 50%',duration:.4,stagger:.07},1.1)
+    .from($$('.hjrd,.hjrl',g),{opacity:0,duration:.6},1.2);
+  loop(o,{t:360,duration:60,ease:'none',repeat:-1,onUpdate:put});loop('#hjRL',{strokeDashoffset:-36,duration:1.4,ease:'none',repeat:-1});
+  loop($$('.hjstar',g),{opacity:.25,duration:1.4,yoyo:true,repeat:-1,stagger:{each:.3,from:'random'},ease:'sine.inOut'});
+  loop('#ptt',{attr:{r:34},duration:.9,yoyo:true,repeat:-1,ease:'sine.inOut'})});
 
 /* 25 AI */
 add(7,'الذكاء الاصطناعي','ليس محادثة… بل <em>ذكاء تشغيلي</em>',`<div class="ai"><div><div class="vs"><div class="card pop">${hb('chat','محادثة عادية')}<p>تسأل، فتحصل على نص.</p></div><div class="card op pop">${hb('spark','ذكاء تشغيلي')}<p>يفهم السؤال، يصل إلى بيانات المركز، يحلّل مكانيًا، ويعرض النتيجة على الخريطة مع تقرير.</p></div></div>
