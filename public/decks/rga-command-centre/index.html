@@ -734,7 +734,7 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #fit{display:block}#stage{position:absolute;left:50%;top:50%;margin:-450px 0 0 -800px}
 #dock.away{pointer-events:none}
 /* v67: integrations in two groups, done and coming */
-.rdcols.two{grid-template-columns:1fr 1.62fr 150px;gap:26px}
+.rdcols.two{grid-template-columns:1.62fr 1fr 150px;gap:26px}
 .rdcols.two .rdl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .rdcols.two .rdc.next .rpl b{color:var(--mute)}
 .rdcols.two .rpl b{font-size:19px}
@@ -1388,7 +1388,7 @@ add(2,'لكل فئة لوحتها','المنصة نفسها… <em>بعين كل
   if(!sc.dataset.b){sc.dataset.b=1;$('.ptabs',sc).addEventListener('click',e=>{const t=e.target.closest('.ptab');if(t)show(+t.dataset.i)})}show(0,false);tl.from('#pscreen .v',{y:30,opacity:0,duration:.45,stagger:.08},.7)});
 
 /* 12 integrations */
-const IGS=[['next','قادم','#9fb3ad',['next']],['checkC','تم','var(--gold-hi)',['done']]];
+const IGS=[['checkC','تم','var(--gold-hi)',['done']],['next','قادم','#9fb3ad',['next']]];
 add(2,'التكاملات','ثلاث عشرة نقطة تكامل… <em>وأين وصلت كل واحدة</em>',`<div class="rdw"><div class="rdb">${[0,1,2].map(i=>`<i class="rdk"></i>`).join('')}</div>
  <div class="rdcols two">${IGS.map(g=>{const it=INTEG.map((x,i)=>[x,i]).filter(z=>g[3].includes(z[0][1]));return `<div class="rdc ${g[3][0]}" style="--k:${g[2]}"><span class="rdm pop">${ic(ST_I[g[3][0]],'currentColor',2,g[0]=='prog'?'rot':'')}</span><i class="rdpost"></i><div class="rdh pop"><b>${g[1]}</b><i>${it.length}</i></div><div class="rdl">${it.map(z=>`<div class="rpl rise"><span class="rpi">${ic(IG_I[z[1]],'currentColor',1.8)}</span><b>${z[0][0]}</b>${z[0][1]=='add'?'<small>أُضيف</small>':''}</div>`).join('')}</div></div>`}).join('')}
  <div class="rdp"><span class="rdpc pop"><b>المنصة</b><b>الموحّدة</b></span><div class="rdn pop"><b data-n="13">0</b><span>نقطة تكامل</span></div></div></div></div>`,
