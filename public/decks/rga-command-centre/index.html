@@ -765,13 +765,29 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 /* v75 · the app icon that travels between the bar and the screen: clear glass, never white */
 #appdrop{position:absolute;left:50%;top:50%;z-index:62;display:none;place-items:center;pointer-events:none;color:#f3f1e8;background:linear-gradient(180deg,rgba(190,210,203,.3),rgba(120,145,137,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1.2px rgba(255,255,255,.22),0 30px 70px -24px rgba(0,0,0,.7);will-change:transform,width,height}
 #appdrop i{display:grid;place-items:center;width:30px;height:30px}#appdrop i svg{width:30px;height:30px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+
+/* v80 · the neck that joins the notch to the drop leaving it */
+#islneck{position:absolute;left:50%;top:44px;z-index:60;background:#000;border-radius:0 0 12px 12px;pointer-events:none}
+#islpanel{z-index:59}#islneck{z-index:59}
+
+/* v81 · مدار بلس: the mark from the proposal file (ring, gold arc, road, pin, eight units), tuned for the deck */
+.madar{display:flex;align-items:center;gap:10px;margin-inline-start:8px;padding-inline-start:20px;border-inline-start:1.5px solid rgba(var(--ink-rgb),.18)}
+.madar>b{font-size:25px;font-weight:900;letter-spacing:-.3px;line-height:1;white-space:nowrap}.madar>b em{font-style:normal;color:var(--gold-hi)}
+.mdr{width:52px;height:52px;flex:none;color:var(--ink);overflow:visible}
+.mdr-o{transform-origin:120px 120px;transform-box:view-box;animation:mdrspin 80s linear infinite}
+.mdr-d circle{fill:var(--night);stroke:currentColor;stroke-width:3.4}
+.mdr-a{stroke:var(--gold-hi);stroke-dasharray:1;stroke-dashoffset:1;animation:mdrdraw 1.4s cubic-bezier(.3,.7,.2,1) .5s forwards}
+.mdr-r{fill:var(--green)}.mdr-l{stroke:var(--ink)}.mdr-p{fill:var(--gold-hi)}.mdr-pd{fill:var(--night)}
+:root[data-theme="light"] .mdr-d circle{fill:#fff}:root[data-theme="light"] .mdr-l,:root[data-theme="light"] .mdr-pd{stroke:#fff;fill:#fff}:root[data-theme="light"] .mdr-l{fill:none}
+@keyframes mdrspin{to{transform:rotate(360deg)}}@keyframes mdrdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mdr-o{animation:none}.mdr-a{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 <div id="fit"><div id="stage">
 <div id="world">
   <div class="top">
-    <div class="mark"><i></i><div><b>الهيئة العامة للطرق</b><span>مركز القيادة والتحكم المركزي</span></div></div>
+    <div class="mark"><i></i><div><b>الهيئة العامة للطرق</b><span>مركز القيادة والتحكم المركزي</span></div><div class="madar" aria-label="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><b>مدار <em>بلس</em></b></div></div>
     <div class="tools"><div class="nav"><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="ico" id="th" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن (T)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button><button class="ico" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ico" id="rp" aria-label="إعادة حركة الشريحة" title="إعادة الحركة (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7"/><path d="M10.5 1L7 4l3.500 3"/></svg></button><div class="count"><b id="cur">01</b> / <span id="tot"></span></div><div class="chap" id="chap"></div></div>
   </div>
   <div id="road"><svg viewBox="0 0 1600 118" preserveAspectRatio="none">
@@ -1770,7 +1786,7 @@ add(5,'دورة حياة الطريق','دورة حياة الطريق كامل�
   $('.rlnav',sc).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i<6){dim(false);gsap.to('#rlOv,#rlOur',{opacity:0,duration:.3})}m.play('s'+i)});});
 
 /* 14 identity + code */
-add(5,'الهوية والترميز','الهوية شيء… و<em>الموقع شيء آخر</em>',`<div class="cdw">
+add(5,'الهوية والترميز','ترميز الطرق… <em>مستوحى من الكود السعودي</em>',`<div class="cdw">
  <svg id="cds" viewBox="0 0 1354 300" style="width:100%;height:300px;display:block;overflow:visible" aria-hidden="true">
  <defs><linearGradient id="cdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3532"/><stop offset="1" stop-color="#141b19"/></linearGradient></defs>
  <rect x="0" y="210" width="1354" height="82" fill="url(#cdA)"/><path d="M0 211H1354" stroke="#B99C16" stroke-width="2.5"/><path d="M0 236H1354M0 263H1354" stroke="#f3f1e8" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="40 30"/><path d="M0 290H1354" stroke="#f3f1e8" stroke-opacity=".3" stroke-width="2"/>
@@ -1807,21 +1823,6 @@ add(5,'الموقع على الطريق','أين بالضبط؟ <em>مسار + �
    const sl=el('text',{x:ax,y:57,'text-anchor':'middle','font-size':17,'font-weight':900,fill:'#fff'},s1);sl.textContent='لوحة';T(ax,18,'أصل نقطي عند القياس 1,195 م',16,'var(--ink)',700);
    const x1=1294-(3000/5060)*1234,x2=1294-(4200/5060)*1234;el('rect',{x:x2,y:128,width:x1-x2,height:70,rx:8,fill:'#A8483D','fill-opacity':.55,stroke:'#A8483D','stroke-width':2,class:'pop'},g);T((x1+x2)/2,168,'منطقة عمل',19,'#fff',900);T((x1+x2)/2,104,'حدث خطي: من 3,000 إلى 4,200 م',16,'var(--ink)',700);
    T(1294,104,'اتجاه القياس ←',14.5,'var(--mute)',600,'start');}});
-
-/* 16 lifecycle */
-add(5,'دورة حياة الأصل','من المقترح إلى التقاعد: <em>كل انتقال مسجَّل</em>',`<div style="display:grid;grid-template-rows:1fr auto;gap:10px;height:100%"><svg id="life" viewBox="0 0 1354 340" style="width:100%;height:100%"></svg>
- ${tiles([[7,'حالات لكل أنواع الأصول','','tag'],[13,'انتقالًا مسموحًا فقط','','route'],[267,'جدولًا له سجل تاريخ','','history']],3)}</div>`,
- (tl,sc)=>{const g=$('#life',sc),X=i=>1250-i*225;if(!g.dataset.b){g.dataset.b=1;
-   el('path',{id:'lp',class:'draw',d:`M${X(0)} 110H${X(5)}`,stroke:'var(--gold-hi)','stroke-width':4,fill:'none'},g);
-   el('path',{class:'fade',d:`M${X(4)} 140V250H730`,stroke:'#A8483D','stroke-width':2.5,'stroke-dasharray':'7 7',fill:'none'},g);el('path',{class:'fade',d:`M${X(5)} 140V270H624`,stroke:'#A8483D','stroke-width':2.5,'stroke-dasharray':'7 7',fill:'none'},g);
-   el('path',{class:'fade',d:`M${X(5)} 80 Q${(X(5)+X(4))/2} 10 ${X(4)} 80`,stroke:'var(--mute)','stroke-width':2.5,fill:'none'},g);const rt=el('text',{x:(X(5)+X(4))/2,y:30,'text-anchor':'middle','font-size':14.5,fill:'var(--mute)',class:'pop'},g);rt.textContent='إعادة التركيب';
-   LIFE.forEach((n,i)=>{const op=i==4,n1=el('g',{class:'pop'},g);el('rect',{x:X(i)-82,y:80,width:164,height:60,rx:14,fill:op?'#4D7F71':'var(--panel)',stroke:op?'var(--gold-hi)':'rgba(var(--ink-rgb),.3)','stroke-width':op?3.5:1.5},n1);const lg=el('g',{transform:`translate(${X(i)+52} 99) scale(.9)`,fill:'none',stroke:op?'#e3c64a':'var(--gold-hi)','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},n1);lg.innerHTML=I[LIFE_I[i]];
-     const t=el('text',{x:X(i)-14,y:118,'text-anchor':'middle','font-size':21,'font-weight':900,fill:op?'#fff':'var(--ink)'},n1);t.textContent=n;});
-   const r=el('g',{class:'pop'},g);el('rect',{x:594,y:230,width:166,height:60,rx:14,fill:'var(--panel)',stroke:'#A8483D','stroke-width':3},r);const rg=el('g',{transform:`translate(722 249) scale(.9)`,fill:'none',stroke:'#d98a80','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},r);rg.innerHTML=I.archive;
-   const t=el('text',{x:665,y:268,'text-anchor':'middle','font-size':21,'font-weight':900,fill:'var(--ink)'},r);t.textContent='مُتقاعد';
-   const nt=el('text',{x:X(4)+150,y:62,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'var(--gold-hi)',class:'pop'},g);nt.textContent='الحالة الوحيدة «في الخدمة»';
-   el('circle',{id:'tok',r:13,fill:'#B99C16',stroke:'var(--bgs)','stroke-width':4},g);}
-  gsap.set('#tok',{attr:{cx:X(0),cy:158}});const m=gsap.timeline({repeat:-1,repeatDelay:1,delay:1.4});for(let i=1;i<5;i++)m.to('#tok',{attr:{cx:X(i)},duration:.8,ease:'power2.inOut'},'+=.35');loops.push(m);});
 
 /* 17 closed loop */
 add(5,'الحلقة المغلقة','مسح ← تقييم ← صيانة… <em>ثم يعود التحديث إلى السجل</em>',`<div class="split" style="grid-template-columns:600px 1fr"><svg id="loopB" viewBox="0 0 600 500" style="height:100%"></svg>
@@ -2005,49 +2006,57 @@ const dock=$('#dock'),islbg=$('.islbg',dock),pill=$('.islpill',dock),DAPPS=APPS.
 const panel=document.createElement('div');panel.id='islpanel';panel.innerHTML='<i class="psh"></i><i class="pbg"></i><svg class="prim" aria-hidden="true"><defs><linearGradient id="primg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".09"/></linearGradient></defs><path class="swell" fill-rule="evenodd"/><path class="rim"/></svg><div class="islapps"></div>';dock.after(panel);
 const pbg=$('.pbg',panel),prim=$('.prim .rim',panel),pfill=$('.prim .swell',panel),islapps=$('.islapps',panel);dock.querySelector('.islapps')?.remove();
 const GLYPH='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.4"/></svg>';
-const ISL={idle:{width:132,height:38},live:{width:176,height:38}},DROP=26,PAN={w:28+DAPPS.length*58+(DAPPS.length-1)*12,h:86},FALL=-(118-31);
+const ISL={idle:{width:132,height:38},live:{width:196,height:38}},DROP=26,PAN={w:28+DAPPS.length*58+(DAPPS.length-1)*12,h:86},FALL=-(118-31);
 const BG={black:'rgba(0,0,0,1)',glass:'rgba(58,58,62,.6)',hot:'rgba(96,96,102,1)'};
 pill.innerHTML=GLYPH+'<i></i>';gsap.set(dock,{xPercent:-50,...ISL.idle});gsap.set(panel,{xPercent:-50,yPercent:-50,...ISL.idle,borderRadius:ISL.idle.height/2,y:FALL,opacity:0});
 DAPPS.forEach(a=>{const b=document.createElement('button');b.className='app';b.dataset.id=a.id;b.setAttribute('aria-label',a.n);b.innerHTML=`<i class="aico">${ic(a.i,'currentColor',1.7)}</i><span>${a.n}</span>`;b.addEventListener('click',()=>live===a.id?island(false):openApp(a.id),false);islapps.appendChild(b)});
 const dbtns=$$('.app',panel);let islOpen=false,islT=0,islTl=null;
 const inIsland=t=>dock.contains(t)||panel.contains(t);
-function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTweensOf(bul);bul.a=0;const was=islOpen;islOpen=open;panel.classList.toggle('open',open);dock.classList.toggle('away',open);pill.setAttribute('aria-expanded',open);
+const neck=document.createElement('i');neck.id='islneck';stage.appendChild(neck);gsap.set(neck,{xPercent:-50,opacity:0});
+function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTweensOf(bul);bul.a=0;const was=islOpen;islOpen=open;panel.classList.toggle('open',open);pill.setAttribute('aria-expanded',open);
   const rest=live?ISL.live:ISL.idle;
-  if(still){gsap.set(dock,{...rest,opacity:open?0:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(panel,open?{width:PAN.w,height:PAN.h,borderRadius:PAN.h/2,y:0,opacity:1}:{opacity:0});gsap.set(dbtns,{opacity:open?1:0});outline();islReady=open;return}
-  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg]);gsap.killTweensOf(dbtns);
+  if(still){gsap.set(dock,{...rest,opacity:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(panel,open?{width:PAN.w,height:PAN.h,borderRadius:PAN.h/2,y:0,opacity:1}:{opacity:0});gsap.set(dbtns,{opacity:open?1:0});outline();islReady=open;return}
+  if(islTl)islTl.kill();gsap.killTweensOf([dock,islbg,panel,pbg,neck]);gsap.killTweensOf(dbtns);
   if(open){
-    /* the notch itself comes down: the panel starts as an exact copy of it, in its place, and takes over from it */
-    gsap.set(panel,{width:+gsap.getProperty(dock,'width'),height:ISL.idle.height,borderRadius:ISL.idle.height/2,y:FALL,opacity:0,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});
-    islTl=gsap.timeline()
-      /* it swells and lights up */
-      .to(dock,{scale:1.12,duration:.1,ease:'power2.out'},0).to(islbg,{backgroundColor:BG.hot,duration:.1},0)
-      .to(pill,{opacity:0,duration:.08},.03)
-      .set(panel,{opacity:1},.1).set(dock,{opacity:0,scale:1},.1).set(islbg,{backgroundColor:BG.black},.1)
-      /* it falls, stretched by its speed, turning to glass on the way */
-      .to(panel,{y:0,duration:.26,ease:'power2.in'},.1)
-      .fromTo(panel,{scaleX:1.12,scaleY:1.12},{scaleX:.9,scaleY:1.45,duration:.18,ease:'power2.in'},.1)
-      .to(panel,{scaleX:1.14,scaleY:.72,duration:.08,ease:'power1.out'},.28)
-      .fromTo(pbg,{backgroundColor:BG.hot},{backgroundColor:BG.glass,duration:.3},.1)
+    /* v80 · the notch stays where it is. A drop swells under it, hangs by a thinning neck, breaks off, falls and spreads into the panel */
+    const w0=+gsap.getProperty(dock,'width');
+    gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});
+    gsap.set(panel,{width:w0*.7,height:ISL.idle.height*.8,borderRadius:ISL.idle.height/2,y:FALL+2,opacity:1,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.black});gsap.set(dbtns,{opacity:0});
+    gsap.set(neck,{opacity:1,width:w0*.62,height:0});const prim=panel.querySelector('.prim');gsap.set(prim,{opacity:0});
+    islTl=gsap.timeline().to(prim,{opacity:1,duration:.25},.34)
+      /* the notch sags as the drop gathers under it */
+      .to(dock,{scaleY:1.22,scaleX:1.04,duration:.14,ease:'power2.out'},0)
+      .to(panel,{y:FALL+20,duration:.16,ease:'power1.in'},0)
+      /* the drop pulls away; the neck between them thins */
+      .to(panel,{y:FALL+58,duration:.16,ease:'power2.in'},.16)
+      .to(neck,{height:54,width:7,duration:.2,ease:'power2.in'},.1)
+      .set(neck,{opacity:0},.3)
+      /* it breaks: the notch springs back, the drop falls, turning to glass */
+      .to(dock,{scaleY:1,scaleX:1,duration:.55,ease:'elastic.out(1.1,.35)'},.3)
+      .to(panel,{y:0,duration:.14,ease:'power1.in'},.32)
+      .to(panel,{scaleX:.88,scaleY:1.4,duration:.14,ease:'power2.in'},.32)
+      .to(pbg,{backgroundColor:BG.glass,duration:.3},.24)
+      .to(panel,{scaleX:1.14,scaleY:.72,duration:.07,ease:'power1.out'},.46)
       /* it lands and spreads into the panel, bouncing */
-      .to(panel,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.45)'},.36)
-      .to(panel,{width:PAN.w,duration:.75,ease:'elastic.out(1,.5)'},.36)
-      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.7,ease:'elastic.out(1,.55)'},.38)
-      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.46)
-      .add(()=>{islReady=true},.8)}
+      .to(panel,{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1,.45)'},.53)
+      .to(panel,{width:PAN.w,duration:.75,ease:'elastic.out(1,.5)'},.5)
+      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.7,ease:'elastic.out(1,.55)'},.52)
+      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.6)
+      .add(()=>{islReady=true},.95)}
   else{
-    const tl=islTl=gsap.timeline();
-    if(was){gsap.set(dock,{...rest,opacity:0,scale:1});gsap.set(pill,{opacity:0});
-      /* the same motion backwards: the panel gathers into the notch's shape, rises to its place and becomes the notch again */
+    const tl=islTl=gsap.timeline();gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});gsap.set(neck,{opacity:0});
+    tl.to(dock,{...rest,duration:.55,ease:'elastic.out(1,.6)'},0);
+    if(was){
+      /* backwards: the panel gathers into a drop, rises and is taken back into the notch */
       tl.to(dbtns,{opacity:0,filter:'blur(8px)',scale:.4,duration:.14,ease:'power2.in'},0)
-        .to(panel,{width:rest.width,height:rest.height,borderRadius:rest.height/2,duration:.26,ease:'power3.in'},.04)
+        .to(panel,{width:rest.width*.7,height:rest.height*.8,borderRadius:rest.height/2,duration:.26,ease:'power3.in'},.04)
         .to(pbg,{backgroundColor:BG.black,duration:.3},.14)
-        .to(panel,{y:FALL,duration:.2,ease:'power2.in'},.3)
+        .to(panel,{y:FALL+2,duration:.2,ease:'power2.in'},.3)
         .to(panel,{scaleX:.9,scaleY:1.4,duration:.2,ease:'power2.in'},.3)
-        .set(panel,{opacity:0,scaleX:1,scaleY:1},.5).set(dock,{opacity:1},.5)
-        .to(pill,{opacity:1,duration:.2},.5)}
-    else{gsap.set(panel,{opacity:0});gsap.set(dock,{opacity:1});gsap.set(pill,{opacity:1});tl.to(dock,{...rest,duration:.5,ease:'elastic.out(1,.7)'},0)}
-    /* it lands back with a squash and lights up for a moment */
-    if(was||flash){const t=was?.5:0;tl.fromTo(dock,{scaleX:1.16,scaleY:.8},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.42)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
+        .set(panel,{opacity:0,scaleX:1,scaleY:1},.5)}
+    else gsap.set(panel,{opacity:0});
+    /* the notch takes it in with a squash and lights up for a moment */
+    if(was||flash){const t=was?.5:0;tl.fromTo(dock,{scaleX:1.12,scaleY:1.3},{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1,.42)'},t).fromTo(islbg,{backgroundColor:BG.hot},{backgroundColor:BG.black,duration:.4},t)}}}
 pill.addEventListener('click',()=>island(!islOpen),false);
 /* the panel closes once the pointer has been on it and left; the notch is under the pointer when it opens, so leaving the notch does not count */
 let islReady=false,islIn=false;
@@ -2181,13 +2190,16 @@ function openApp(id,origin){if(busy||modal||appBusy)return;const a=APPS.find(x=>
     /* v78 · one unbroken spring, as on the iPhone: the icon travels and grows at the same time, no stop on the way */
     const SP='elastic.out(1,.78)';
     gsap.timeline({onComplete:()=>{appBusy=false;gsap.set(drop,{display:'none'});if(hot)gsap.set(hot,{opacity:1})}})
-      .to(drop,{x:0,y:0,width:1600,height:900,duration:.95,ease:SP},0)
-      .to(drop,{borderRadius:34,duration:.3,ease:'power2.out'},0)
-      .to(dglyph,{scale:6,opacity:0,duration:.3,ease:'power2.out'},.02)
-      .to(world,{opacity:0,duration:.3,ease:'power1.out'},.05)
-      .fromTo(appEl,{opacity:0},{opacity:1,duration:.24,ease:'power1.out'},.16)
-      .fromTo(appEl,{scale:.9},{scale:1,duration:.8,ease:SP},.14)
-      .to(drop,{opacity:0,duration:.25},.45)
+      /* v79 · it comes down to the middle of the page first, and opens from there, without stopping */
+      .to(drop,{x:0,y:0,duration:.34,ease:'power2.out'},0)
+      .to(drop,{width:86,height:86,borderRadius:43,duration:.2,ease:'power1.in'},0)
+      .to(drop,{width:1600,height:900,duration:.95,ease:SP},.2)
+      .to(drop,{borderRadius:34,duration:.3,ease:'power2.out'},.2)
+      .to(dglyph,{scale:1.6,duration:.2,ease:'power1.in'},0).to(dglyph,{scale:6,opacity:0,duration:.3,ease:'power2.out'},.2)
+      .to(world,{opacity:0,duration:.3,ease:'power1.out'},.2)
+      .fromTo(appEl,{opacity:0},{opacity:1,duration:.24,ease:'power1.out'},.36)
+      .fromTo(appEl,{scale:.9},{scale:1,duration:.8,ease:SP},.34)
+      .to(drop,{opacity:0,duration:.25},.65)
       .add(()=>{pillFor(a);island(false)},.12)}
   $('#close').focus()}
 function closeApp(){if(!live||appBusy)return;const btn=liveBtn,a=APPS.find(x=>x.id===live);
