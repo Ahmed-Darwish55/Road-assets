@@ -2604,25 +2604,22 @@ function island(open,flash){clearTimeout(islT);islReady=islIn=false;gsap.killTwe
     gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});
     gsap.set(goo,{opacity:1});gsap.set(gnotch,{width:w0,scaleY:1,scaleX:1});gsap.set(gdrop,{opacity:1,y:0,width:w0*.66,height:GD,scaleX:1,scaleY:1});
     gsap.set(panel,{opacity:0,width:w0*.66,height:GD,borderRadius:GD/2,y:FALL+GY,scaleX:1,scaleY:1});gsap.set(pbg,{backgroundColor:BG.glass});gsap.set(dbtns,{opacity:0});gsap.set(prim,{opacity:0});
+    /* v123 · one unbroken motion: the drop accelerates out of the notch straight to where the bar sits, and the bar starts spreading in the same frame it arrives — nothing waits */
+    const T=.34;gsap.set(panel,{y:0});
     islTl=gsap.timeline()
-      /* the notch sags and the drop is drawn out of it, still joined */
-      .to([dock,gnotch],{scaleY:1.16,scaleX:1.03,duration:.2,ease:'power2.out'},0)
-      .to(gdrop,{y:GY,duration:.5,ease:'sine.in'},0)
-      .to(gdrop,{scaleX:.86,scaleY:1.18,duration:.3,ease:'power1.in'},.1)
-      /* the bridge snaps: the notch springs back, the drop is free */
-      .to([dock,gnotch],{scaleY:1,scaleX:1,duration:.6,ease:'elastic.out(1.2,.3)'},.42)
-      .set(gdrop,{opacity:0},.5).set(panel,{opacity:1,scaleX:.86,scaleY:1.18},.5)
-      .to(panel,{y:0,duration:.14,ease:'power1.in'},.5)
-      .to(panel,{scaleX:.84,scaleY:1.4,duration:.14,ease:'power1.in'},.5)
-      .to(prim,{opacity:1,duration:.25},.56)
-      .set(goo,{opacity:0},.9)
-      .to(panel,{scaleX:1.16,scaleY:.7,duration:.07,ease:'power1.out'},.64)
-      /* it lands and spreads into the panel, wobbling */
-      .to(panel,{scaleX:1,scaleY:1,duration:.6,ease:'elastic.out(1.1,.4)'},.71)
-      .to(panel,{width:PAN.w,duration:.8,ease:'elastic.out(1,.48)'},.68)
-      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.75,ease:'elastic.out(1,.52)'},.7)
-      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.5,stagger:{each:.035,from:'center'},ease:'back.out(2.2)'},.78)
-      .add(()=>{islReady=true},1.1)}
+      .to([dock,gnotch],{scaleY:1.16,scaleX:1.03,duration:.16,ease:'power2.out'},0)
+      .to(gdrop,{y:-FALL,duration:T,ease:'power2.in'},0)
+      .to(gdrop,{scaleX:.84,scaleY:1.3,duration:T,ease:'power1.in'},0)
+      /* the bridge snaps while the drop is still falling */
+      .to([dock,gnotch],{scaleY:1,scaleX:1,duration:.6,ease:'elastic.out(1.2,.3)'},.2)
+      .set(gdrop,{opacity:0},T).set(panel,{opacity:1,scaleX:.84,scaleY:1.3},T)
+      .set(prim,{opacity:1},T)
+      .to(panel,{scaleX:1,scaleY:1,duration:.55,ease:'elastic.out(1,.5)'},T)
+      .to(panel,{width:PAN.w,duration:.7,ease:'elastic.out(1,.55)'},T)
+      .to(panel,{height:PAN.h,borderRadius:PAN.h/2,duration:.6,ease:'elastic.out(1,.6)'},T)
+      .set(goo,{opacity:0},T+.2)
+      .fromTo(dbtns,{opacity:0,filter:'blur(10px)',scale:.3},{opacity:1,filter:'blur(0px)',scale:1,duration:.45,stagger:{each:.03,from:'center'},ease:'back.out(2.2)'},T+.08)
+      .add(()=>{islReady=true},T+.45)}
   else{
     const tl=islTl=gsap.timeline();gsap.set(dock,{opacity:1,transformOrigin:'50% 0%'});gsap.set(pill,{opacity:1});
     tl.to(dock,{...rest,duration:.55,ease:'elastic.out(1,.6)'},0);
