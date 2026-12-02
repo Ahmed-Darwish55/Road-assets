@@ -836,6 +836,16 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .lpeq{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}.lpeq span{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600}.lpeq i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(227,198,74,.13);color:var(--gold-hi)}.lpeq i svg{width:19px;height:19px}
 .lpbar{display:flex;height:36px;border-radius:18px;overflow:hidden;margin-top:12px;font-size:15.5px;font-weight:700;color:#1a1a12}.lpbar div{display:grid;place-items:center;transform-origin:100% 50%}
 .lp2 #goPav{position:absolute;left:0;bottom:4px}
+
+/* v87 · six phases: figures up beside the title, the road in the middle, the cycle as one light line under it */
+.dvw{position:relative;grid-template-rows:1fr auto;align-content:stretch}.dvw>svg{align-self:center}
+.dvstat{position:absolute;left:0;top:-92px;display:flex;gap:0;direction:rtl}
+.dvstat>div{display:flex;align-items:center;gap:12px;padding:0 26px}.dvstat>div+div{border-inline-start:1.5px solid rgba(var(--ink-rgb),.16)}
+.dvstat i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(227,198,74,.13);color:var(--gold-hi)}.dvstat i svg{width:22px;height:22px}
+.dvstat b{font-size:50px;font-weight:900;line-height:1;color:var(--gold-hi)}.dvstat span{font-size:18px;color:var(--mute);white-space:nowrap}.dvstat>div{padding:0 22px}
+.dvcy{display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:6px}
+.dvcyh{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:700}.dvcyh svg{width:22px;height:22px;color:var(--gold-hi)}
+.dvcys{display:flex;align-items:center;gap:12px;font-size:18px}.dvcys span{padding:7px 18px;border-radius:99px;background:rgba(var(--ink-rgb),.07);font-weight:600}.dvcys i{font-style:normal;color:var(--gold-hi);font-weight:900}.dvcys em{font-style:normal;color:var(--mute);margin-inline-start:10px}
 </style>
 </head>
 <body>
@@ -2005,7 +2015,8 @@ add(6,'كيف نبني','ست مراحل <em>لتطوير المنصة</em>',`<d
    <foreignObject x="${x-104}" y="${y+44}" width="208" height="70"><p xmlns="http://www.w3.org/1999/xhtml" class="dvds">${p[1]}</p></foreignObject></g>`}).join('')}
   <g id="dvCar"><g id="dvCarIn">${rlCar('#e3c64a',0)}</g></g>
  </svg>
- <div class="dvb">${tiles([[20,'نشاطًا في الخطة','','tasks'],[14,'دورًا في فريق التنفيذ','','team']],2)}<div class="card pop" style="border-right:5px solid var(--gold)">${hb('sync','كل دورة تكرر خمس خطوات')}<p>متطلبات ← تصميم ← بناء وتكامل ← اختبار وترحيل ← نشر وتمكين، ثم تُراجَع مع الهيئة.</p></div></div></div>`,
+ <div class="dvcy rise"><b class="dvcyh">${ic('sync')}<span>كل دورة تكرر خمس خطوات</span></b><div class="dvcys">${['متطلبات','تصميم','بناء وتكامل','اختبار وترحيل','نشر وتمكين'].map((x,i)=>`${i?'<i>←</i>':''}<span>${x}</span>`).join('')}<em>ثم تُراجَع مع الهيئة</em></div></div>
+ <div class="dvstat">${[[20,'نشاطًا في الخطة','tasks'],[14,'دورًا في فريق التنفيذ','team']].map(t=>`<div class="pop"><i>${ic(t[2])}</i><b data-n="${t[0]}">0</b><span>${t[1]}</span></div>`).join('')}</div></div>`,
  (tl,sc)=>{const path=$('#dvPath',sc),L=path.getTotalLength(),car=$('#dvCar',sc),cin=$('#dvCarIn',sc),sts=$$('.dvst',sc),at=sts.map((g,i)=>(1354-DVX(i))/1354);
   const place=t=>{const p=path.getPointAtLength(L*t),q=path.getPointAtLength(Math.min(L,L*t+2));cin.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(p.y-15).toFixed(1)}) rotate(${(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+180).toFixed(1)}) scale(1.25)`)};
   const lit=n=>sts.forEach((g,i)=>g.classList.toggle('on',i<n));
