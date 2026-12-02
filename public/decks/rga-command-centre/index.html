@@ -797,10 +797,10 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #intro{position:absolute;left:-150px;top:-98px;width:1600px;height:900px;pointer-events:none;overflow:visible}
 #inring{fill:none;stroke:var(--ink);stroke-opacity:.34;stroke-width:3;stroke-dasharray:1}
 #inarc{fill:none;stroke:var(--gold-hi);stroke-width:7;stroke-linecap:round;stroke-dasharray:1}
-#inroad{fill:var(--green)}#inlane{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-dasharray:11 9}
+#inroad{fill:#2b3531}.inedge{fill:none;stroke:#B99C16;stroke-width:2.4;stroke-linecap:round}#inlane{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-dasharray:11 9}
 #inpin path{fill:var(--gold-hi)}#inpin circle{fill:var(--night)}:root[data-theme="light"] #inpin circle{fill:#fff}
-.inud{fill:var(--night);stroke:var(--ink);stroke-width:2.6}:root[data-theme="light"] .inud{fill:#fff}
-.inut{font:700 10.5px Cairo,sans-serif;fill:var(--ink);fill-opacity:.82}
+.inud{fill:var(--night);stroke:var(--ink);stroke-width:2.2}.inub{color:var(--gold-hi)}:root[data-theme="light"] .inud{fill:#fff}
+.inut{font:700 11px Cairo,sans-serif;fill:var(--ink);fill-opacity:.82}
 .inout{fill:none;stroke:var(--ink);stroke-opacity:.14;stroke-width:1;stroke-dasharray:2 7}.insat{fill:var(--gold-hi)}
 .inp{fill:var(--ink);fill-opacity:.7}.inp.gold{fill:var(--gold-hi);fill-opacity:1}
 .intx{position:absolute;left:-40px;top:112px;width:720px;height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -819,6 +819,13 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 .zhalo{fill:none;stroke:var(--gold-hi);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 .zst.hot .zhalo{animation:zhalo 1.1s ease-out infinite}.zst.hot .zc{fill:var(--gold-hi)}.zst.hot{color:var(--night)}.zst.hot .zn{fill:var(--gold-hi)}
 @keyframes zhalo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+
+/* v85 · radar, runners and lit head on the intro mark */
+.insw{fill:#8fe0c6}.inswl{stroke:#b9f3df;stroke-width:1.2;stroke-opacity:.8}.ingrid{fill:none;stroke:var(--ink);stroke-opacity:.09;stroke-width:.8}
+.inrn{fill:none;stroke:#f6efc9;stroke-width:3.4;stroke-linecap:round;stroke-opacity:.85;filter:drop-shadow(0 0 3px #e3c64a)}
+#inarch{fill:#fff6c8;filter:drop-shadow(0 0 5px #e3c64a)}
+:root[data-theme="light"] .insw{fill:#4D7F71}:root[data-theme="light"] .inswl{stroke:#35594f}:root[data-theme="light"] #inroad{fill:#2b3531}:root[data-theme="light"] #inlane{stroke:#f3f1e8}
+.mdr-r{fill:#2b3531;stroke:#B99C16;stroke-width:3.5;stroke-linejoin:round}:root[data-theme="light"] .mdr-l{stroke:#f3f1e8}
 </style>
 </head>
 <body>
@@ -1245,7 +1252,7 @@ const S=[];
 const add=(ch,eyebrow,h,html,on)=>S.push({ch,eyebrow,h,html,on});
 
 /* intro · مدار بلس: the mark, the name and what the platform is, in the words of the logo file */
-const MUNITS=['القيادة','العمليات','الأصول','الميدان','السلامة','المراقبة','البلاغات','التحليل'];
+const MUI=['cop','gear','road','helmet','shield','eye','bell','chart'],MUNITS=['القيادة','العمليات','الأصول','الميدان','السلامة','المراقبة','البلاغات','التحليل'];
 S.push({ch:0,on:intro,raw:`<svg id="intro" viewBox="0 0 1600 900" aria-hidden="true"></svg>
 <div class="intx"><div class="mwrow"><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div><div class="mlat">MADAR <b>PLUS</b></div><i class="mrule"></i>
 <p class="mdesc">المنصة الموحدة لإدارة وتشغيل الطرق</p><p class="mdesc-en">Unified Road Management &amp; Operations Platform</p>
@@ -1259,13 +1266,19 @@ function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
     for(let i=0;i<56;i++){const a=i/56*Math.PI*2,c=el('circle',{cx:C[0]+Math.cos(a)*100*K,cy:C[1]+Math.sin(a)*100*K,r:2.2+rnd()*2.6,class:i%5?'inp':'inp gold'},pg);c._from={x:(rnd()-.5)*1700-(C[0]-800)*.6,y:(rnd()-.5)*900}}
     const m=el('g',{id:'inmk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},g);
     const orb=el('g',{id:'inorb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
+    const cr=el('clipPath',{id:'inrclip'},df);el('circle',{cx:120,cy:120,r:98.5},cr);
+    const rw=el('g',{'clip-path':'url(#inrclip)'},m),rad=el('g',{id:'inradar'},rw);
+    for(let k=0;k<26;k++){const a0=(-k*3.2-3.3)*Math.PI/180,a1=(-k*3.2)*Math.PI/180;el('path',{d:`M120 120L${120+Math.cos(a0)*100} ${120+Math.sin(a0)*100}A100 100 0 0 1 ${120+Math.cos(a1)*100} ${120+Math.sin(a1)*100}Z`,class:'insw','fill-opacity':(.3*Math.pow(1-k/26,1.6)).toFixed(3)},rad)}
+    el('path',{d:'M120 120L220 120',class:'inswl'},rad);
+    [42,71].forEach(r=>el('circle',{cx:120,cy:120,r,class:'ingrid'},rw));
     el('circle',{id:'inring',cx:120,cy:120,r:100,pathLength:1},m);
-    el('path',{id:'inarc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
-    const rd=el('g',{'clip-path':'url(#inclip)'},m);el('path',{id:'inroad',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{id:'inlane',d:'M112 196C106 156 134 134 144 74'},rd);
+    const run=el('g',{id:'inrun'},m);[0,180].forEach(a=>{const q=el('g',{transform:`rotate(${a} 120 120)`},run);el('path',{d:'M120 20A100 100 0 0 1 151 25',class:'inrn'},q)});
+    el('path',{id:'inarc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);el('circle',{id:'inarch',r:6.5,cx:29.4,cy:77.7},m);
+    const rd=el('g',{'clip-path':'url(#inclip)'},m);el('path',{id:'inroad',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{class:'inedge',d:'M60 196C78 150 130 130 138 70'},rd);el('path',{class:'inedge',d:'M150 70C150 128 122 154 166 196'},rd);el('path',{id:'inlane',d:'M112 196C106 156 134 134 144 74'},rd);
     const pin=el('g',{id:'inpin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
-    MUNITS.forEach((n,i)=>{const a=(-90+i*45)*Math.PI/180,cx=120+Math.cos(a)*100,cy=120+Math.sin(a)*100,r=121+17*Math.abs(Math.cos(a)),u=el('g',{class:'inu'},m);
-      el('circle',{cx,cy,r:6.2,class:'inud'},u);const t=el('text',{x:120+Math.cos(a)*r,y:120+Math.sin(a)*(r-3)+4,'text-anchor':'middle',class:'inut'},u);t.textContent=n})}
-  const pts=$$('.inp',g),units=$$('.inu',g);
+    MUNITS.forEach((n,i)=>{const a=(-90+i*45)*Math.PI/180,cx=120+Math.cos(a)*100,cy=120+Math.sin(a)*100,r=131+19*Math.abs(Math.cos(a)),u=el('g',{class:'inu'},m),bd=el('g',{class:'inub'},u);
+      el('circle',{cx,cy,r:12.5,class:'inud'},bd);bd.insertAdjacentHTML('beforeend',AIC(MUI[i],cx,cy,'currentColor',.62,2.3));const t=el('text',{x:120+Math.cos(a)*r,y:120+Math.sin(a)*(r-3)+4,'text-anchor':'middle',class:'inut'},u);t.textContent=n})}
+  const pts=$$('.inp',g),units=$$('.inub',g),arcP=$('#inarc',g),arcL=arcP.getTotalLength(),arcH=$('#inarch',g),arcO={t:0},arcPut=()=>{const p=arcP.getPointAtLength(arcO.t*arcL);arcH.setAttribute('cx',p.x);arcH.setAttribute('cy',p.y)};
   tl.from('#inglo',{opacity:0,scale:.5,transformOrigin:'50% 50%',duration:1.6,ease:'power2.out'},0)
     /* scattered points gather onto one orbit */
     .from(pts,{x:i=>pts[i]._from.x,y:i=>pts[i]._from.y,duration:1.5,ease:'power3.inOut',stagger:{each:.008,from:'random'}},.15)
@@ -1274,12 +1287,17 @@ function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
     .to(pts,{opacity:0,scale:0,transformOrigin:'50% 50%',duration:.5,stagger:{each:.006,from:'random'}},1.75)
     .from('#inorb',{opacity:0,scale:.7,svgOrigin:'120 120',duration:1,ease:'power2.out'},1.7)
     /* the eight units take their places on it */
-    .from($$('.inud',g),{scale:0,transformOrigin:'50% 50%',duration:.5,ease:'back.out(3)',stagger:.07},1.9)
-    .from($$('.inut',g),{opacity:0,duration:.5,stagger:.07},2.0)
+    .from('#inradar,.ingrid',{opacity:0,duration:1},1.9)
+    .from($$('.inub',g),{scale:0,transformOrigin:'50% 50%',duration:.75,ease:'elastic.out(1.1,.42)',stagger:.2},2.1)
+    .from($$('.inut',g),{opacity:0,y:6,duration:.4,stagger:.2},2.3)
+    .from('#inrun',{opacity:0,duration:.8},3.8)
     /* the road rises from the field to the decision */
-    .fromTo('#inclipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.3)
-    .from('#inpin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.0)
-    .fromTo('#inarc',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.2,ease:'power2.inOut'},2.9)
+    .fromTo('#inclipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.5)
+    .from('#inpin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.2)
+    /* the gold arc starts from a point and unrolls to its end, led by a bright head */
+    .fromTo('#inarc',{strokeDashoffset:1},{strokeDashoffset:0,duration:2.2,ease:'power1.inOut'},3.6)
+    .fromTo(arcO,{t:0},{t:1,duration:2.2,ease:'power1.inOut',onUpdate:arcPut},3.6)
+    .fromTo('#inarch',{opacity:0,scale:0,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.3,ease:'back.out(3)'},3.4).to('#inarch',{opacity:0,scale:2.4,duration:.5},5.8)
     /* the name */
     .from(q('.mw1,.mw2'),{yPercent:45,opacity:0,duration:.8,ease:'back.out(1.6)',stagger:.14},2.5)
     .from(q('.mwa-r'),{scaleY:0,transformOrigin:'50% 100%',duration:.8,ease:'back.out(1.4)'},2.75)
@@ -1289,6 +1307,10 @@ function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
     .from(q('.mrule'),{scaleX:0,duration:.7,ease:'power2.out'},3.75)
     .from(q('.mdesc,.mdesc-en,.mtag'),{opacity:0,y:22,duration:.7,ease:'power2.out',stagger:.16},3.9);
   loop('#inorb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});
+  /* the radar turns; each unit answers as the beam passes it; two lights keep running round the ring */
+  const SW=7;gsap.set('#inradar',{rotation:-90,svgOrigin:'120 120'});loop('#inradar',{rotation:270,svgOrigin:'120 120',duration:SW,ease:'none',repeat:-1});
+  loop('#inrun',{rotation:-360,svgOrigin:'120 120',duration:9,ease:'none',repeat:-1});
+  if(!still)units.forEach((u,i)=>{loops.push(gsap.timeline({repeat:-1,delay:SW+i*SW/8}).to(u,{scale:1.28,transformOrigin:'50% 50%',duration:.18,ease:'power2.out'}).to(u,{scale:1,duration:.6,ease:'elastic.out(1,.4)'}).to({},{duration:SW-.78}))});
   loop('#inlane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop(q('.mwa-l'),{strokeDashoffset:-56,duration:1.6,ease:'none',repeat:-1});
   loop('#inglo',{opacity:.7,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'})}
 
