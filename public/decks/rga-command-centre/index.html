@@ -826,6 +826,16 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #inarch{fill:#fff6c8;filter:drop-shadow(0 0 5px #e3c64a)}
 :root[data-theme="light"] .insw{fill:#4D7F71}:root[data-theme="light"] .inswl{stroke:#35594f}:root[data-theme="light"] #inroad{fill:#2b3531}:root[data-theme="light"] #inlane{stroke:#f3f1e8}
 .mdr-r{fill:#2b3531;stroke:#B99C16;stroke-width:3.5;stroke-linejoin:round}:root[data-theme="light"] .mdr-l{stroke:#f3f1e8}
+
+/* v86 · closed loop: ring with seven stops and three feeds, no cards */
+.lp2{position:relative;height:100%}.lp2>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lpnum{font:900 15px Cairo,sans-serif;fill:var(--gold-hi)}.lpt{font:700 19px Cairo,sans-serif;fill:var(--ink)}
+.lpc{fill:none;stroke:var(--gold-hi);stroke-width:1.8;stroke-dasharray:3 6;stroke-opacity:.75}.lpce{fill:var(--gold-hi)}
+.lpf{position:absolute;right:calc(100% - 640px);width:620px;text-align:right}.lpf .hb{font-size:23px}.lpf p{margin:6px 0 0;font-size:18px;color:var(--mute);line-height:1.6}
+.lpf.f1{top:calc(118 / 540 * 100% - 17px)}.lpf.f2{top:calc(292 / 540 * 100% - 17px)}.lpf.f3{top:calc(424 / 540 * 100% - 17px)}
+.lpeq{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}.lpeq span{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600}.lpeq i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(227,198,74,.13);color:var(--gold-hi)}.lpeq i svg{width:19px;height:19px}
+.lpbar{display:flex;height:36px;border-radius:18px;overflow:hidden;margin-top:12px;font-size:15.5px;font-weight:700;color:#1a1a12}.lpbar div{display:grid;place-items:center;transform-origin:100% 50%}
+.lp2 #goPav{position:absolute;left:0;bottom:4px}
 </style>
 </head>
 <body>
@@ -1932,19 +1942,28 @@ add(5,'الموقع على الطريق','أين بالضبط؟ <em>مسار + �
    const x1=1294-(3000/5060)*1234,x2=1294-(4200/5060)*1234;el('rect',{x:x2,y:128,width:x1-x2,height:70,rx:8,fill:'#A8483D','fill-opacity':.55,stroke:'#A8483D','stroke-width':2,class:'pop'},g);T((x1+x2)/2,168,'منطقة عمل',19,'#fff',900);T((x1+x2)/2,104,'حدث خطي: من 3,000 إلى 4,200 م',16,'var(--ink)',700);
    T(1294,104,'اتجاه القياس ←',14.5,'var(--mute)',600,'start');}});
 
-/* 17 closed loop */
-add(5,'الحلقة المغلقة','مسح ← تقييم ← صيانة… <em>ثم يعود التحديث إلى السجل</em>',`<div class="split" style="grid-template-columns:600px 1fr"><svg id="loopB" viewBox="0 0 600 500" style="height:100%"></svg>
- <div><div class="card pop">${hb('truck','معدات المسح')}<div class="chips" style="margin-top:8px">${[['scan','تشققات بالليزر'],['wave','الوعورة'],['tire','الاحتكاك'],['radar','رادار أرضي'],['deflect','قياس الانحراف']].map(x=>chipI(x[0],x[1])).join('')}</div></div>
- <div class="card pop" style="margin-top:12px">${hb('gauge','مؤشر حالة الرصف')}<div style="display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:10px;font-size:15px;font-weight:700;color:#1a1a12"><div class="grow" style="flex:50;background:#e3c64a;display:grid;place-items:center;transform-origin:100% 50%">الوعورة 50٪</div><div class="grow" style="flex:25;background:#B99C16;display:grid;place-items:center;transform-origin:100% 50%">التخدد 25٪</div><div class="grow" style="flex:25;background:#A39383;display:grid;place-items:center;transform-origin:100% 50%">التشقق 25٪</div></div></div>
- <div class="card pop" style="margin-top:12px;border-right:5px solid var(--red)">${hb('shield','السلامة تغذّي الأولويات')}<p>الحوادث والنقاط السوداء والمخاطر تدخل في ترتيب المعالجات.</p></div>
- <div style="margin-top:14px"><button class="btn pop" id="goPav">${ic('road')}<span>افتح الأصول وحالتها</span></button></div></div></div>`,
- (tl,sc)=>{const g=$('#loopB',sc);if(!g.dataset.b){g.dataset.b=1;$('#goPav').addEventListener('click',()=>openApp('pavement'),false);const cx=300,cy=250,R=190;
-   el('circle',{cx,cy,r:R,fill:'none',stroke:'var(--track)','stroke-width':26},g);el('circle',{cx,cy,r:R,fill:'none',stroke:'var(--gold-hi)','stroke-width':3,'stroke-dasharray':'14 12',class:'spin'},g);
-   LOOP.forEach((n,i)=>{const a=-Math.PI/2-i*2*Math.PI/LOOP.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),n1=el('g',{class:'pop'},g),w=n.length*10.5+62;
-     el('rect',{x:x-w/2,y:y-22,width:w,height:44,rx:22,fill:i==0||i==6?'#4D7F71':'var(--panel)',stroke:'var(--gold-hi)','stroke-width':2},n1);const lg=el('g',{transform:`translate(${x+w/2-31} ${y-9}) scale(.75)`,fill:'none',stroke:i==0||i==6?'#e3c64a':'var(--gold-hi)','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round'},n1);lg.innerHTML=I[LOOP_I[i]];
-     const t=el('text',{x:x-11,y:y+6,'text-anchor':'middle','font-size':16,'font-weight':700,fill:i==0||i==6?'#fff':'var(--ink)'},n1);t.textContent=n;});
-   const c1=el('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':24,'font-weight':900,fill:'var(--ink)'},g);c1.textContent='سجل الأصول';const c2=el('text',{x:cx,y:cy+28,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'var(--gold-hi)'},g);c2.textContent='المرجع الواحد';}
-  loop('#loopB .spin',{rotation:-360,svgOrigin:'300 250',duration:36,ease:'none',repeat:-1});});
+/* 17 closed loop · v86: one ring with seven clear stops; the three things that feed it hang off the stops they feed, no cards */
+add(5,'الحلقة المغلقة','مسح ← تقييم ← صيانة… <em>ثم يعود التحديث إلى السجل</em>',`<div class="lp2"><svg id="loopB" viewBox="0 0 1354 540"></svg>
+ <div class="lpf f1 rise">${hb('truck','معدات المسح')}<div class="lpeq">${[['scan','تشققات بالليزر'],['wave','الوعورة'],['tire','الاحتكاك'],['radar','رادار أرضي'],['deflect','قياس الانحراف']].map(x=>`<span><i>${ic(x[0])}</i>${x[1]}</span>`).join('')}</div></div>
+ <div class="lpf f2 rise">${hb('gauge','مؤشر حالة الرصف')}<div class="lpbar"><div class="grow" style="flex:50;background:#e3c64a">الوعورة 50٪</div><div class="grow" style="flex:25;background:#B99C16">التخدد 25٪</div><div class="grow" style="flex:25;background:#A39383">التشقق 25٪</div></div></div>
+ <div class="lpf f3 rise">${hb('shield','السلامة تغذّي الأولويات')}<p>الحوادث والنقاط السوداء والمخاطر تدخل في ترتيب المعالجات.</p></div>
+ <button class="btn pop" id="goPav">${ic('road')}<span>افتح الأصول وحالتها</span></button></div>`,
+ (tl,sc)=>{const g=$('#loopB',sc),cx=1010,cy=272,R=178,FY=[118,292,424];
+  if(!g.dataset.b){g.dataset.b=1;$('#goPav').addEventListener('click',()=>openApp('pavement'),false);
+   el('circle',{cx,cy,r:R,fill:'none',stroke:'var(--gold)','stroke-width':34,'stroke-opacity':.9},g);el('circle',{cx,cy,r:R,fill:'none',stroke:'#1b2522','stroke-width':29},g);
+   el('circle',{cx,cy,r:R,fill:'none',stroke:'#f3f1e8','stroke-opacity':.6,'stroke-width':2.4,'stroke-dasharray':'14 12',class:'spin'},g);
+   const cg=el('g',{id:'lpCon'},g);
+   LOOP.forEach((n,i)=>{const a=-Math.PI/2-i*2*Math.PI/LOOP.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),reg=i==0||i==6,left=i>=1&&i<=3,top=i==0,n1=el('g',{class:'lpn pop'},g);
+     el('circle',{cx:x,cy:y,r:29,fill:reg?'#4D7F71':'var(--bgs)',stroke:'var(--gold-hi)','stroke-width':3},n1);n1.insertAdjacentHTML('beforeend',AIC(LOOP_I[i],x,y,reg?'#fff':'var(--gold-hi)',1.05,2));
+     const low=i==3||i==4?14:0,num=el('text',{x:top?x:left?x-46:x+46,y:top?y-62:y-9+low,'text-anchor':top?'middle':left?'end':'start',class:'lpnum',style:'direction:ltr'},n1);num.textContent='0'+(i+1);
+     const t=el('text',{x:top?x:left?x-46:x+46,y:top?y-40:y+15+low,'text-anchor':top?'middle':left?'end':'start',class:'lpt',style:'direction:ltr'},n1);t.textContent=n;
+     if(left){const w=n.length*11+4,x0=x-46-w-10,yy=y+8+low,fy=FY[i-1],xe=664;el('path',{class:'lpc',d:`M${x0} ${yy}C${x0-24} ${yy} ${xe+28} ${fy} ${xe} ${fy}`},cg);el('circle',{class:'lpce',cx:xe,cy:fy,r:5},cg)}});
+   const c1=el('text',{x:cx,y:cy-2,'text-anchor':'middle','font-size':27,'font-weight':900,fill:'var(--ink)'},g);c1.textContent='سجل الأصول';const c2=el('text',{x:cx,y:cy+30,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'var(--gold-hi)'},g);c2.textContent='المرجع الواحد';
+   const car=el('g',{id:'lpCar'},g);el('circle',{r:9,fill:'#e3c64a'},car);el('circle',{r:15,fill:'none',stroke:'#e3c64a','stroke-opacity':.4,'stroke-width':2},car)}
+  const cs=$$('.lpc',g);cs.forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L})});
+  tl.to(cs,{strokeDashoffset:0,duration:.7,ease:'power2.out',stagger:.25},1.1).from($$('.lpce',g),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(3)',stagger:.25},1.6);
+  loop('#loopB .spin',{rotation:-360,svgOrigin:cx+' '+cy,duration:36,ease:'none',repeat:-1});
+  const o={a:-90},car=$('#lpCar',g),put=()=>{const r=o.a*Math.PI/180;car.setAttribute('transform',`translate(${cx+R*Math.cos(r)} ${cy+R*Math.sin(r)})`)};put();loop(o,{a:-450,duration:14,ease:'none',repeat:-1,onUpdate:put});});
 
 /* 19 UX */
 add(6,'تجربة المستخدم','واجهة واحدة… <em>تتكيّف مع من يستخدمها</em>',`<div class="ux"><div class="uxl">${UXP.map((p,k)=>`<div class="card pop">${hb(UX_I[k],p[0])}<p>${p[1]}</p></div>`).join('')}</div>
