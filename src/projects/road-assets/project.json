@@ -1,0 +1,27 @@
+{
+  "id": "road-assets",
+  "name": {
+    "ar": "مركز التوثيق",
+    "en": "Docs Hub"
+  },
+  "strings": {
+    "ar": {
+      "brand": "مركز التوثيق",
+      "eyebrow": "أنظمة الطرق · مرجع الفريق",
+      "h1": [
+        "كل ما نبنيه للطريق،",
+        "موثّق في مكان واحد."
+      ],
+      "lead": "التصنيفات، مراجع التكامل، والأدلة. لكل وثيقة رابط ثابت يفتح بالعربية أو الإنجليزية."
+    },
+    "en": {
+      "brand": "Docs Hub",
+      "eyebrow": "Road systems · team reference",
+      "h1": [
+        "Everything we build for the road,",
+        "documented in one place."
+      ],
+      "lead": "Classifications, integration references and guides. Every document has a stable link that opens in Arabic or English."
+    }
+  }
+}

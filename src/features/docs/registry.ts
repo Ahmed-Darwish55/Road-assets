@@ -1,11 +1,10 @@
 import type { ComponentType, LazyExoticComponent } from "react";
 import { env } from "@/config/env";
-import categories from "@/data/categories.json";
-import docs from "@/data/docs.json";
+import { project } from "@/projects";
 import type { Category, Doc, Lang } from "@/types";
 
-export const CATEGORIES = categories as Record<string, Category>;
-export const DOCS = docs as Doc[];
+export const CATEGORIES: Record<string, Category> = project.categories;
+export const DOCS: Doc[] = project.docs;
 
 /**
  * Documents written as React pages. A document in docs.json without `src`

@@ -18,7 +18,18 @@ export interface Doc {
   sync?: { modeKey?: string; langKey?: string; langHash?: boolean };
 }
 
-export interface Deck { slug: string; title: Localized; summary: Localized; updated: string; slides: number; src: string; thumb?: string }
+export interface Deck {
+  slug: string;
+  title: Localized;
+  summary: Localized;
+  updated: string;
+  /** File name of the card image inside the deck's folder. */
+  thumb?: string;
+  /** Only for a standalone HTML deck: its folder under the decks base. Scene-engine decks live in the project folder. */
+  src?: string;
+  /** Only for a standalone HTML deck; scene-engine decks are counted from their deck.json. */
+  slides?: number;
+}
 
 export interface TimelineItem { title: Localized; place: Localized; period: string; periodEn?: string; note?: Localized }
 

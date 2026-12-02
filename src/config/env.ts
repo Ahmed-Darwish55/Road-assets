@@ -8,5 +8,7 @@ const trimSlash = (s: string) => s.replace(/\/+$/, "");
 export const env = {
   pagesBase: trimSlash(raw.VITE_PAGES_BASE ?? "/pages"),
   decksBase: trimSlash(raw.VITE_DECKS_BASE ?? "/decks"),
+  /** Folder name under src/projects. Empty: the first project. */
+  project: raw.VITE_PROJECT as string | undefined,
   hero3d: raw.VITE_HERO_3D !== "false",
 } as const;
