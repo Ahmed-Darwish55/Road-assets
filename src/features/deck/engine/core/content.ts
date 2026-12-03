@@ -47,4 +47,16 @@ export default function content(deck: DeckContext) {
   const UC_I = ["paint", "km", "signpost", "pave", "crash", "lanes", "barrier", "cone", "bridge", "timer", "gauge"];
   const UX_I = ["lang", "gov", "access", "tag", "devices", "star"];
   deck.UX_I = UX_I;
+  const MAPD = deck.assets.map;
+  deck.MAPD = MAPD;
+  /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
+  let gisN = 0;
+  const gisIn = (cx, cy, r) => {
+    const id = "gisc" + gisN++,
+      k = (1.5 * r) / MAPD.w,
+      ox = cx - (MAPD.w * k) / 2,
+      oy = cy - (MAPD.h * k) / 2;
+    return `<g class="gis" pointer-events="none"><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#${id})">${[0.36, 0.7].map((q) => `<ellipse class="gisg" cx="${cx}" cy="${cy}" rx="${q * r}" ry="${r}"/>`).join("")}<path class="gisg" d="M${cx} ${cy - r}V${cy + r}${[-0.6, -0.3, 0, 0.3, 0.6].map((q) => `M${cx - r} ${cy + q * r}H${cx + r}`).join("")}"/><g transform="translate(${ox} ${oy}) scale(${k})">${MAPD.regions.map((d) => `<path class="gism" d="${d}"/>`).join("")}</g></g></g>`;
+  };
+  deck.gisIn = gisIn;
 }
