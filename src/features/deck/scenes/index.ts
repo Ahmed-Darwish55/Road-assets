@@ -22,6 +22,7 @@ import infrastructure from "./infrastructure";
 import network from "./network";
 import architecture from "./architecture";
 import dataModel from "./data-model";
+import standards from "./standards";
 import roadLifecycle from "./road-lifecycle";
 import roadCoding from "./road-coding";
 import lrs from "./lrs";
@@ -54,6 +55,7 @@ export const SCENES: readonly (readonly [string, SceneFactory])[] = [
   ["network", network],
   ["architecture", architecture],
   ["data-model", dataModel],
+  ["standards", standards],
   ["road-lifecycle", roadLifecycle],
   ["road-coding", roadCoding],
   ["lrs", lrs],

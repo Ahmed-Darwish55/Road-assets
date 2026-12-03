@@ -6,7 +6,7 @@ import type { DeckContext } from "../types";
  */
 export default function content(deck: DeckContext) {
   const { apps, dataDomains, liveBaseUrl } = deck.data;
-  const CH_I = ["shield", "antenna", "team", "link", "cloud"];
+  const CH_I = ["shield", "antenna", "team", "link", "cloud", "db"];
   deck.CH_I = CH_I;
   const WIN_I = ["cam", "antenna", "road", "bolt", "scale", "building"];
   deck.WIN_I = WIN_I;
