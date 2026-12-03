@@ -11,7 +11,7 @@ export const DECKS = [
     title: { ar: "مركز القيادة والتحكم — رحلة المنصة الموحدة", en: "Command and Control Centre — the unified platform journey" },
     summary: { ar: "من مصادر متفرقة… إلى مصدر واحد للمعلومات.", en: "From scattered sources to a single source of information." },
     updated: "2026-12-02",
-    slides:31,
+    slides:32,
     src: "/decks/rga-command-centre/index.html",
     thumb: "/decks/rga-command-centre/thumb.jpg",
   },
