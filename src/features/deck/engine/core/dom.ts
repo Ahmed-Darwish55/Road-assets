@@ -5,7 +5,6 @@ import type { DeckContext } from "../types";
  * DOM helpers and the tablet fit: equal margin on all four sides.
  */
 export default function dom(deck: DeckContext) {
-  deck.fit = fit;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   deck.still = still;
   const $ = (s, r = document) => r.querySelector(s);
@@ -47,4 +46,6 @@ export default function dom(deck: DeckContext) {
     document.documentElement.style.setProperty("--sx", (deck.stageW - 1600) / 2 + "px");
     if (deck.onFit) deck.onFit();
   }
+  deck.listen(window, "resize", fit);
+  fit();
 }

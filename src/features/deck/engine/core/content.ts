@@ -5,11 +5,7 @@ import type { DeckContext } from "../types";
  * Presentation maps: which icon goes with which JSON item, plus shared layout constants.
  */
 export default function content(deck: DeckContext) {
-  const { ic } = deck;
   const { apps, dataDomains, liveBaseUrl } = deck.data;
-  const tiles = (a, cols = 2) =>
-    `<div class="tiles" style="grid-template-columns:repeat(${cols},1fr)">${a.map((t) => `<div class="tile pop">${t[3] ? `<span class="ti">${ic(t[3])}</span>` : ""}<b data-n="${t[0]}"${t[2] ? ` data-s="${t[2]}"` : ""}>0</b><span>${t[1]}</span></div>`).join("")}</div>`;
-  deck.tiles = tiles;
   const CH_I = ["shield", "antenna", "team", "link", "cloud", "db"];
   deck.CH_I = CH_I;
   const WIN_I = ["cam", "antenna", "road", "bolt", "scale", "building"];
