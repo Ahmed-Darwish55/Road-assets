@@ -5,6 +5,9 @@ import type { DeckContext } from "../types";
  * Line-icon set (24px grid) and small illustrations shared by every scene.
  */
 export default function icons(deck: DeckContext) {
+  const { fit } = deck;
+  deck.listen(window, "resize", fit);
+  fit();
   /* ================= icons ================= */
   const I = {
     cam: '<rect x="3" y="7" width="12" height="9" rx="2"/><path d="M15 10l6-3v9l-6-3"/>',
@@ -161,7 +164,4 @@ export default function icons(deck: DeckContext) {
   const flow = (a) =>
     `<div class="flow2" style="--n:${a.length}">${a.map((s) => `<div class="fs pop"><span class="fn">${s[3] ? ic(s[3], "currentColor", 1.7) : ""}${s[2] ? `<em>${s[2]}</em>` : ""}</span><b>${s[0]}</b>${s[1] ? `<span class="fd">${s[1]}</span>` : ""}</div>`).join("")}</div>`;
   deck.flow = flow;
-  const tiles = (a, cols = 2) =>
-    `<div class="tiles" style="grid-template-columns:repeat(${cols},1fr)">${a.map((t) => `<div class="tile pop">${t[3] ? `<span class="ti">${ic(t[3])}</span>` : ""}<b data-n="${t[0]}"${t[2] ? ` data-s="${t[2]}"` : ""}>0</b><span>${t[1]}</span></div>`).join("")}</div>`;
-  deck.tiles = tiles;
 }

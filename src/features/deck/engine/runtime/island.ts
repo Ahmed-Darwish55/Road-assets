@@ -661,11 +661,12 @@ export default function island(deck: DeckContext) {
   const posts = $("#posts");
   const first = chapters.map((_, c) => deck.S.findIndex((s) => s.ch === c));
   deck.first = first;
-  const PX = (c) => 1500 - c * (1400 / 8);
+  const SEG = () => (deck.stageW - 200) / 8;
+  const PX = (c) => deck.stageW - 100 - c * SEG();
   const X = (i) => {
     const c = deck.S[i].ch,
       len = (c < 7 ? first[c + 1] : N) - first[c];
-    return PX(c) - ((i - first[c]) / len) * (1400 / 8);
+    return PX(c) - ((i - first[c]) / len) * SEG();
   };
   deck.X = X;
   chapters.forEach((n, c) => {
@@ -743,4 +744,14 @@ export default function island(deck: DeckContext) {
     x: X(0) + 40,
     y: 96,
   });
+  /* the stations spread over whatever width the tablet has, and move when it changes */
+  $("#road svg").setAttribute("viewBox", "0 0 " + deck.stageW + " 118");
+  deck.onFit = () => {
+    $("#road svg").setAttribute("viewBox", "0 0 " + deck.stageW + " 118");
+    $$(".post", posts).forEach((g, c) => g.setAttribute("transform", `translate(${X(first[c])} 0)`));
+    $$(".tick", posts).forEach((t) => t.setAttribute("cx", X(+t.dataset.i)));
+    gsap.set("#car", {
+      x: X(deck.cur) + 40,
+    });
+  };
 }

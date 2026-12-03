@@ -5,6 +5,7 @@ import type { DeckContext } from "../types";
  * DOM helpers and the tablet fit: equal margin on all four sides.
  */
 export default function dom(deck: DeckContext) {
+  deck.fit = fit;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   deck.still = still;
   const $ = (s, r = document) => r.querySelector(s);
@@ -23,7 +24,10 @@ export default function dom(deck: DeckContext) {
   deck.stage = stage;
   /* the stage is a tablet screen: leave room around it for the bezel */
   deck.listen(window, "fullscreenchange", () => fit());
+  deck.stageW = 1600;
+  deck.onFit = null;
   function fit() {
+    /* v125 · the stage is as wide as the tablet: header and road reach its edges, the slide keeps its designed width in the middle with the spare space shared equally on both sides */
     /* v119 · the tablet fills the window, leaving a margin on every side; the 1600×900 stage sits centred inside it and the tablet's own background and road run on to its edges */
     const fs = !!document.fullscreenElement,
       m = Math.round(Math.min(innerWidth * (fs ? 0.03 : 0.05), innerHeight * (fs ? 0.05 : 0.08))),
@@ -37,7 +41,10 @@ export default function dom(deck: DeckContext) {
     stage.style.transform = "scale(" + k + ")";
     document.documentElement.style.setProperty("--sc", k);
     document.documentElement.style.setProperty("--rdy", Math.max(0, (H - 900 * k) / 2 / k) + "px");
+    deck.stageW = Math.max(1600, Math.round(W / k));
+    stage.style.width = deck.stageW + "px";
+    stage.style.marginLeft = -deck.stageW / 2 + "px";
+    document.documentElement.style.setProperty("--sx", (deck.stageW - 1600) / 2 + "px");
+    if (deck.onFit) deck.onFit();
   }
-  deck.listen(window, "resize", fit);
-  fit();
 }
