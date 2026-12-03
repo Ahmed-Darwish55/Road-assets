@@ -23,7 +23,7 @@ export default defineScene((deck) => {
   <rect x="${x + 38}" y="${b - 50}" width="28" height="38" rx="3" fill="#2a3633" stroke="#8a9391" stroke-width="1.4"/><circle class="gled" cx="${x + 52}" cy="${b - 40}" r="2.8" fill="#5fd08f"/><path d="M${x + 44} ${b - 30}h16M${x + 44} ${b - 23}h16" stroke="#8a9391" stroke-width="1.5"/>`,
   };
   return {
-    html: `<svg id="cnt" viewBox="0 0 1354 486" style="width:100%;height:100%;display:block" aria-hidden="true">
+    html: `<svg id="cntj" viewBox="0 0 1354 486" style="width:100%;height:100%;display:block" aria-hidden="true">
  <text class="pop" x="1346" y="34" text-anchor="start" font-size="26" font-weight="900" fill="#A39383">قبل</text><text class="pop" x="1346" y="286" text-anchor="start" font-size="26" font-weight="900" fill="var(--gold-hi)">الآن</text>
  <path id="pOld" class="fade" d="M1150 140H930C870 140 850 62 790 62H650C590 62 570 140 510 140H250" fill="none" stroke="#c0564a" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
  <path class="fade" d="M1150 380H250" stroke="var(--track)" stroke-width="9" stroke-linecap="round"/><path id="pNew" class="fade" d="M1150 380H250" fill="none" stroke="var(--gold-hi)" stroke-width="3" stroke-dasharray="12 10"/>
