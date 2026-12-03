@@ -45,6 +45,8 @@ export interface DeckFile {
 /** Files too large or too binary for JSON. */
 export interface DeckAssets {
   permitImage: string;
+  /** Real screens of the product, by language code. */
+  shots: Record<string, string>;
   /** Simplified map geometry used by the network and AI scenes. */
   map: unknown;
   /** Data-model trees, one self-contained HTML document per domain id. */

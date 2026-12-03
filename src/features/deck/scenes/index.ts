@@ -12,6 +12,7 @@ import centre from "./centre";
 import scatteredApps from "./scattered-apps";
 import hub from "./hub";
 import features from "./features";
+import screens from "./screens";
 import personas from "./personas";
 import integrations from "./integrations";
 import achievements from "./achievements";
@@ -45,6 +46,7 @@ export const SCENES: readonly (readonly [string, SceneFactory])[] = [
   ["scattered-apps", scatteredApps],
   ["hub", hub],
   ["features", features],
+  ["screens", screens],
   ["personas", personas],
   ["integrations", integrations],
   ["achievements", achievements],

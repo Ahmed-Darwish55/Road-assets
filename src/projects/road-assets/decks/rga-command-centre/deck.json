@@ -11,6 +11,7 @@
     {"scene": "centre", "chapter": 2, "eyebrow": "المركز", "title": "منصة واحدة تغلق <em>الدورة كلها</em>"},
     {"scene": "hub", "chapter": 2, "eyebrow": "المتصل والقادم", "title": "ما يعمل على المنصة <em>اليوم</em>… وما في الطريق"},
     {"scene": "features", "chapter": 2, "eyebrow": "مميزات المنصة", "title": "مميزات المنصة <em>لمتخذ القرار</em>"},
+    {"scene": "screens", "chapter": 2, "eyebrow": "من داخل المنصة", "title": "المنصة <em>بالعربية والإنجليزية</em>"},
     {"scene": "personas", "chapter": 2, "eyebrow": "لكل فئة لوحتها", "title": "المنصة نفسها… <em>بعين كل مستخدم</em>"},
     {"scene": "integrations", "chapter": 2, "eyebrow": "التكاملات", "title": "نقاط التكامل… <em>ما تمّ ربطه بالمنصة</em>"},
     {"scene": "challenges", "chapter": 3, "eyebrow": "على الطريق", "title": "تحدّيات <em>واجهتنا</em> على الطريق"},

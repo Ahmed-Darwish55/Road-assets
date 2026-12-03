@@ -10,11 +10,13 @@
 import { SCENES, type DeckDefinition, type DeckFile } from "@/features/deck";
 import map from "./assets/map.json";
 import permitImage from "./assets/permit.jpg";
+import screenAr from "./assets/screen-ar.jpg";
+import screenEn from "./assets/screen-en.jpg";
 import file from "./deck.json";
 
 // assets/trees/<domain>.html → { <domain>: html }
 const treeFiles = import.meta.glob<string>("./assets/trees/*.html", { eager: true, query: "?raw", import: "default" });
 const trees = Object.fromEntries(Object.entries(treeFiles).map(([path, html]) => [path.split("/").pop()!.replace(".html", ""), html]));
 
-const definition: DeckDefinition = { file: file as DeckFile, assets: { map, permitImage, trees }, scenes: SCENES };
+const definition: DeckDefinition = { file: file as DeckFile, assets: { map, permitImage, trees, shots: { ar: screenAr, en: screenEn } }, scenes: SCENES };
 export default definition;

@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, el, still } = deck;
+  const { $, $$, el, ic, still } = deck;
   const { chapters } = deck.data;
   /* 27 close */
   /* finale · v95: the eight stations of the journey rise from the road and take their places on one orbit; the mark closes around them and the road carries on. Same words as before */
@@ -517,6 +517,16 @@ export default defineScene((deck) => {
           ease: "elastic.out(1,.5)",
         },
         4.6,
+      )
+      .from(
+        "#fLink",
+        {
+          y: 12,
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.out",
+        },
+        5,
       );
     deck.loop("#f2orb", {
       rotation: 360,
@@ -800,6 +810,6 @@ export default defineScene((deck) => {
   }
   return {
     on: finale2,
-    raw: `<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span></div>`,
+    raw: `<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" style="direction:ltr">${ic("link")}itscc.darms.com.sa</a></div>`,
   };
 });
