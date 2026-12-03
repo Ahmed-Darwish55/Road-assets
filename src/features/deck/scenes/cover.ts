@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, I, el } = deck;
+  const { $, $$, I, el, gisIn } = deck;
   /* 0 cover */
   return {
     on: hero,
@@ -272,6 +272,7 @@ export default defineScene((deck) => {
         },
         nd,
       );
+      nd.insertAdjacentHTML("beforeend", gisIn(N[0], N[1], 59));
       const n1 = el(
         "text",
         {

@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, AIC, IG_I, el } = deck;
+  const { $, $$, AIC, IG_I, el, gisIn } = deck;
   const { integrations } = deck.data;
   /* 12 integrations · v117: an orbit (مدار) — the platform is the glowing core, the completed integrations sit on one orbit around it and feed it with light */
   return {
@@ -30,7 +30,7 @@ export default defineScene((deck) => {
    return `<path class="igbm" d="M${px.toFixed(1)} ${py.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${C[0]} ${C[1]}"/>`;
  }).join("")}
  <g id="igPulse"></g>
- <g id="igHub"><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle cx="${C[0]}" cy="${C[1]}" r="92" fill="url(#igCore)" stroke="#e3c64a" stroke-width="4"/><circle cx="${C[0]}" cy="${C[1]}" r="80" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/><text x="${C[0]}" y="${C[1] - 4}" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">المنصة</text><text x="${C[0]}" y="${C[1] + 30}" text-anchor="middle" font-size="27" font-weight="900" fill="#f0d968">الموحّدة</text></g>
+ <g id="igHub"><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle cx="${C[0]}" cy="${C[1]}" r="92" fill="url(#igCore)" stroke="#e3c64a" stroke-width="4"/>${gisIn(C[0], C[1], 90)}<circle cx="${C[0]}" cy="${C[1]}" r="80" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/><text x="${C[0]}" y="${C[1] - 4}" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">المنصة</text><text x="${C[0]}" y="${C[1] + 30}" text-anchor="middle" font-size="27" font-weight="900" fill="#f0d968">الموحّدة</text></g>
  ${D.map((x, i) => {
    const a = (AN[i] * Math.PI) / 180,
      px = C[0] + Math.cos(a) * RX,
