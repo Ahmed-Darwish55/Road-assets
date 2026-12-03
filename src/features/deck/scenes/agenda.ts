@@ -10,17 +10,21 @@ import { defineScene } from "../engine/defineScene";
 export default defineScene((deck) => {
   const { $, $$, AIC, el } = deck;
   const { agenda } = deck.data;
-  const AGP = agenda.map((_, i) => [1262 - i * 158, i % 2 ? 326 : 234]);
+  /* v126 · the stations road is as wide as the slide (1354 on a 16:9 screen, more on a wider one) */
+  const AGW = deck.stageW - 246;
+  deck.AGW = AGW;
+  const AGS = (AGW - 248) / 7;
+  const AGP = agenda.map((_, i) => [AGW - 92 - i * AGS, i % 2 ? 326 : 234]);
   deck.AGP = AGP;
   const AGD =
-    "M1354 280C1320 280 1316 234 1262 234" +
+    `M${AGW} 280C${AGW - 34} 280 ${AGW - 38} 234 ${AGW - 92} 234` +
     AGP.slice(1)
-      .map((q) => `S${q[0] + 79} ${q[1]} ${q[0]} ${q[1]}`)
+      .map((q) => `S${q[0] + AGS / 2} ${q[1]} ${q[0]} ${q[1]}`)
       .join("") +
     "S30 280 0 280";
   deck.AGD = AGD;
   return {
-    html: `<svg id="agd" viewBox="0 0 1354 552" style="width:100%;height:100%;overflow:visible">
+    html: `<svg id="agd" viewBox="0 0 ${AGW} 552" style="width:100%;height:100%;overflow:visible">
  <path class="agr" d="${AGD}" fill="none" stroke="#B99C16" stroke-width="54" stroke-linecap="butt"/><path class="agr" id="agP" d="${AGD}" fill="none" stroke="#1b2522" stroke-width="47"/><path id="agL" d="${AGD}" fill="none" stroke="#f3f1e8" stroke-opacity=".65" stroke-width="3" stroke-dasharray="22 18"/>
  ${agenda
    .map((x, i) => {

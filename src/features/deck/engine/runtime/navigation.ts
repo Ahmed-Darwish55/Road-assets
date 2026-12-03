@@ -6,7 +6,7 @@ import type { DeckContext } from "../types";
  * Slide lifecycle: enter / leave timelines, counter, station zoom between chapters, keyboard.
  */
 export default function navigation(deck: DeckContext) {
-  const { $, $$, AGD, AGP, AIC, N, X, roadEl, still, world } = deck;
+  const { $, $$, AGD, AGP, AGW, AIC, N, X, roadEl, still, world } = deck;
   const { agenda, chapters } = deck.data;
   deck.loop = loop;
   deck.enter = enter;
@@ -272,7 +272,7 @@ export default function navigation(deck: DeckContext) {
   function zmBuild() {
     zm = document.createElement("div");
     zm.id = "zmap";
-    zm.innerHTML = `<svg viewBox="0 0 1354 552"><path d="${AGD}" fill="none" stroke="#B99C16" stroke-width="54"/><path id="zmP" d="${AGD}" fill="none" stroke="#1b2522" stroke-width="47"/><path d="${AGD}" fill="none" stroke="#f3f1e8" stroke-opacity=".65" stroke-width="3" stroke-dasharray="22 18"/>
+    zm.innerHTML = `<svg viewBox="0 0 ${AGW} 552"><path d="${AGD}" fill="none" stroke="#B99C16" stroke-width="54"/><path id="zmP" d="${AGD}" fill="none" stroke="#1b2522" stroke-width="47"/><path d="${AGD}" fill="none" stroke="#f3f1e8" stroke-opacity=".65" stroke-width="3" stroke-dasharray="22 18"/>
   ${agenda
     .map((x, i) => {
       const [px, py] = AGP[i],
