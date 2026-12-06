@@ -932,7 +932,7 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #f2ring{fill:none;stroke:var(--ink);stroke-opacity:.34;stroke-width:3;stroke-dasharray:1}#f2arc{fill:none;stroke:var(--gold-hi);stroke-width:7;stroke-linecap:round;stroke-dasharray:1}
 .f2mr{fill:#2b3531}#f2lane{fill:none;stroke:#f3f1e8;stroke-width:3.2;stroke-dasharray:11 9}#f2pin path{fill:var(--gold-hi)}#f2pin circle{fill:var(--night)}:root[data-theme="light"] #f2pin circle{fill:#fff}
 .f2nc{fill:var(--night);stroke:var(--gold-hi);stroke-width:2.6}:root[data-theme="light"] .f2nc{fill:#fff}.f2nt{font:900 17px Cairo,sans-serif;fill:var(--gold-hi)}.f2nl{font:700 18px Cairo,sans-serif;fill:var(--ink);fill-opacity:.85}
-.f2re{fill:none;stroke:url(#f2road);stroke-width:40}.f2rc{fill:none;stroke:#1b2522;stroke-width:34}.f2rl{fill:none;stroke:#f3f1e8;stroke-opacity:.6;stroke-width:2.6;stroke-dasharray:22 16}
+.f2re{fill:none;stroke:#B99C16;stroke-width:47}.f2rc{fill:none;stroke:#2b3531;stroke-width:38.4}.f2rl{fill:none;stroke:#f3f1e8;stroke-width:5.76;stroke-dasharray:19.8 16.2}
 .finale.f2{width:780px;margin-left:50px;padding-bottom:90px}.finale.f2 h1{font-size:78px}
 
 /* v96 · Hajj and Umrah in 3D: the scene takes one side, the words the other, nothing overlaps */
@@ -1283,13 +1283,27 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
  @keyframes rotarc{0%,18%{opacity:0}35%,70%{opacity:1}90%,100%{opacity:0}}
  @media (prefers-reduced-motion:reduce){.rotw .rph,.rotw .rarc,.rotw .rarh{animation:none}}
 }
+
+/* v182 · the finale mark is the link into the platform: an invisible disc over the mark (scenes/finale.ts); the words keep their pill, now a link too, with a quiet hint under it */
+.fenter{position:absolute;left:875px;top:144px;width:380px;height:380px;border-radius:50%;z-index:3;cursor:pointer;outline:none}
+.fenter .fdisc{display:block;width:100%;height:100%;border-radius:50%}
+.fenter:focus-visible .fdisc{box-shadow:0 0 0 3px rgba(227,198,74,.7)}
+a.fgo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transform-origin:50% 50%;transition:box-shadow .3s}
+a.fgo svg{width:20px;height:20px;stroke:#1a1a12}
+a.fgo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);animation:fgoshine 4.2s ease-in-out 7s infinite}
+a.fgo:hover,a.fgo:focus-visible{box-shadow:0 10px 30px -10px rgba(227,198,74,.8)}
+@keyframes fgoshine{0%{transform:translateX(-130%)}28%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+.finale.f2 .fhint{display:block;margin-top:12px;font-size:16.5px;font-weight:700;color:var(--mute)}
+.f2rip{fill:none;stroke:var(--gold-hi);stroke-width:2.2;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){a.fgo::after{animation:none}}
+a.madar{color:inherit;text-decoration:none;transition:transform .3s}a.madar:hover,a.madar:focus-visible{transform:translateY(-1px)}a.madar:hover .mdr-a,a.madar:focus-visible .mdr-a{animation:mdrdraw 1.2s cubic-bezier(.3,.7,.2,1) forwards}
 </style>
 </head>
 <body>
 <div id="fit"><div id="dev"><i id="devroad"></i><div id="stage">
 <div id="world">
   <div class="top">
-    <div class="mark"><div class="rga"><i class="rgalogo" role="img" aria-label="الهيئة العامة للطرق · Roads General Authority"></i><span>المنصة الموحدة لإدارة وتشغيل الطرق</span></div><div class="madar" aria-label="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div></div>
+    <div class="mark"><div class="rga"><i class="rgalogo" role="img" aria-label="الهيئة العامة للطرق · Roads General Authority"></i><span>المنصة الموحدة لإدارة وتشغيل الطرق</span></div><a class="madar" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" aria-label="مدار بلس" title="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></a></div>
     <div class="tools"><div class="nav"><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="ico" id="th" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن (T)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button><button class="ico" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ico" id="rp" aria-label="إعادة حركة الشريحة" title="إعادة الحركة (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7"/><path d="M10.5 1L7 4l3.500 3"/></svg></button><div class="count" id="cnt" role="button" tabindex="0" aria-expanded="false" aria-label="الانتقال إلى شريحة ومدة العرض التلقائي"><svg class="cring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle id="cringv" cx="18" cy="18" r="16" pathLength="1"/></svg><b id="cur">01</b> / <span id="tot"></span></div><div class="chap" id="chap"></div></div>
   </div>
   <div id="road"><svg viewBox="0 0 1600 118" preserveAspectRatio="none">
@@ -1738,24 +1752,20 @@ function glassRect(z,from){const k=parseFloat(getComputedStyle(document.document
   return o&&o.width&&a.width?{x:(o.left+o.width/2-a.left-a.width/2)/k,y:(o.top+o.height/2-a.top-a.height/2)/k,sx:o.width/a.width,sy:o.height/a.height}:null}
 function glassOpen(key,from){if(gz&&!gz.box.isConnected)gz=null;if(gz||!SHOTS[SK(key)[0]])return;const box=document.createElement('div');box.className='shotbox';box.innerHTML=`<i class="shb"></i><div class="shz"><img src="${shotNow(key)}" alt=""><i class="shs"></i></div>`;stage.appendChild(box);
   const z=box.children[1],b=box.firstChild;gz={box,z,b,from};box.addEventListener('click',glassShut);if(still)return;const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5};
-  /* v180 · Safari's menu motion: it leaves the pressed tile as a blurred glass pill, stretches toward full size along its height a beat before its width, overshoots a little and comes into focus */
-  gsap.fromTo(b,{opacity:0},{opacity:1,duration:.4,ease:'power1.out'});
-  gsap.timeline().fromTo(z,{opacity:0},{opacity:1,duration:.1},0)
-    .fromTo(z,{x:r.x,y:r.y},{x:0,y:0,duration:.62,ease:'elastic.out(1,.8)'},0)
-    .fromTo(z,{scaleY:r.sy*.9},{scaleY:1,duration:.66,ease:'elastic.out(1.05,.62)'},0)
-    .fromTo(z,{scaleX:r.sx*.7},{scaleX:1,duration:.72,ease:'elastic.out(1.05,.6)'},.06)
-    .fromTo(z,{borderRadius:'48px'},{borderRadius:'20px',duration:.4,ease:'power2.out'},0)
-    .fromTo(z,{filter:'blur(14px) brightness(1.25)'},{filter:'blur(0px) brightness(1)',duration:.34,ease:'power2.out'},.1)
-    .fromTo($('.shs',z),{xPercent:-140,opacity:1},{xPercent:330,opacity:0,duration:.9,ease:'power2.out'},.25)}
+  /* v181 (from the React copy) · the same motion as the menu leaving the counter: the picture grows out of the pressed tile as one piece, a touch of glass blur clears as it arrives */
+  gsap.fromTo(b,{opacity:0},{opacity:1,duration:.45,ease:'power1.out'});
+  gsap.timeline().fromTo(z,{opacity:0},{opacity:1,duration:.18,ease:'power1.out'},0)
+    .fromTo(z,{x:r.x,y:r.y,scaleX:r.sx,scaleY:r.sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.6,ease:'back.out(1.15)'},0)
+    .fromTo(z,{borderRadius:'28px'},{borderRadius:'20px',duration:.45,ease:'power2.out'},0)
+    .fromTo(z,{filter:'blur(8px) brightness(1.15)'},{filter:'blur(0px) brightness(1)',duration:.4,ease:'power2.out'},.08).set(z,{clearProps:'filter'})
+    .fromTo($('.shs',z),{xPercent:-140,opacity:1},{xPercent:330,opacity:0,duration:.9,ease:'power2.out'},.3)}
 function glassShut(){if(!gz)return;const {box,z,b,from}=gz;gz=null;if(still){box.remove();return}
-  gsap.killTweensOf([z,b]);gsap.set(z,{x:0,y:0,scaleX:1,scaleY:1,filter:'none'});const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5};
-  /* gathers into a narrow blurred pill and is drawn back into its tile */
-  gsap.timeline({onComplete:()=>box.remove()})
-    .to(z,{filter:'blur(12px) brightness(1.2)',borderRadius:'48px',duration:.2,ease:'power1.in'},0)
-    .to(z,{scaleX:r.sx*.7,duration:.22,ease:'power2.in'},0)
-    .to(z,{x:r.x,y:r.y,scaleY:r.sy,duration:.34,ease:'power3.in'},.08)
-    .to(z,{scaleX:r.sx,duration:.12,ease:'power1.out'},.3)
-    .to(z,{opacity:0,duration:.1},.36).to(b,{opacity:0,duration:.35,ease:'power1.in'},.05)}
+  gsap.killTweensOf([z,b,$('.shs',z)]);const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5},tile=from&&from.isConnected?from:null;
+  /* it travels back to the tile as one piece on a smooth in-out curve, softening and fading only as it lands, and the tile takes it with a light bounce */
+  gsap.timeline({onComplete:()=>box.remove()}).to(z,{x:r.x,y:r.y,scaleX:r.sx,scaleY:r.sy,duration:.5,ease:'power3.inOut'},0)
+    .to(z,{borderRadius:'28px',duration:.4,ease:'power2.in'},0).to(z,{filter:'blur(6px)',duration:.3,ease:'power1.in'},.2)
+    .to(z,{opacity:0,duration:.22,ease:'power2.in'},.3).to(b,{opacity:0,duration:.45,ease:'power1.inOut'},.05)
+    .add(()=>{if(tile)gsap.fromTo(tile,{scale:1.06},{scale:1,duration:.55,ease:'elastic.out(1,.55)',clearProps:'scale'})},.42)}
 
 /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
 let gisN=0;
@@ -2868,50 +2878,614 @@ add(7,'ما بعد التطبيق','ليست تطبيقًا فقط… بل <em>�
 
 /* 27 close */
 /* finale · v95: the eight stations of the journey rise from the road and take their places on one orbit; the mark closes around them and the road carries on. Same words as before */
-function finale2(tl,sc){const g=$('#fin',sc),C=[1215,432],K=1.8,q=x=>$$(x,sc),PXs=c=>1500-c*175;
-  const NP=i=>{const a=(-90+i*45)*Math.PI/180;return[C[0]+Math.cos(a)*100*K,C[1]+Math.sin(a)*100*K]};
-  if(!g.dataset.b){g.dataset.b=1;
-    const df=el('defs',{},g),rg=el('radialGradient',{id:'f2glow'},df);el('stop',{offset:'0','stop-color':'#e3c64a','stop-opacity':'.34'},rg);el('stop',{offset:'.5','stop-color':'#4D7F71','stop-opacity':'.22'},rg);el('stop',{offset:'1','stop-color':'#4D7F71','stop-opacity':'0'},rg);
-    const lr=el('linearGradient',{id:'f2road',x1:1,y1:0,x2:0,y2:0},df);el('stop',{offset:'0','stop-color':'#B99C16','stop-opacity':'1'},lr);el('stop',{offset:'1','stop-color':'#B99C16','stop-opacity':'0'},lr);
-    const cp=el('clipPath',{id:'f2clip'},df);el('rect',{id:'f2clipr',x:40,y:60,width:150,height:150},cp);const cr=el('clipPath',{id:'f2rc'},df);el('circle',{cx:120,cy:120,r:98.5},cr);
-    el('circle',{id:'f2glo',cx:C[0],cy:C[1],r:470,fill:'url(#f2glow)'},g);
-    /* the road that carries on, out of the mark and off the screen */
-    const RD=`M${C[0]-62} ${C[1]+172}C${C[0]-250} ${C[1]+318} 540 770 -40 736`;
-    el('path',{class:'f2re',d:RD},g);el('path',{class:'f2rc',d:RD},g);el('path',{class:'f2rl',id:'f2rl',d:RD},g);
-    const m=el('g',{id:'f2mk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},g);
-    const rw=el('g',{'clip-path':'url(#f2rc)'},m),rad=el('g',{id:'f2radar'},rw);
-    for(let k=0;k<26;k++){const a0=(-k*3.2-3.3)*Math.PI/180,a1=(-k*3.2)*Math.PI/180;el('path',{d:`M120 120L${120+Math.cos(a0)*100} ${120+Math.sin(a0)*100}A100 100 0 0 1 ${120+Math.cos(a1)*100} ${120+Math.sin(a1)*100}Z`,class:'insw','fill-opacity':(.26*Math.pow(1-k/26,1.6)).toFixed(3)},rad)}
-    const orb=el('g',{id:'f2orb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
-    el('path',{d:'M120 120L220 120',class:'inswl'},rad);[42,71].forEach(r=>el('circle',{cx:120,cy:120,r,class:'ingrid'},rw));el('circle',{id:'f2ring',cx:120,cy:120,r:100,pathLength:1},m);/* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */const run=el('g',{id:'f2run'},m);[0,180].forEach(a=>{const q=el('g',{transform:`rotate(${a} 120 120)`},run);el('path',{d:'M120 20A100 100 0 0 1 151 25',class:'inrn'},q)});el('path',{id:'f2arc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
-    const rd=el('g',{'clip-path':'url(#f2clip)'},m);el('path',{class:'f2mr',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{class:'inedge',d:'M60 196C78 150 130 130 138 70'},rd);el('path',{class:'inedge',d:'M150 70C150 128 122 154 166 196'},rd);el('path',{id:'f2lane',d:'M112 196C106 156 134 134 144 74'},rd);
-    const pin=el('g',{id:'f2pin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
-    /* the eight stations, as numbered nodes */
-    CHAPTERS.forEach((n,i)=>{const [x,y]=NP(i),u=el('g',{class:'f2n',transform:`translate(${x} ${y})`},g),b=el('g',{class:'f2nb'},u);el('circle',{r:23,class:'f2nc'},b);const t=el('text',{y:6,'text-anchor':'middle',class:'f2nt',style:'direction:ltr'},b);t.textContent='0'+(i+1);
-      const a=(-90+i*45)*Math.PI/180,l=el('text',{x:Math.cos(a)*(46+Math.abs(Math.cos(a))*n.length*5.2),y:Math.sin(a)*46+6,'text-anchor':'middle',class:'f2nl'},u);l.textContent=n})}
-  const ns=q('.f2nb'),ls=q('.f2nl');
-  tl.from('#f2glo',{opacity:0,scale:.4,transformOrigin:'50% 50%',duration:1.6,ease:'power2.out'},0)
-    /* each station leaves its post on the road below and rises to its place */
-    .from(ns,{x:i=>PXs(i)-NP(i)[0],y:i=>826-NP(i)[1],scale:.55,duration:1.25,ease:'power3.inOut',stagger:.11},.3)
-    .from(ns,{opacity:0,duration:.3,stagger:.11},.3)
-    .from(ls,{opacity:0,duration:.5,stagger:.11},1.5)
-    .fromTo('#f2ring',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},1.5)
-    .from('#f2orb,#f2radar,#f2run',{opacity:0,duration:1},2.3)
-    .fromTo('#f2clipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.5)
-    .from('#f2pin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.1)
-    .fromTo('#f2arc',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.8,ease:'power1.inOut'},3.1)
-    /* the words */
-    .from(q('.fw'),{yPercent:60,opacity:0,duration:.8,ease:'back.out(1.6)',stagger:.16},2.6)
-    .from(q('.f2 .lead'),{opacity:0,y:20,duration:.7,ease:'power2.out'},3.6)
-    /* and the road goes on */
-    .from(q('.f2re,.f2rc'),{strokeDashoffset:i=>0,opacity:0,duration:.8},4)
-    .fromTo(q('.f2re,.f2rc'),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1.6,ease:'power2.inOut'},4)
-    .from('#f2rl',{opacity:0,duration:.6},5.2)
-    .from('#fGo',{scale:0,opacity:0,duration:.7,ease:'elastic.out(1,.5)'},4.6).from('#fLink',{y:12,opacity:0,duration:.5,ease:'power2.out'},5);
-  loop('#f2orb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});loop('#f2run',{rotation:-360,svgOrigin:'120 120',duration:9,ease:'none',repeat:-1});
-  gsap.set('#f2radar',{rotation:-90,svgOrigin:'120 120'});loop('#f2radar',{rotation:270,svgOrigin:'120 120',duration:7,ease:'none',repeat:-1});
-  loop('#f2lane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop('#f2rl',{strokeDashoffset:76,duration:1.5,ease:'none',repeat:-1});
-  if(!still)ns.forEach((u,i)=>loops.push(gsap.timeline({repeat:-1,delay:7+i*7/8}).to(u,{scale:1.2,transformOrigin:'50% 50%',duration:.18,ease:'power2.out'}).to(u,{scale:1,duration:.6,ease:'elastic.out(1,.4)'}).to({},{duration:7-.78})));
-  loop('#f2glo',{opacity:.7,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+/* v183 · finale merged from the React copy (v182 link + wake + drive-in, v186 one road) */
+function finale2(tl, sc) {
+    const g = $("#fin", sc),
+      C = [1215, 432],
+      K = 1.8,
+      q = (x) => $$(x, sc),
+      PXs = (c) => 1500 - c * 175;
+    const NP = (i) => {
+      const a = ((-90 + i * 45) * Math.PI) / 180;
+      return [C[0] + Math.cos(a) * 100 * K, C[1] + Math.sin(a) * 100 * K];
+    };
+    if (!g.dataset.b) {
+      g.dataset.b = 1;
+      const df = el("defs", {}, g),
+        rg = el(
+          "radialGradient",
+          {
+            id: "f2glow",
+          },
+          df,
+        );
+      el(
+        "stop",
+        {
+          offset: "0",
+          "stop-color": "#e3c64a",
+          "stop-opacity": ".34",
+        },
+        rg,
+      );
+      el(
+        "stop",
+        {
+          offset: ".5",
+          "stop-color": "#4D7F71",
+          "stop-opacity": ".22",
+        },
+        rg,
+      );
+      el(
+        "stop",
+        {
+          offset: "1",
+          "stop-color": "#4D7F71",
+          "stop-opacity": "0",
+        },
+        rg,
+      );
+      const lr = el(
+        "linearGradient",
+        {
+          id: "f2road",
+          x1: 1,
+          y1: 0,
+          x2: 0,
+          y2: 0,
+        },
+        df,
+      );
+      el(
+        "stop",
+        {
+          offset: "0",
+          "stop-color": "#B99C16",
+          "stop-opacity": "1",
+        },
+        lr,
+      );
+      el(
+        "stop",
+        {
+          offset: "1",
+          "stop-color": "#B99C16",
+          "stop-opacity": "0",
+        },
+        lr,
+      );
+      const cp = el(
+        "clipPath",
+        {
+          id: "f2clip",
+        },
+        df,
+      );
+      el(
+        "rect",
+        {
+          id: "f2clipr",
+          x: 40,
+          y: 60,
+          width: 150,
+          height: 150,
+        },
+        cp,
+      );
+      const cr = el(
+        "clipPath",
+        {
+          id: "f2rc",
+        },
+        df,
+      );
+      el(
+        "circle",
+        {
+          cx: 120,
+          cy: 120,
+          r: 98.5,
+        },
+        cr,
+      );
+      el(
+        "circle",
+        {
+          id: "f2glo",
+          cx: C[0],
+          cy: C[1],
+          r: 470,
+          fill: "url(#f2glow)",
+        },
+        g,
+      );
+      /* v182 · a plain wrapper around the mark: GSAP scales it about the mark's centre without touching the mark's own transform */
+      const mw = el("g", { id: "f2mkw" }, g);
+      const m = el(
+        "g",
+        {
+          id: "f2mk",
+          transform: `translate(${C[0] - 120 * K} ${C[1] - 120 * K}) scale(${K})`,
+        },
+        mw,
+      );
+      const rw = el(
+          "g",
+          {
+            "clip-path": "url(#f2rc)",
+          },
+          m,
+        ),
+        rad = el(
+          "g",
+          {
+            id: "f2radar",
+          },
+          rw,
+        );
+      for (let k = 0; k < 26; k++) {
+        const a0 = ((-k * 3.2 - 3.3) * Math.PI) / 180,
+          a1 = (-k * 3.2 * Math.PI) / 180;
+        el(
+          "path",
+          {
+            d: `M120 120L${120 + Math.cos(a0) * 100} ${120 + Math.sin(a0) * 100}A100 100 0 0 1 ${120 + Math.cos(a1) * 100} ${120 + Math.sin(a1) * 100}Z`,
+            class: "insw",
+            "fill-opacity": (0.26 * Math.pow(1 - k / 26, 1.6)).toFixed(3),
+          },
+          rad,
+        );
+      }
+      const orb = el(
+        "g",
+        {
+          id: "f2orb",
+        },
+        m,
+      );
+      el(
+        "circle",
+        {
+          cx: 120,
+          cy: 120,
+          r: 142,
+          class: "inout",
+        },
+        orb,
+      );
+      el(
+        "circle",
+        {
+          cx: 262,
+          cy: 120,
+          r: 3.4,
+          class: "insat",
+        },
+        orb,
+      );
+      el(
+        "path",
+        {
+          d: "M120 120L220 120",
+          class: "inswl",
+        },
+        rad,
+      );
+      [42, 71].forEach((r) =>
+        el(
+          "circle",
+          {
+            cx: 120,
+            cy: 120,
+            r,
+            class: "ingrid",
+          },
+          rw,
+        ),
+      );
+      el(
+        "circle",
+        {
+          id: "f2ring",
+          cx: 120,
+          cy: 120,
+          r: 100,
+          pathLength: 1,
+        },
+        m,
+      );
+      /* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */
+      const run = el(
+        "g",
+        {
+          id: "f2run",
+        },
+        m,
+      );
+      [0, 180].forEach((a) => {
+        const qr = el(
+          "g",
+          {
+            transform: `rotate(${a} 120 120)`,
+          },
+          run,
+        );
+        el(
+          "path",
+          {
+            d: "M120 20A100 100 0 0 1 151 25",
+            class: "inrn",
+          },
+          qr,
+        );
+      });
+      el(
+        "path",
+        {
+          id: "f2arc",
+          pathLength: 1,
+          d: "M29.4 77.7A100 100 0 0 1 214 154.2",
+        },
+        m,
+      );
+      const pin = el(
+        "g",
+        {
+          id: "f2pin",
+        },
+        m,
+      );
+      el(
+        "path",
+        {
+          d: "M112 66C104 57 100 51 100 45A12 12 0 0 1 124 45C124 51 120 57 112 66Z",
+        },
+        pin,
+      );
+      el(
+        "circle",
+        {
+          cx: 112,
+          cy: 45,
+          r: 4.6,
+        },
+        pin,
+      );
+      /* v186 · one road. The mark's own road (wide at the top, narrowing and leaning left) and the road that runs on out of the mark
+         and off the screen are one piece: same asphalt, same gold edges, one lane line. It sits over the mark and under the stations,
+         and a mask along its centre line reveals all of it in one stroke of the pen, from the top of the mark to the edge of the screen */
+      const A = (x, y) => `${(C[0] + (x - 120) * K).toFixed(1)} ${(C[1] + (y - 120) * K).toFixed(1)}`;
+      const RD = `M${A(93.1, 195.4)}L${A(90, 200)}C${A(56, 250)} 540 770 -40 736`;
+      const rm = el("mask", { id: "f2rm", maskUnits: "userSpaceOnUse", x: -200, y: 0, width: 1900, height: 900 }, df);
+      el(
+        "path",
+        { id: "f2rmp", d: `M${A(112, 70)}C${A(106, 114)} ${A(120, 158)} ${A(90, 200)}C${A(56, 250)} 540 770 -40 736`, fill: "none", stroke: "#fff", "stroke-width": 210 },
+        rm,
+      );
+      const road = el("g", { id: "f2rg", mask: "url(#f2rm)" }, g);
+      el("path", { class: "f2re", d: RD }, road);
+      el("path", { class: "f2rc", d: RD }, road);
+      const rd = el("g", { transform: `translate(${C[0] - 120 * K} ${C[1] - 120 * K}) scale(${K})` }, road);
+      el("path", { class: "f2mr", d: "M60 70C84 120 108 150 80.3 193.1L99.7 206.9C130 160 132 112 166 70Z" }, rd);
+      el("path", { class: "inedge", d: "M60 70C84 120 108 150 80.3 193.1" }, rd);
+      el("path", { class: "inedge", d: "M166 70C132 112 130 160 99.7 206.9" }, rd);
+      el("path", { id: "f2lane", d: "M112 70C106 114 120 158 90 200" }, rd);
+      el("path", { class: "f2rl", id: "f2rl", d: `M${A(90, 200)}C${A(56, 250)} 540 770 -40 736` }, road);
+      /* the eight stations, as numbered nodes */
+      CHAPTERS.forEach((n, i) => {
+        const [x, y] = NP(i),
+          u = el(
+            "g",
+            {
+              class: "f2n",
+              transform: `translate(${x} ${y})`,
+            },
+            g,
+          ),
+          b = el(
+            "g",
+            {
+              class: "f2nb",
+            },
+            u,
+          );
+        el(
+          "circle",
+          {
+            r: 23,
+            class: "f2nc",
+          },
+          b,
+        );
+        const t = el(
+          "text",
+          {
+            y: 6,
+            "text-anchor": "middle",
+            class: "f2nt",
+            style: "direction:ltr",
+          },
+          b,
+        );
+        t.textContent = "0" + (i + 1);
+        const a = ((-90 + i * 45) * Math.PI) / 180,
+          l = el(
+            "text",
+            {
+              x: Math.cos(a) * (46 + Math.abs(Math.cos(a)) * n.length * 5.2),
+              y: Math.sin(a) * 46 + 6,
+              "text-anchor": "middle",
+              class: "f2nl",
+            },
+            u,
+          );
+        l.textContent = n;
+      });
+    }
+    if (!$(".f2rip", g)) [0, 1].forEach(() => el("circle", { class: "f2rip", cx: C[0], cy: C[1], r: 100 * K + 8 }, g));
+    const ns = q(".f2nb"),
+      ls = q(".f2nl"),
+      ML = Math.ceil($("#f2rmp", sc).getTotalLength()) + 4;
+    tl.from(
+      "#f2glo",
+      {
+        opacity: 0,
+        scale: 0.4,
+        transformOrigin: "50% 50%",
+        duration: 1.6,
+        ease: "power2.out",
+      },
+      0,
+    )
+      /* each station leaves its post on the road below and rises to its place */ .from(
+        ns,
+        {
+          x: (i) => PXs(i) - NP(i)[0],
+          y: (i) => 826 - NP(i)[1],
+          scale: 0.55,
+          duration: 1.25,
+          ease: "power3.inOut",
+          stagger: 0.11,
+        },
+        0.3,
+      )
+      .from(
+        ns,
+        {
+          opacity: 0,
+          duration: 0.3,
+          stagger: 0.11,
+        },
+        0.3,
+      )
+      .from(
+        ls,
+        {
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.11,
+        },
+        1.5,
+      )
+      .fromTo(
+        "#f2ring",
+        {
+          strokeDashoffset: 1,
+        },
+        {
+          strokeDashoffset: 0,
+          duration: 1.3,
+          ease: "power2.inOut",
+        },
+        1.5,
+      )
+      .from(
+        "#f2orb,#f2radar,#f2run",
+        {
+          opacity: 0,
+          duration: 1,
+        },
+        2.3,
+      )
+      /* v186 · one stroke of the pen: the road is drawn from the top of the mark, down through its narrow end and on out across the screen */
+      .fromTo("#f2rmp", { strokeDasharray: ML, strokeDashoffset: ML }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut" }, 2.6)
+      .set("#f2rmp", { clearProps: "strokeDasharray,strokeDashoffset" })
+      .from(
+        "#f2pin",
+        {
+          y: -70,
+          opacity: 0,
+          duration: 0.7,
+          ease: "bounce.out",
+        },
+        3.1,
+      )
+      .fromTo(
+        "#f2arc",
+        {
+          strokeDashoffset: 1,
+        },
+        {
+          strokeDashoffset: 0,
+          duration: 1.8,
+          ease: "power1.inOut",
+        },
+        3.1,
+      )
+      /* the words */ .from(
+        q(".fw"),
+        {
+          yPercent: 60,
+          opacity: 0,
+          duration: 0.8,
+          ease: "back.out(1.6)",
+          stagger: 0.16,
+        },
+        2.6,
+      )
+      .from(
+        q(".f2 .lead"),
+        {
+          opacity: 0,
+          y: 20,
+          duration: 0.7,
+          ease: "power2.out",
+        },
+        3.6,
+      )
+      .from(
+        "#fGo",
+        {
+          scale: 0,
+          opacity: 0,
+          duration: 0.7,
+          ease: "elastic.out(1,.5)",
+        },
+        4.6,
+      )
+      .from(
+        "#fHint",
+        {
+          y: 10,
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.out",
+        },
+        5.2,
+      );
+    /* v182 · the mark is the way in: it wakes under the pointer, and a press drives into the road before the platform opens */
+    const en = $("#fEnter", sc);
+    if (en && !en.dataset.b) {
+      en.dataset.b = 1;
+      const mk = $("#f2mkw", sc),
+        O = `${C[0]} ${C[1]}`,
+        lanes = () => loops.filter((l) => l.targets && [$("#f2lane", sc), $("#f2rl", sc)].includes(l.targets()[0]));
+      let hov = null,
+        going = false;
+      const wake = (on) => {
+        if (still) return;
+        if (hov) hov.kill();
+        lanes().forEach((ln) => gsap.to(ln, { timeScale: on ? 3.2 : 1, duration: 0.6, ease: "power2.out" }));
+        hov = gsap
+          .timeline()
+          .to(mk, { scale: on ? 1.05 : 1, svgOrigin: O, duration: 0.7, ease: on ? "back.out(1.8)" : "power3.out" }, 0)
+          .to("#f2pin", { scale: on ? 1.18 : 1, svgOrigin: "112 66", duration: 0.6, ease: on ? "back.out(2.4)" : "power3.out" }, 0)
+          .to("#f2glo", { opacity: on ? 1 : 0.7, scale: on ? 1.08 : 1, transformOrigin: "50% 50%", duration: 0.8, ease: "power2.out" }, 0)
+          .to("#fGo", { scale: on ? 1.06 : 1, duration: 0.6, ease: on ? "back.out(2)" : "power3.out" }, 0);
+        if (on) hov.fromTo(ns, { scale: 1 }, { scale: 1.22, transformOrigin: "50% 50%", duration: 0.16, ease: "power2.out", stagger: 0.07, yoyo: true, repeat: 1 }, 0.05);
+      };
+      const go = $("#fGo", sc);
+      [en, go].forEach((t) => {
+        t.addEventListener("pointerenter", () => wake(true));
+        t.addEventListener("pointerleave", () => wake(false));
+        t.addEventListener("focus", () => wake(true));
+        t.addEventListener("blur", () => wake(false));
+      });
+      go.addEventListener("click", (e) => en.dispatchEvent(new MouseEvent("click", { bubbles: false, cancelable: true })) || e.preventDefault());
+      en.addEventListener("click", (e) => {
+        if (still || going) return;
+        e.preventDefault();
+        going = true;
+        const open = () => window.open(en.href, "_blank", "noopener");
+        /* the camera drives into the road: the mark grows past the frame and softens, the words slip aside; then it eases back for when the viewer returns */
+        gsap
+          .timeline({
+            onComplete: () => {
+              going = false;
+            },
+          })
+          .to(mk, { scale: 3.4, svgOrigin: `${C[0]} ${C[1] + 20}`, duration: 0.9, ease: "power3.in" }, 0)
+          .to("#fin", { filter: "blur(10px)", duration: 0.9, ease: "power2.in" }, 0)
+          .to(".f2n", { opacity: 0, duration: 0.4 }, 0.1)
+          .to(".finale.f2, #fGo, #fHint", { opacity: 0, duration: 0.45, ease: "power2.in" }, 0.15)
+          .add(open, 0.8)
+          .to(mk, { scale: 1, svgOrigin: `${C[0]} ${C[1] + 20}`, duration: 1.1, ease: "power3.out" }, 1.4)
+          .to("#fin", { filter: "blur(0px)", duration: 0.8, ease: "power2.out", clearProps: "filter" }, 1.4)
+          .to(".f2n, .finale.f2, #fGo, #fHint", { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.7);
+      });
+    }
+    loop("#f2orb", {
+      rotation: 360,
+      svgOrigin: "120 120",
+      duration: 44,
+      ease: "none",
+      repeat: -1,
+    });
+    loop("#f2run", {
+      rotation: -360,
+      svgOrigin: "120 120",
+      duration: 9,
+      ease: "none",
+      repeat: -1,
+    });
+    gsap.set("#f2radar", {
+      rotation: -90,
+      svgOrigin: "120 120",
+    });
+    loop("#f2radar", {
+      rotation: 270,
+      svgOrigin: "120 120",
+      duration: 7,
+      ease: "none",
+      repeat: -1,
+    });
+    loop("#f2lane", {
+      strokeDashoffset: -40,
+      duration: 1.6,
+      ease: "none",
+      repeat: -1,
+    });
+    loop("#f2rl", {
+      strokeDashoffset: -72,
+      duration: 1.6,
+      ease: "none",
+      repeat: -1,
+    });
+    if (!still)
+      ns.forEach((u, i) =>
+        loops.push(
+          gsap
+            .timeline({
+              repeat: -1,
+              delay: 7 + (i * 7) / 8,
+            })
+            .to(u, {
+              scale: 1.2,
+              transformOrigin: "50% 50%",
+              duration: 0.18,
+              ease: "power2.out",
+            })
+            .to(u, {
+              scale: 1,
+              duration: 0.6,
+              ease: "elastic.out(1,.4)",
+            })
+            .to(
+              {},
+              {
+                duration: 7 - 0.78,
+              },
+            ),
+        ),
+      );
+    loop("#f2glo", {
+      opacity: 0.7,
+      duration: 3,
+      yoyo: true,
+      repeat: -1,
+      ease: "sine.inOut",
+    });
+    /* v182 · «you can press this»: once the mark has settled, a ring ripples out of it every few seconds and the pin bobs, like a map pin waiting to be tapped */
+    if (!still) {
+      q(".f2rip").forEach((r, i) =>
+        loops.push(
+          gsap.fromTo(r, { scale: 0.98, opacity: 0.75, transformOrigin: "50% 50%" }, { scale: 1.32, opacity: 0, duration: 2.6, ease: "power2.out", repeat: -1, repeatDelay: 0.6, delay: 6.5 + i * 1.6 }),
+        ),
+      );
+      loop("#f2pin", { y: -6, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 6 });
+    }
+  }
 function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
   edge=(p,s)=>[V[0]+s*(8+HX*p),V[1]+Y*p];
   if(!g.dataset.b){g.dataset.b=1;
@@ -2936,7 +3510,7 @@ function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
     .to('#fGo',{opacity:1,scale:1,duration:.6,ease:'back.out(2.4)'},T+4.6);
   const d0={t:0};loop(d0,{t:1,duration:1.5,ease:'none',repeat:-1,onUpdate:()=>dash(1-d0.t)});
   loop('#fRays',{rotation:6,duration:7,ease:'sine.inOut',yoyo:true,repeat:-1});loop('#fSun',{opacity:.86,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:T+3.2});}
-S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" >${ic('link')}مدار بلس</a></div>`});
+S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><a class="fgo" id="fGo" href="https://itscc.darms.com.sa" target="_blank" rel="noopener">والطريق مستمر${ic('link')}</a><small class="fhint" id="fHint">اضغط الزر أو الشعار للدخول إلى مدار بلس</small></div><a class="fenter" id="fEnter" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" aria-label="اضغط الزر أو الشعار للدخول إلى مدار بلس"><i class="fdisc"></i></a>`});
 
 /* chapter order: challenges and infrastructure before achievements */
 {const M=[0,1,2,6,3,4,5,7];S.forEach(s=>s.ch=M[s.ch]);S.sort((a,b)=>a.ch-b.ch)}
