@@ -810,6 +810,6 @@ export default defineScene((deck) => {
   }
   return {
     on: finale2,
-    raw: `<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" style="direction:ltr">${ic("link")}itscc.darms.com.sa</a></div>`,
+    raw: `<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" >${ic("link")}مدار بلس</a></div>`,
   };
 });
