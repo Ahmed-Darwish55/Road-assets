@@ -2013,19 +2013,7 @@ add(2,'مميزات المنصة','مميزات المنصة <em>لمتخذ ال
   loop($$('.ftflow',sc),{strokeDashoffset:20,duration:.8,ease:'none',repeat:-1});loop($$('.ftrec',sc),{opacity:.2,duration:.6,yoyo:true,repeat:-1});
   gsap.set($$('.ftping',sc),{scale:1,opacity:1,transformOrigin:'50% 50%'});loop($$('.ftping',sc),{scale:3,opacity:0,duration:1.5,ease:'power1.out',repeat:-1});});
 
-/* the platform as it is: two real screens, Arabic and English. A click enlarges one; a second click (or Esc) puts it back. */
-add(2,'من داخل المنصة','المنصة <em>بالعربية والإنجليزية</em>',`<div class="shots">${[['ar','العربية','rtl'],['en','English','ltr']].map(q=>`<figure class="shot" data-k="${q[0]}" tabindex="0" role="button" aria-label="${q[1]}"><span class="shf">${shotImg(q[0])}</span><figcaption style="direction:${q[2]}">${ic('lang')}${q[1]}</figcaption></figure>`).join('')}</div>`,
- (tl,sc)=>{const fs=$$('.shot',sc);
-  if(!sc.dataset.b){sc.dataset.b=1;let box=null;
-    const shut=glassShut;
-    const open=f=>glassOpen(f.dataset.k,$('.shf',f)||f);
-
-    fs.forEach(f=>{f.addEventListener('click',()=>open(f));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}})});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
-  if(still)return;
-  tl.fromTo(fs,{y:46,opacity:0,rotateX:14,transformPerspective:1400},{y:0,opacity:1,rotateX:0,duration:.95,stagger:.16,ease:'power3.out'},.25)
-    .fromTo($$('.shot figcaption',sc),{y:10,opacity:0},{y:0,opacity:1,duration:.45,stagger:.16,ease:'power2.out'},.7)});
-
+/* v172 · slide «المنصة بالعربية والإنجليزية» removed at Ahmed's request; the two screens stay on the user-experience slide */
 /* 11 personas */
 add(2,'لكل فئة لوحتها','المنصة نفسها… <em>بعين كل مستخدم</em>',`<div class="ptabs" role="tablist">${PERSONAS.map((p,i)=>`<button class="ptab pop" role="tab" data-i="${i}" aria-selected="${i==0}">${ic(p[1])}${p[0]}</button>`).join('')}</div><div class="screen" id="pscreen"></div>`,
  (tl,sc)=>{const show=(i,a=true)=>{$$('.ptab',sc).forEach((t,k)=>t.setAttribute('aria-selected',k==i));$('#pscreen').innerHTML=PERSONAS[i][2].map(v=>{const m=PV[v]||['screen','dash'];const k=PSHOT[v];/* the drawn tile as before; where the design file has the real screen, hovering shows it over the drawing and a click enlarges it */
