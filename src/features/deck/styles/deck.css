@@ -1182,3 +1182,16 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 /* v153 capabilities slide: eight entries; an entry with no "before" shows one wide panel */
 .ba .tabs{gap:7px}.ba .tab{padding:8px 18px;font-size:19px}.ba .tab .ti2{width:34px;height:34px;border-radius:10px}.ba .tab .ti2 svg{width:21px;height:21px}
 .ba .panel.solo #cb,.ba .panel.solo .arrow{display:none}.ba .panel.solo #ca{grid-column:1/-1}
+
+/* v154 launch control on the carriers-initiative slide */
+.wimw{position:relative}#wstamp{cursor:pointer}
+.wlch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;padding-top:64px;pointer-events:none;transform:translateX(-30%)}.wlw{position:relative;flex:none;display:grid}
+.wlb{pointer-events:auto;position:relative;flex:none;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d968,#B99C16 70%);color:#1a1a12;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(227,198,74,.5),0 0 28px 2px rgba(227,198,74,.25);cursor:pointer}
+.wlb .wlc svg{width:48px;height:48px}.wlb .wring{position:absolute;inset:-16px;width:144px;height:144px}
+.wlb:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.wlt{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 16px #000,0 0 3px #000}
+.wfx{position:absolute;left:50%;top:50%;width:0;height:0}
+.wsh{position:absolute;left:-750px;top:-750px;width:1500px;height:1500px;border-radius:50%;border:3px solid #e3c64a;box-shadow:0 0 50px 8px rgba(227,198,74,.35),inset 0 0 50px 8px rgba(227,198,74,.2);opacity:0;transform:scale(0)}
+.wsk{position:absolute;left:-1.5px;top:-17px;width:3px;height:34px;border-radius:2px;background:linear-gradient(#e3c64a,rgba(227,198,74,0));opacity:0;transform:rotate(var(--a)) translateY(calc(-1 * var(--d,0px)))}
+.wsk:nth-of-type(3n){background:linear-gradient(#7fb5a5,rgba(127,181,165,0));height:24px}
+:root[data-theme="light"] .wlt{color:#1b2522;text-shadow:0 0 10px #fff,0 0 3px #fff,0 0 18px #fff}
