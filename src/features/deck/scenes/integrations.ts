@@ -8,18 +8,18 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, AIC, IG_I, el, gisIn, gisTx } = deck;
+  const { $, $$, AIC, IG_I, el, gisIn, gisTx, still } = deck;
   const { integrations } = deck.data;
   /* 12 integrations · v117: an orbit (مدار) — the platform is the glowing core, the completed integrations sit on one orbit around it and feed it with light */
   return {
     html: (() => {
       const D = integrations.map((x, i) => [x[0], IG_I[i], x[1]]).filter((x) => x[2] == "done"),
         C = [677, 262],
-        RX = Math.round(Math.min(860, Math.max(560, (deck.stageW - 246) / 2 - 120))),
+        RX = 540,
         RY = 186,
         AN = [
-          -162, -128, -52, -18, 18, 52, 128, 162,
-        ]; /* v157 · the integrations stand in two wings left and right, spread over the width; the middle axis is kept for what the platform is (above) and where its asset data comes from (below) */
+          -152, -116, -64, -28, 28, 64, 116, 152,
+        ]; /* v161 · back to the fixed orbit (nothing here depends on the screen any more); the two nodes above and the two below stand a little further from the middle so the geospatial tag and the GIS base have room */
       return `<svg id="igs" viewBox="0 0 1354 524" style="width:100%;height:100%;overflow:visible"><defs><radialGradient id="igG"><stop offset="0" stop-color="#e3c64a" stop-opacity=".42"/><stop offset=".5" stop-color="#4D7F71" stop-opacity=".2"/><stop offset="1" stop-color="#4D7F71" stop-opacity="0"/></radialGradient><radialGradient id="igCore" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#77b3a0"/><stop offset="1" stop-color="#2f594c"/></radialGradient></defs>
  <ellipse cx="${C[0]}" cy="${C[1]}" rx="330" ry="230" fill="url(#igG)" id="igGlow"/>
  <ellipse class="igorb o2" cx="${C[0]}" cy="${C[1]}" rx="${RX * 0.62}" ry="${RY * 0.62}"/><ellipse class="igorb" id="igOrb" pathLength="1" cx="${C[0]}" cy="${C[1]}" rx="${RX}" ry="${RY}"/>
@@ -46,8 +46,8 @@ export default defineScene((deck) => {
     .map((q) => `<circle class="iggn" cx="${C[0] + q[0]}" cy="${q[1]}" r="3.2"/>`)
     .join("")}
   <g transform="translate(${C[0] + 22} 406)"><path d="M0 0c-6-7-6-13 0-13s6 6 0 13z" fill="#f0d968" stroke="#16231f" stroke-width="1"/><circle cy="-8" r="1.8" fill="#16231f"/></g>
-  <text x="${C[0]}" y="492" text-anchor="middle" font-size="17.5" font-weight="800" fill="var(--ink)">بيانات الأصول</text><text x="${C[0]}" y="514" text-anchor="middle" font-size="17" font-weight="900" fill="var(--gold-hi)" style="direction:ltr">GIS</text></g>
- <g id="igGeo"><rect class="iggp" x="${C[0] - 104}" y="57" width="208" height="38" rx="19"/>${AIC("map", C[0] + 80, 76, "var(--gold-hi)", 0.78)}<text x="${C[0] + 62}" y="82.500" text-anchor="start" font-size="18" font-weight="800" fill="var(--ink)">منصة جيومكانية</text></g>
+  <text id="igMsg" x="${C[0]}" y="496" text-anchor="middle" font-size="18.5" font-weight="800" fill="var(--ink)"><tspan id="igMsgT"></tspan><tspan id="igMsgG" fill="var(--gold-hi)" font-weight="900" dx="-6"> GIS</tspan><tspan id="igCar" fill="var(--gold-hi)">▍</tspan></text></g>
+ <g id="igGeo"><rect class="iggp" x="${C[0] - 104}" y="100" width="208" height="38" rx="19"/>${AIC("map", C[0] + 80, 119, "var(--gold-hi)", 0.78)}<text x="${C[0] + 62}" y="125.500" text-anchor="start" font-size="18" font-weight="800" fill="var(--ink)">منصة جيومكانية</text></g>
  ${D.map((x, i) => {
    const a = (AN[i] * Math.PI) / 180,
      px = C[0] + Math.cos(a) * RX,
@@ -134,6 +134,44 @@ export default defineScene((deck) => {
           },
           0.9,
         )
+        .add(() => {
+          /* the line under the GIS base writes itself, like a message arriving */ const T = "بيانات الأصول من",
+            t = $("#igMsgT"),
+            g = $("#igMsgG"),
+            c = $("#igCar");
+          if (still) {
+            t.textContent = T;
+            g.style.opacity = 1;
+            c.style.display = "none";
+            return;
+          }
+          t.textContent = "";
+          g.style.opacity = 0;
+          c.style.display = "";
+          const o = {
+            n: 0,
+          };
+          gsap.to(o, {
+            n: T.length,
+            duration: 1.1,
+            ease: "none",
+            onUpdate() {
+              t.textContent = T.slice(0, Math.round(o.n));
+            },
+            onComplete() {
+              gsap.to(g, {
+                opacity: 1,
+                duration: 0.3,
+              });
+              deck.loop(c, {
+                opacity: 0,
+                duration: 0.5,
+                yoyo: true,
+                repeat: -1,
+              });
+            },
+          });
+        }, 1.7)
         .from(
           "#igGeo",
           {
