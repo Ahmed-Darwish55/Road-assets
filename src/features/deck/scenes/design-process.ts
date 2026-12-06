@@ -1,5 +1,4 @@
 // @ts-nocheck — ported from the standalone deck; the typed boundary is engine/types.ts
-import gsap from "gsap";
 import { defineScene } from "../engine/defineScene";
 
 /**
@@ -8,7 +7,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $$, el, shotImg, shotNow, stage, still, tiles } = deck;
+  const { $, $$, el, glassOpen, glassShut, shotImg, tiles } = deck;
   /* 20 design process */
   return {
     html: `<div class="fill">
@@ -46,59 +45,17 @@ export default defineScene((deck) => {
     on: (tl, sc) => {
       if (!sc.dataset.z) {
         sc.dataset.z = 1;
-        let box = null;
-        const shut = () => {
-          if (!box) return;
-          const b = box;
-          box = null;
-          still
-            ? b.remove()
-            : gsap.to(b, {
-                opacity: 0,
-                duration: 0.25,
-                ease: "power2.in",
-                onComplete: () => b.remove(),
-              });
-        };
-        const open = (k) => {
-          box = document.createElement("div");
-          box.className = "shotbox";
-          box.innerHTML = `<img src="${shotNow(k)}" alt="">`;
-          stage.appendChild(box);
-          box.addEventListener("click", shut);
-          still ||
-            gsap.fromTo(
-              box,
-              {
-                opacity: 0,
-              },
-              {
-                opacity: 1,
-                duration: 0.3,
-              },
-            );
-          still ||
-            gsap.fromTo(
-              box.firstChild,
-              {
-                scale: 0.72,
-              },
-              {
-                scale: 1,
-                duration: 0.55,
-                ease: "back.out(1.4)",
-              },
-            );
-        };
+        const shut = glassShut;
+        const open = (k, c) => glassOpen(k, $(".dsv", c) || c);
         sc.addEventListener("click", (e) => {
           const c = e.target.closest(".dsc");
-          if (c) open(c.dataset.s);
+          if (c) open(c.dataset.s, c);
         });
         sc.addEventListener("keydown", (e) => {
           const c = e.target.closest(".dsc");
           if (c && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
-            open(c.dataset.s);
+            open(c.dataset.s, c);
           }
         });
         deck.listen(document, "keydown", (e) => {

@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, PSHOT, ic, ill, shotImg, shotNow, stage, still } = deck;
+  const { $, $$, PSHOT, glassOpen, glassShut, ic, ill, shotImg, still } = deck;
   const { personaViews, personas } = deck.data;
   /* 11 personas */
   return {
@@ -44,59 +44,17 @@ export default defineScene((deck) => {
           if (t) show(+t.dataset.i);
         });
         /* a click on a tile enlarges its screen; a click on the enlarged screen, or Esc, puts it back */
-        let box = null;
-        const shut = () => {
-          if (!box) return;
-          const b = box;
-          box = null;
-          still
-            ? b.remove()
-            : gsap.to(b, {
-                opacity: 0,
-                duration: 0.25,
-                ease: "power2.in",
-                onComplete: () => b.remove(),
-              });
-        };
-        const open = (k) => {
-          box = document.createElement("div");
-          box.className = "shotbox";
-          box.innerHTML = `<img src="${shotNow(k)}" alt="">`;
-          stage.appendChild(box);
-          box.addEventListener("click", shut);
-          still ||
-            gsap.fromTo(
-              box,
-              {
-                opacity: 0,
-              },
-              {
-                opacity: 1,
-                duration: 0.3,
-              },
-            );
-          still ||
-            gsap.fromTo(
-              box.firstChild,
-              {
-                scale: 0.72,
-              },
-              {
-                scale: 1,
-                duration: 0.55,
-                ease: "back.out(1.4)",
-              },
-            );
-        };
+        const shut = glassShut;
+        const open = (k, t) => glassOpen(k, t);
         $("#pscreen").addEventListener("click", (e) => {
           const t = e.target.closest(".vs");
-          if (t) open(t.dataset.k);
+          if (t) open(t.dataset.k, t);
         });
         $("#pscreen").addEventListener("keydown", (e) => {
           const t = e.target.closest(".vs");
           if (t && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
-            open(t.dataset.k);
+            open(t.dataset.k, t);
           }
         });
         deck.listen(document, "keydown", (e) => {

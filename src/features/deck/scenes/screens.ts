@@ -1,5 +1,4 @@
 // @ts-nocheck — ported from the standalone deck; the typed boundary is engine/types.ts
-import gsap from "gsap";
 import { defineScene } from "../engine/defineScene";
 
 /**
@@ -8,7 +7,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $$, ic, shotImg, shotNow, stage, still } = deck;
+  const { $, $$, glassOpen, glassShut, ic, shotImg, still } = deck;
   /* the platform as it is: two real screens, Arabic and English. A click enlarges one; a second click (or Esc) puts it back. */
   return {
     html: `<div class="shots">${[
@@ -25,49 +24,8 @@ export default defineScene((deck) => {
       if (!sc.dataset.b) {
         sc.dataset.b = 1;
         let box = null;
-        const shut = () => {
-          if (!box) return;
-          const b = box;
-          box = null;
-          still
-            ? b.remove()
-            : gsap.to(b, {
-                opacity: 0,
-                duration: 0.25,
-                ease: "power2.in",
-                onComplete: () => b.remove(),
-              });
-        };
-        const open = (f) => {
-          box = document.createElement("div");
-          box.className = "shotbox";
-          box.innerHTML = `<img src="${shotNow(f.dataset.k)}" alt="">`;
-          stage.appendChild(box);
-          box.addEventListener("click", shut);
-          still ||
-            gsap.fromTo(
-              box,
-              {
-                opacity: 0,
-              },
-              {
-                opacity: 1,
-                duration: 0.3,
-              },
-            );
-          still ||
-            gsap.fromTo(
-              box.firstChild,
-              {
-                scale: 0.72,
-              },
-              {
-                scale: 1,
-                duration: 0.55,
-                ease: "back.out(1.4)",
-              },
-            );
-        };
+        const shut = glassShut;
+        const open = (f) => glassOpen(f.dataset.k, $(".shf", f) || f);
         fs.forEach((f) => {
           f.addEventListener("click", () => open(f));
           f.addEventListener("keydown", (e) => {

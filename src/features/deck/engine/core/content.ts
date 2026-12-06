@@ -1,11 +1,15 @@
 // @ts-nocheck — ported from the standalone deck; the typed boundary is engine/types.ts
+import gsap from "gsap";
 import type { DeckContext } from "../types";
 
 /**
  * Presentation maps: which icon goes with which JSON item, plus shared layout constants.
  */
 export default function content(deck: DeckContext) {
+  const { $, stage, still } = deck;
   const { apps, dataDomains, liveBaseUrl } = deck.data;
+  deck.glassOpen = glassOpen;
+  deck.glassShut = glassShut;
   const CH_I = ["shield", "antenna", "team", "link", "cloud", "db"];
   deck.CH_I = CH_I;
   const WIN_I = ["cam", "antenna", "bolt", "scale", "building", "cop", "shield", "id"];
@@ -73,7 +77,198 @@ export default function content(deck: DeckContext) {
     `<img class="tdk ${cls}" src="${SHOTS[SK(k)[0]]}" alt="" draggable="false"><img class="tlt ${cls}" src="${SHOTS[SK(k)[1]]}" alt="" draggable="false">`;
   deck.shotImg = shotImg;
   const shotNow = (k) => SHOTS[SK(k)[document.documentElement.dataset.theme === "light" ? 1 : 0]];
-  deck.shotNow = shotNow;
+  /* v158 · every picture opens the same way, like liquid glass: it leaves the place it was pressed, springs to the middle and settles with a jelly wobble; a press sends it back to where it came from */
+  let gz = null;
+  function glassRect(z, from) {
+    const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sc")) || 1,
+      a = z.getBoundingClientRect(),
+      o = from && from.isConnected ? from.getBoundingClientRect() : null;
+    return o && o.width && a.width
+      ? {
+          x: (o.left + o.width / 2 - a.left - a.width / 2) / k,
+          y: (o.top + o.height / 2 - a.top - a.height / 2) / k,
+          sx: o.width / a.width,
+          sy: o.height / a.height,
+        }
+      : null;
+  }
+  function glassOpen(key, from) {
+    if (gz || !SHOTS[SK(key)[0]]) return;
+    const box = document.createElement("div");
+    box.className = "shotbox";
+    box.innerHTML = `<i class="shb"></i><div class="shz"><img src="${shotNow(key)}" alt=""><i class="shs"></i></div>`;
+    stage.appendChild(box);
+    const z = box.children[1],
+      b = box.firstChild;
+    gz = {
+      box,
+      z,
+      b,
+      from,
+    };
+    box.addEventListener("click", glassShut);
+    if (still) return;
+    const r = glassRect(z, from) || {
+      x: 0,
+      y: 40,
+      sx: 0.5,
+      sy: 0.5,
+    };
+    gsap.fromTo(
+      b,
+      {
+        opacity: 0,
+      },
+      {
+        opacity: 1,
+        duration: 0.45,
+        ease: "power1.out",
+      },
+    );
+    gsap
+      .timeline()
+      .fromTo(
+        z,
+        {
+          opacity: 0,
+        },
+        {
+          opacity: 1,
+          duration: 0.12,
+        },
+        0,
+      )
+      .fromTo(
+        z,
+        {
+          x: r.x,
+          y: r.y,
+        },
+        {
+          x: 0,
+          y: 0,
+          duration: 0.9,
+          ease: "elastic.out(1,.82)",
+        },
+        0,
+      )
+      .fromTo(
+        z,
+        {
+          scaleX: r.sx,
+        },
+        {
+          scaleX: 1,
+          duration: 1.1,
+          ease: "elastic.out(1.05,.6)",
+        },
+        0,
+      )
+      .fromTo(
+        z,
+        {
+          scaleY: r.sy,
+        },
+        {
+          scaleY: 1,
+          duration: 1.25,
+          ease: "elastic.out(1.1,.52)",
+        },
+        0.03,
+      )
+      .fromTo(
+        z,
+        {
+          filter: "blur(7px) brightness(1.3)",
+        },
+        {
+          filter: "blur(0px) brightness(1)",
+          duration: 0.4,
+          ease: "power2.out",
+        },
+        0,
+      )
+      .fromTo(
+        $(".shs", z),
+        {
+          xPercent: -140,
+          opacity: 1,
+        },
+        {
+          xPercent: 330,
+          opacity: 0,
+          duration: 1,
+          ease: "power2.out",
+        },
+        0.2,
+      );
+  }
+  function glassShut() {
+    if (!gz) return;
+    const { box, z, b, from } = gz;
+    gz = null;
+    if (still) {
+      box.remove();
+      return;
+    }
+    gsap.killTweensOf([z, b]);
+    gsap.set(z, {
+      x: 0,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+      filter: "none",
+    });
+    const r = glassRect(z, from) || {
+      x: 0,
+      y: 40,
+      sx: 0.5,
+      sy: 0.5,
+    };
+    gsap
+      .timeline({
+        onComplete: () => box.remove(),
+      })
+      .to(
+        z,
+        {
+          scaleX: 1.03,
+          scaleY: 0.96,
+          duration: 0.1,
+          ease: "power1.out",
+        },
+        0,
+      )
+      .to(
+        z,
+        {
+          x: r.x,
+          y: r.y,
+          scaleX: r.sx,
+          scaleY: r.sy,
+          duration: 0.5,
+          ease: "power3.inOut",
+        },
+        0.08,
+      )
+      .to(
+        z,
+        {
+          opacity: 0,
+          duration: 0.14,
+        },
+        0.46,
+      )
+      .to(
+        b,
+        {
+          opacity: 0,
+          duration: 0.4,
+          ease: "power1.in",
+        },
+        0.1,
+      );
+  }
   /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
   let gisN = 0;
   /* v140 · every slide that names the platform says "GIS" its own way. A glyph sits in the upper part of the disc and the name below it —

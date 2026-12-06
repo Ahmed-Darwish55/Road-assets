@@ -1,5 +1,4 @@
 // @ts-nocheck — ported from the standalone deck; the typed boundary is engine/types.ts
-import gsap from "gsap";
 import { defineScene } from "../engine/defineScene";
 
 /**
@@ -8,7 +7,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, UX_I, hb, shotImg, shotNow, stage, still } = deck;
+  const { $, $$, UX_I, glassOpen, glassShut, hb, shotImg } = deck;
   const { uxPrinciples } = deck.data;
   /* 19 UX */
   return {
@@ -27,49 +26,8 @@ export default defineScene((deck) => {
         $$("#uxshot .uxs").forEach((u) => u.classList.toggle("on", u.dataset.l == lang));
         $$("#sw button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v == lang));
       };
-      const shut = () => {
-        if (!box) return;
-        const b = box;
-        box = null;
-        still
-          ? b.remove()
-          : gsap.to(b, {
-              opacity: 0,
-              duration: 0.25,
-              ease: "power2.in",
-              onComplete: () => b.remove(),
-            });
-      };
-      const open = () => {
-        box = document.createElement("div");
-        box.className = "shotbox";
-        box.innerHTML = `<img src="${shotNow(lang)}" alt="">`;
-        stage.appendChild(box);
-        box.addEventListener("click", shut);
-        still ||
-          gsap.fromTo(
-            box,
-            {
-              opacity: 0,
-            },
-            {
-              opacity: 1,
-              duration: 0.3,
-            },
-          );
-        still ||
-          gsap.fromTo(
-            box.firstChild,
-            {
-              scale: 0.72,
-            },
-            {
-              scale: 1,
-              duration: 0.55,
-              ease: "back.out(1.4)",
-            },
-          );
-      };
+      const shut = glassShut;
+      const open = () => glassOpen(lang, $("#uxshot .uxs.on"));
       if (!sc.dataset.b) {
         sc.dataset.b = 1;
         $("#sw").addEventListener("click", (e) => {

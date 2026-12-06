@@ -21,21 +21,46 @@ export default function permit(deck: DeckContext) {
     deck.modal = true;
     mEl.classList.add("on");
     still ||
-      gsap.fromTo(
-        ".sheet",
-        {
-          scale: 0.3,
-          rotate: -8,
-          opacity: 0,
-        },
-        {
-          scale: 0.74,
-          rotate: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: "back.out(1.5)",
-        },
-      );
+      gsap
+        .timeline()
+        .fromTo(
+          ".sheet",
+          {
+            opacity: 0,
+            rotate: -8,
+          },
+          {
+            opacity: 1,
+            rotate: 0,
+            duration: 0.3,
+            ease: "power2.out",
+          },
+          0,
+        )
+        .fromTo(
+          ".sheet",
+          {
+            scaleX: 0.3,
+          },
+          {
+            scaleX: 0.74,
+            duration: 1.05,
+            ease: "elastic.out(1.05,.6)",
+          },
+          0,
+        )
+        .fromTo(
+          ".sheet",
+          {
+            scaleY: 0.3,
+          },
+          {
+            scaleY: 0.74,
+            duration: 1.2,
+            ease: "elastic.out(1.1,.52)",
+          },
+          0.03,
+        );
     $("#permit .x").focus();
   }
   function closePermit() {
