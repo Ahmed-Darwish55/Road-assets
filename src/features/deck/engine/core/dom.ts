@@ -28,6 +28,8 @@ export default function dom(deck: DeckContext) {
   function fit() {
     /* v125 · the stage is as wide as the tablet: header and road reach its edges, the slide keeps its designed width in the middle with the spare space shared equally on both sides */
     /* v119 · the tablet fills the window, leaving a margin on every side; the 1600×900 stage sits centred inside it and the tablet's own background and road run on to its edges */
+    /* v156 · a frame that has no size yet (still hidden or being laid out by its host page) is not measured: fitting waits until it has one */
+    if (innerWidth < 80 || innerHeight < 80) return;
     const fs = !!document.fullscreenElement,
       m = Math.round(Math.min(innerWidth * (fs ? 0.03 : 0.05), innerHeight * (fs ? 0.05 : 0.08))),
       W = innerWidth - 2 * m,
@@ -48,4 +50,21 @@ export default function dom(deck: DeckContext) {
   }
   deck.listen(window, "resize", fit);
   fit();
+  /* v156 · some hosts size the frame without the window ever getting a resize event; watch the size itself as well */
+  try {
+    new ResizeObserver(() => fit()).observe(document.documentElement);
+  } catch (e) {}
+  ["load", "pageshow", "orientationchange"].forEach((e) => deck.listen(window, e, fit));
+  deck.listen(document, "visibilitychange", fit);
+  {
+    let w = innerWidth,
+      h = innerHeight;
+    deck.setInterval(() => {
+      if (innerWidth !== w || innerHeight !== h) {
+        w = innerWidth;
+        h = innerHeight;
+        fit();
+      }
+    }, 400);
+  }
 }
