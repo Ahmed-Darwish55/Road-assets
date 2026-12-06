@@ -134,16 +134,18 @@ export default defineScene((deck) => {
           );
           t.textContent = n;
           if (left) {
-            const w = n.length * 11 + 4,
-              x0 = x - 46 - w - 10,
+            /* v168 · each side note sits on the same line as its station, and one straight lead joins them: a dot at the note, a small ring at the station */ const tw =
+                t.getComputedTextLength() || n.length * 11,
+              x0 = x - 46 - tw - 16,
               yy = y + 8 + low,
-              fy = FY[i - 1],
-              xe = 664;
+              xe = 626,
+              f = $(".lpf.f" + i, sc);
+            if (f) f.style.top = `calc(${yy.toFixed(1)} / 540 * 100% - 17px)`;
             el(
               "path",
               {
                 class: "lpc",
-                d: `M${x0} ${yy}C${x0 - 24} ${yy} ${xe + 28} ${fy} ${xe} ${fy}`,
+                d: `M${xe} ${yy}H${x0}`,
               },
               cg,
             );
@@ -152,8 +154,18 @@ export default defineScene((deck) => {
               {
                 class: "lpce",
                 cx: xe,
-                cy: fy,
+                cy: yy,
                 r: 5,
+              },
+              cg,
+            );
+            el(
+              "circle",
+              {
+                class: "lpcr",
+                cx: x0,
+                cy: yy,
+                r: 4.5,
               },
               cg,
             );
