@@ -1719,7 +1719,7 @@ const SK=k=>k==='ar'||k==='en'?[k+'D',k]:[k,k+'L'],
 let gz=null;
 function glassRect(z,from){const k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sc'))||1,a=z.getBoundingClientRect(),o=from&&from.isConnected?from.getBoundingClientRect():null;
   return o&&o.width&&a.width?{x:(o.left+o.width/2-a.left-a.width/2)/k,y:(o.top+o.height/2-a.top-a.height/2)/k,sx:o.width/a.width,sy:o.height/a.height}:null}
-function glassOpen(key,from){if(gz||!SHOTS[SK(key)[0]])return;const box=document.createElement('div');box.className='shotbox';box.innerHTML=`<i class="shb"></i><div class="shz"><img src="${shotNow(key)}" alt=""><i class="shs"></i></div>`;stage.appendChild(box);
+function glassOpen(key,from){if(gz&&!gz.box.isConnected)gz=null;if(gz||!SHOTS[SK(key)[0]])return;const box=document.createElement('div');box.className='shotbox';box.innerHTML=`<i class="shb"></i><div class="shz"><img src="${shotNow(key)}" alt=""><i class="shs"></i></div>`;stage.appendChild(box);
   const z=box.children[1],b=box.firstChild;gz={box,z,b,from};box.addEventListener('click',glassShut);if(still)return;const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5};
   gsap.fromTo(b,{opacity:0},{opacity:1,duration:.45,ease:'power1.out'});
   gsap.timeline().fromTo(z,{opacity:0},{opacity:1,duration:.12},0)
@@ -1905,8 +1905,8 @@ add(0,'خريطة العرض','ثماني محطات <em>لهدف واحد</em>'
     /* v169 · the small dots are the slides inside each station: pointing at one names it, and the dot of this very slide is marked */
     const tip=el('g',{id:'agTip',opacity:0,'pointer-events':'none'},g),tr=el('rect',{rx:14,height:30,class:'agtr'},tip),tt=el('text',{'text-anchor':'middle','font-size':15.5,'font-weight':800,class:'agtt'},tip);
     $$('.agdot',dg).forEach(d=>{if(+d.dataset.i===S.findIndex(x=>x.eyebrow==='خريطة العرض'))d.classList.add('now')});
-    dg.addEventListener('mouseover',e=>{const d=e.target.closest('.agdot');if(!d)return;const i=+d.dataset.i,x=+d.getAttribute('cx'),y=+d.getAttribute('cy');tt.textContent=String(i+1).padStart(2,'0')+' · '+S[i].eyebrow;const w=Math.max(90,tt.getComputedTextLength()+30);tr.setAttribute('width',w);tr.setAttribute('x',x-w/2);tr.setAttribute('y',y-50);tt.setAttribute('x',x);tt.setAttribute('y',y-29.5);gsap.killTweensOf(tip);gsap.fromTo(tip,{opacity:0,y:8},{opacity:1,y:0,duration:still?0:.25,ease:'power2.out'})});
-    dg.addEventListener('mouseout',e=>{if(e.target.closest('.agdot'))gsap.to(tip,{opacity:0,duration:.18})})}
+    dg.addEventListener('mouseover',e=>{const d=e.target.closest('.agdot');if(!d)return;const i=+d.dataset.i,x=+d.getAttribute('cx'),y=+d.getAttribute('cy');tt.textContent=String(i+1).padStart(2,'0')+' · '+S[i].eyebrow;const w=Math.max(90,tt.getComputedTextLength()+30);tr.setAttribute('width',w);tr.setAttribute('x',x-w/2);tr.setAttribute('y',y-50);tt.setAttribute('x',x);tt.setAttribute('y',y-29.5);gsap.killTweensOf(tip);gsap.fromTo(tip,{opacity:0,y:8},{opacity:1,y:0,duration:still?0:.25,ease:'power2.out'})},false);
+    dg.addEventListener('mouseout',e=>{if(e.target.closest('.agdot'))gsap.to(tip,{opacity:0,duration:.18})},false)}
   $$('.agr',sc).forEach(r=>gsap.set(r,{strokeDasharray:L+2,strokeDashoffset:L+2}));gsap.set('#agL',{opacity:0});gsap.set(st,{opacity:1});gsap.set('#agCar',{opacity:1});
   const car=$('#agCar'),o={t:0},put=()=>{const q=P.getPointAtLength(o.t*L),q2=P.getPointAtLength(Math.min(L,o.t*L+2));car.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+180})`)};put();
   tl.to($$('.agr',sc),{strokeDashoffset:0,duration:2.4,ease:'power1.inOut'},.3).to(o,{t:.985,duration:2.4,ease:'power1.inOut',onUpdate:put},.3).to('#agL',{opacity:1,duration:.4},2.5).to('#agCar',{opacity:0,duration:.3},2.6);
@@ -2746,7 +2746,7 @@ add(7,'الذكاء الاصطناعي','ليس محادثة… بل <em>ذكا�
   <div class="aist">${[['chat','فهم السؤال'],['db','الوصول للبيانات'],['search','التحليل'],['map','إظهار النتيجة']].map((x,i)=>`<div class="stp" data-i="${i}"><i>${ic(x[0])}</i><b>0${i+1}</b><span>${x[1]}</span></div>`).join('')}<u class="aibar"><u></u></u></div>
   <div class="res"><svg id="aimap" viewBox="-6 -6 ${MAPD.w+12} ${MAPD.h+12}" aria-hidden="true"></svg></div></div></div>`,
  (tl,sc)=>{const q=$('#q'),g=$('#aimap',sc),RG=12,KEYS=['الأعلى في الحوادث','فترة محددة','منطقة معيّنة'],C=MAPD.cities,stp=$$('.stp',sc),bar=$('.aibar u',sc);
-  if(!g.dataset.b){g.dataset.b=1;$('#aiCop',sc).addEventListener('click',()=>openApp('cop'));
+  if(!g.dataset.b){g.dataset.b=1;$('#aiCop',sc).addEventListener('click',()=>openApp('cop'),false);
    const df=el('defs',{},g),cp=el('clipPath',{id:'aiclip'},df);el('path',{d:MAPD.regions[RG]},cp);
    const lg=el('linearGradient',{id:'aiscan',x1:0,y1:0,x2:1,y2:0},df);[[0,0],[.8,.0],[1,.55]].forEach(q=>el('stop',{offset:q[0],'stop-color':'#8fe0c6','stop-opacity':q[1]},lg));
    const gr=el('g',{id:'aireg'},g);MAPD.regions.forEach((d,k)=>el('path',{d,class:'air'+(k==RG?' sel':'')},gr));el('path',{d:MAPD.border,class:'aibor'},g);
@@ -3029,13 +3029,13 @@ let loops=[];
 function loop(t,v){if(still)return;const tw=gsap.to(t,v);loops.push(tw);return tw}
 function words(h){if(h.dataset.split)return $$('.w',h);h.dataset.split=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p.trim()){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)});n.replaceChild(f,c)}else walk(c)})};walk(h);return $$('.w',h)}
 let cur=0,busy=false,tlNow=null;
-function leave(){if(tlNow){tlNow.progress(1,true);tlNow.kill();tlNow=null}clearInterval(typer);loops.forEach(l=>l.kill());loops=[]}
+function leave(){/* v176 · an enlarged picture never outlives its slide */if(typeof gz!=='undefined'&&gz){const g=gz;gz=null;gsap.killTweensOf([g.z,g.b]);g.box.remove()}if(tlNow){tlNow.progress(1,true);tlNow.kill();tlNow=null}clearInterval(typer);loops.forEach(l=>l.kill());loops=[]}
 /* listeners a scene binds for itself are re-bound on every visit, so they never keep stale state */
 let BIND=null;const _ael=EventTarget.prototype.addEventListener;
 EventTarget.prototype.addEventListener=function(t,f,o){if(BIND&&o===undefined&&this instanceof Element&&BIND.sc.contains(this))o={signal:BIND.signal};return _ael.call(this,t,f,o)};
 function enter(i){const sc=$('#s'+i);if(sc._ctx){sc._ctx.revert();sc._ctx=null}let tl;sc._ctx=gsap.context(()=>{tl=gsap.timeline();tlNow=tl;
   const pre=S[i].on;                       // builds SVG on first visit, so run before querying classes
-  if(pre){const sub=gsap.timeline();if(sc._ac)sc._ac.abort();sc._ac=new AbortController();delete sc.dataset.b;BIND={sc,signal:sc._ac.signal};try{pre(sub,sc)}finally{BIND=null}tl.add(sub,0)}
+  if(pre){const sub=gsap.timeline();if(sc._ac)sc._ac.abort();sc._ac=new AbortController();/* v176 · every binding guard is cleared with the listeners it protected, so a slide visited twice keeps working */delete sc.dataset.b;delete sc.dataset.z;delete sc.dataset.lb;BIND={sc,signal:sc._ac.signal};try{pre(sub,sc)}finally{BIND=null}tl.add(sub,0)}
   const q=s=>$$(s,sc);
   if(q('[data-in]').length)tl.from(q('[data-in]'),{y:30,opacity:0,duration:.55,stagger:.08,ease:'power3.out'},.1);
   if(q('.words').length)tl.from(words(q('.words')[0]),{yPercent:110,opacity:0,rotate:4,duration:.8,stagger:.09,ease:'back.out(1.5)'},.3);
