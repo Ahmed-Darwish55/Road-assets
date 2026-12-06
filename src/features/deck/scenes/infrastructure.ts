@@ -24,8 +24,10 @@ export default defineScene((deck) => {
       return `<path d="M-48 -40V40A48 14 0 0048 40V-40" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="2.5"/><g class="lvl"><path d="M-46.5 ${yl}A46.5 13 0 0046.5 ${yl}V40A46.5 13 0 01-46.5 40Z" fill="#e3c64a" fill-opacity=".85"/><ellipse cx="0" cy="${yl}" rx="46.5" ry="13" fill="#f0d968"/></g><path d="M-48 -13A48 14 0 0048 -13M-48 14A48 14 0 0048 14" fill="none" stroke="var(--ink)" stroke-opacity="0.5" stroke-width="2"/><ellipse cx="0" cy="-40" rx="48" ry="14" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="2.5"/><ellipse cx="0" cy="-40" rx="14" ry="4" fill="none" stroke="var(--gold-hi)" stroke-width="2"/><circle cx="34" cy="50" r="3" fill="#7fb5a5"/>`;
     },
   };
+  const gpuPill = (x, y, w, t) =>
+    `<g class="gpu"><rect x="${x}" y="${y}" width="${w}" height="36" rx="18" fill="var(--cb)" stroke="var(--gold-hi)" stroke-width="1.6"/><g transform="translate(${x + 14} ${y + 8})" fill="none" stroke="var(--gold-hi)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="26" height="14" rx="2.5"/><circle cx="9" cy="9" r="3.6"/><path d="M17 7h5M17 11h5M4 16v3.5M9.5 16v3.5M15 16v3.5"/></g><text x="${x + w - 14}" y="${y + 24}" text-anchor="end" font-size="16" font-weight="800" fill="var(--ink)" style="direction:ltr;unicode-bidi:isolate">${t}</text></g>`;
   return {
-    html: `<svg id="inf" viewBox="0 0 1354 552" style="width:100%;height:100%;overflow:visible">
+    html: `<svg id="inf" viewBox="0 0 1354 600" style="width:100%;height:100%;overflow:visible">
  ${[
    [1250, "11", 0, "خادمًا افتراضيًا يعمل"],
    [1010, "2", 0, "مركز بيانات افتراضي"],
@@ -48,22 +50,26 @@ export default defineScene((deck) => {
        v,
      ) => `<g class="pop"><rect x="${v.cx - 310}" y="172" width="620" height="62" rx="14" fill="var(--panel)" stroke="#4D7F71" stroke-width="2.5"/><rect x="${v.cx + 262}" y="184" width="38" height="38" rx="10" fill="#4D7F71"/><g transform="translate(${v.cx + 270} 192) scale(.92)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[v.k == "p" ? "cop" : "spark"]}</g><text x="${v.cx + 250}" y="211" text-anchor="start" font-size="22" font-weight="900" fill="var(--ink)">${v.t}</text>
   ${[...Array(v.n)].map((_, i) => `<g class="slot"><rect x="${v.cx - 296 + i * 20}" y="186" width="15" height="34" rx="4" fill="#35594f" stroke="#7fb5a5" stroke-width="1.2"/><circle class="led" cx="${v.cx - 288.5 + i * 20}" cy="194" r="3" fill="#e3c64a"/><path d="M${v.cx - 292.5 + i * 20} 205h8M${v.cx - 292.5 + i * 20} 211h8" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/></g>`).join("")}
-  <text x="${v.cx - 296 + v.n * 20 + 8}" y="209" text-anchor="end" font-size="16" font-weight="700" fill="var(--mute)">${v.nt}</text>${v.k == "a" ? `<g class="gpu"><path d="M${v.cx - 210} 160V176" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/><rect x="${v.cx - 310}" y="124" width="200" height="36" rx="18" fill="var(--cb)" stroke="var(--gold-hi)" stroke-width="1.6"/><g transform="translate(${v.cx - 296} 132)" fill="none" stroke="var(--gold-hi)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="26" height="14" rx="2.500"/><circle cx="9" cy="9" r="3.600"/><path d="M17 7h5M17 11h5M4 16v3.500M9.500 16v3.500M15 16v3.500"/></g><text x="${v.cx - 124}" y="148" text-anchor="end" font-size="16" font-weight="800" fill="var(--ink)" style="direction:ltr;unicode-bidi:isolate">NVIDIA RTX 5090</text></g>` : ""}</g>
+  <text x="${v.cx - 296 + v.n * 20 + 8}" y="209" text-anchor="end" font-size="16" font-weight="700" fill="var(--mute)">${v.nt}</text>${v.k == "a" ? `<path d="M${v.cx - 210} 160V176" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>${gpuPill(v.cx - 310, 124, 200, "2 × NVIDIA H100")}` : ""}</g>
   ${v.c
     .map((c, i) => {
       const x = v.cx + 200 - i * 200;
-      return `<path class="gd" d="M${x} 236V262" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><g class="comp" data-x="${x}" data-cx="${v.cx}"><g transform="scale(1.22)">${PART[c[0]](c[4])}</g></g>
-   <g class="lb"><text x="${x}" y="452" text-anchor="middle" font-size="36" font-weight="900" fill="var(--ink)" style="direction:ltr;unicode-bidi:isolate"><tspan class="nv" data-v="${c[1]}" data-d="${c[2]}">${c[1]}</tspan><tspan font-size="18" font-weight="700" fill="var(--mute)" dx="6">${c[3]}</tspan></text><text x="${x}" y="484" text-anchor="middle" font-size="20" font-weight="900" fill="var(--gold-hi)">${c[5]}</text><text x="${x}" y="509" text-anchor="middle" font-size="15.5" fill="var(--mute)">${c[6]}</text></g>`;
+      return `<path class="gd" d="M${x} 236V262" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><g class="comp" data-x="${x}" data-cx="${v.cx}"><g transform="scale(1.12)">${PART[c[0]](c[4])}</g></g>
+   <g class="lb"><text x="${x}" y="438" text-anchor="middle" font-size="36" font-weight="900" fill="var(--ink)" style="direction:ltr;unicode-bidi:isolate"><tspan class="nv" data-v="${c[1]}" data-d="${c[2]}">${c[1]}</tspan><tspan font-size="18" font-weight="700" fill="var(--mute)" dx="6">${c[3]}</tspan></text><text x="${x}" y="469" text-anchor="middle" font-size="20" font-weight="900" fill="var(--gold-hi)">${c[5]}</text><text x="${x}" y="494" text-anchor="middle" font-size="15.5" fill="var(--mute)">${c[6]}</text></g>`;
     })
     .join("")}`,
    )
-   .join("")}</svg>`,
+   .join("")}
+ <g class="pop" id="onp"><path d="M24 520H1330" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <rect x="367" y="536" width="620" height="56" rx="14" fill="var(--panel)" stroke="#4D7F71" stroke-width="2.5"/><rect x="939" y="545" width="38" height="38" rx="10" fill="#4D7F71"/><g transform="translate(947 553) scale(.92)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I.spark}</g>
+  <text x="927" y="572" text-anchor="start" font-size="22" font-weight="900" fill="var(--ink)">مركز ذكاء اصطناعي <tspan fill="var(--gold-hi)">On-Prem</tspan></text>
+  ${gpuPill(379, 546, 200, "NVIDIA RTX 5090")}</g></svg>`,
     on: (tl, sc) => {
       const comps = $$(".comp", sc);
       comps.forEach((c) =>
         gsap.set(c, {
           x: +c.dataset.x,
-          y: 345,
+          y: 338,
           scale: 1,
           opacity: 1,
           rotation: 0,
