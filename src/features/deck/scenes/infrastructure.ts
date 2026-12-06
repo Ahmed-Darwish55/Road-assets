@@ -29,8 +29,9 @@ export default defineScene((deck) => {
   return {
     html: `<svg id="inf" viewBox="0 0 1354 600" style="width:100%;height:100%;overflow:visible">
  ${[
-   [1250, "11", 0, "خادمًا افتراضيًا يعمل"],
-   [1010, "2", 0, "مركز بيانات افتراضي"],
+   [1268, "11", 0, "خادمًا افتراضيًا يعمل"],
+   [1082, "2", 0, "مركز بيانات افتراضي"],
+   [896, "2", 0, '<tspan style="direction:ltr;unicode-bidi:isolate">GPU · NVIDIA H100</tspan>'],
    [400, "120", 0, "GHz معالجة مستخدمة"],
    [236, "724", 0, "GB ذاكرة مستخدمة"],
    [84, "8", 0, "TB تخزين مستخدم"],
@@ -50,7 +51,7 @@ export default defineScene((deck) => {
        v,
      ) => `<g class="pop"><rect x="${v.cx - 310}" y="172" width="620" height="62" rx="14" fill="var(--panel)" stroke="#4D7F71" stroke-width="2.5"/><rect x="${v.cx + 262}" y="184" width="38" height="38" rx="10" fill="#4D7F71"/><g transform="translate(${v.cx + 270} 192) scale(.92)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[v.k == "p" ? "cop" : "spark"]}</g><text x="${v.cx + 250}" y="211" text-anchor="start" font-size="22" font-weight="900" fill="var(--ink)">${v.t}</text>
   ${[...Array(v.n)].map((_, i) => `<g class="slot"><rect x="${v.cx - 296 + i * 20}" y="186" width="15" height="34" rx="4" fill="#35594f" stroke="#7fb5a5" stroke-width="1.2"/><circle class="led" cx="${v.cx - 288.5 + i * 20}" cy="194" r="3" fill="#e3c64a"/><path d="M${v.cx - 292.5 + i * 20} 205h8M${v.cx - 292.5 + i * 20} 211h8" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/></g>`).join("")}
-  <text x="${v.cx - 296 + v.n * 20 + 8}" y="209" text-anchor="end" font-size="16" font-weight="700" fill="var(--mute)">${v.nt}</text>${v.k == "a" ? `<path d="M${v.cx - 210} 160V176" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>${gpuPill(v.cx - 310, 124, 200, "2 × NVIDIA H100")}` : ""}</g>
+  <text x="${v.cx - 296 + v.n * 20 + 8}" y="209" text-anchor="end" font-size="16" font-weight="700" fill="var(--mute)">${v.nt}</text></g>
   ${v.c
     .map((c, i) => {
       const x = v.cx + 200 - i * 200;

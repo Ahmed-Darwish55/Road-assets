@@ -137,7 +137,7 @@ export default defineScene((deck) => {
   <rect id="rlOur" x="1362" y="528" width="1338" height="504" rx="34" fill="none" stroke="#e3c64a" stroke-width="9"/>
  </g>
  <!-- shown once the camera has pulled back -->
- <g id="rlOv"><rect x="552" y="208" width="250" height="44" rx="22" fill="#e3c64a"/><text x="677" y="238" text-anchor="middle" font-size="21" font-weight="900" fill="#1a1a12">الهيئة العامة للطرق</text><text x="677" y="476" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">التشغيل والصيانة <tspan fill="var(--gold-hi)" font-size="22" font-weight="800">· بعد التسليم</tspan></text></g>
+ <g id="rlOv"><rect x="552" y="208" width="250" height="44" rx="22" fill="#e3c64a"/><text x="677" y="238" text-anchor="middle" font-size="21" font-weight="900" fill="#1a1a12">الهيئة العامة للطرق</text><text x="677" y="476" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">التشغيل والصيانة</text></g>
 </svg>
 <div class="rlnav" role="group" aria-label="مراحل دورة الحياة">${assetLifecycle.map((n, i) => `<button data-i="${i}">${i + 1}</button>`).join("")}<button data-i="6" class="all">${ic("grid", "currentColor", 1.9)}</button></div></div>`,
     on: (tl, sc) => {
