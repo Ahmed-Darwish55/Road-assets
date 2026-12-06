@@ -1263,6 +1263,11 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 /* v168 loop slide leads */
 .lpc{stroke-dasharray:none;stroke-width:2;stroke-opacity:.8}.lpcr{fill:var(--bgs);stroke:var(--gold-hi);stroke-width:2}
 .lpf{right:calc(100% - 602px)}
+
+/* v169 agenda: named slide dots */
+.agdot{cursor:pointer;transition:r .2s}.agdot:hover{r:9px}
+.agdot.now{fill:var(--bgs);stroke:var(--gold-hi);stroke-width:3.5}
+.agtr{fill:var(--cb);stroke:var(--gold-hi);stroke-width:1.5}.agtt{fill:var(--ink)}
 </style>
 </head>
 <body>
@@ -1646,9 +1651,9 @@ const CHALLENGES=[
  ['متطلبات الأمن السيبراني','نقل العدادات وربط الأنظمة والأجهزة وفق اشتراطات الأمن السيبراني.',[['lock','شبكة المشروع شبكة خاصة'],['antenna','شبكة العدادات على APN'],['shield','الوصول إلى البيئة الجديدة يتطلب VPN']],'تقسيم الشبكة (Network Segmentation)'],
  ['شبكة العدادات','العدادات على الإنترنت العام بعناوين متغيّرة، وقراءاتها تمرّ عبر طرف خارجي ببروتوكول مغلق لا يُقرأ إلا عند المصنّع.',[['antenna','شبكة خاصة (APN) بعنوان ثابت لكل عدّاد'],['server','مستمع داخل المركز يفكّ البروتوكول'],['link','القراءات تدخل إلى المنصة من خلال IoT Gateway']]],
  ['الموارد البشرية','نقص التوظيف للكوادر البشرية بالهيئة.',[['team','تم الاستعانة بخبرات متخصصة ضمن نطاق المشروع']]],
- ['صلاحيات التكامل','صعوبة التكامل مع الأنظمة الأخرى مما يحد من فاعلية المنصة.',[['link','بناء API Gateway لتكون بوابة تكامل موحدة'],['checkC','تم الانتهاء من 8 نقاط تكامل'],['clock','جاري العمل على باقي النقاط وفق الاحتياج']]],
- ['انتقال الأنظمة','تأخر نقل الأنظمة من البيئة الحالية إلى الخدمة السحابية للهيئة العامة للطرق.',[['cloud','الاستعانة بأحد مزودي الخدمات السحابية المحلية ضمن نطاق المشروع الحالي']]],
- ['البيانات','تعدد مصادر البيانات واختلاف هيكلتها وعدم مطابقتها لمواصفات الكود السعودي.',[['db','تم بناء نموذج بيانات موحد مطابق للكود السعودي للطرق']]]];
+ ['صلاحيات التكامل','صعوبة التكامل مع الأنظمة الأخرى: نقاط الاتصال (Endpoints) كثيرة جدًا، والربط يتم مع أجهزة إنترنت الأشياء القائمة من كاميرات وشاشات وعدادات مرورية.',[['link','بناء API Gateway لتكون بوابة تكامل موحدة'],['checkC','8 نقاط تكامل رئيسية تتفرع منها نقاط تكامل فرعية'],['clock','جاري توسيع نطاق التكاملات ليشمل كامل أنظمة الهيئة']]],
+ ['انتقال الأنظمة','تأخر نقل الأنظمة من البيئة الحالية (On-Prem) إلى الخدمة السحابية للهيئة العامة للطرق.',[['cloud','التعاقد مع أحد مزودي الخدمات السحابية المحلية ضمن ميزانية المشروع'],['bars','توسيع البيئة (Scale Up) وتلبية كل الاحتياجات'],['gear','خدمة مُدارة (Managed Service) من مزود الخدمة السحابية']]],
+ ['البيانات','تعدد مصادر البيانات، ولكل مصدر أكثر من قاعدة بيانات (14 قاعدة على الأقل من GIS وحده)، دون نموذج بيانات موحد ولا مطابقة للكود السعودي.',[['db','بناء نموذج بيانات موحد: مفاهيمي ثم منطقي ثم فيزيائي'],['code','ترميز الأصول وفق كود الطرق السعودي'],['link','مطابقة المصادر القديمة مع النموذج لبدء ترحيل البيانات']]]];
 const WINS=[
  {t:'البث المباشر للكاميرات',app:'cctv',b:['المراقبة عبر برنامج مكتبي منفصل','الكاميرا «غير متصلة»… دون معرفة السبب'],a:['بث مباشر من داخل المنصة نفسها','تحديد سبب الانقطاع: الراوتر أم الكاميرا']},
  {t:'بوابة إنترنت الأشياء',b:['العدادات على الإنترنت العام بعناوين متغيّرة','قراءاتها تمرّ عبر طرف خارجي'],a:['العدادات تتصل بالمنصة مباشرة عبر MQTT','اتصال الأجهزة الميدانية عبر مسار واحد مضبوط ومراقَب']},
@@ -1893,10 +1898,15 @@ add(0,'خريطة العرض','ثماني محطات <em>لهدف واحد</em>'
  <g id="agCar"><circle r="19" fill="none" stroke="#e3c64a" stroke-opacity=".4" stroke-width="2"/><path d="M-13 0L9 -10L3 0L9 10Z" fill="#e3c64a"/></g></svg>`,
  (tl,sc)=>{const g=$('#agd',sc),st=$$('.agst',sc),P=$('#agP'),L=P.getTotalLength();
   if(!sc.dataset.b){sc.dataset.b=1;const jump=e=>{const b=e.target.closest('.agst');if(b)go(first[+b.dataset.c])};g.addEventListener('click',jump);g.addEventListener('keydown',e=>{if(e.key==='Enter')jump(e)})}
-  if(!g.dataset.d){g.dataset.d=1;const dg=el('g',{id:'agDots'});g.insertBefore(dg,st[0]);
+  if(!g.dataset.d){g.dataset.d=1;const dg=el('g',{id:'agDots'});/* v169 · the dots sit above the stations' wide click areas, so a press on a dot always opens that dot's slide */g.insertBefore(dg,$('#agCar',g));
     const tx=x=>{let lo=0,hi=L;for(let k=0;k<24;k++){const m=(lo+hi)/2;P.getPointAtLength(m).x>x?lo=m:hi=m}return lo},T=AGP.map(q=>tx(q[0]));T.push(tx(22));
     AGENDA.forEach((_,c)=>{const n=S.filter(x=>x.ch===c).length-1,a=T[c]+44,b=T[c+1]-(c<AGENDA.length-1?44:0);for(let k=0;k<n;k++){const q=P.getPointAtLength(a+(b-a)*(k+1)/(n+1));el('circle',{class:'agdot',cx:q.x,cy:q.y,r:6.5,'data-i':first[c]+k+1},dg)}});
-    dg.addEventListener('click',e=>{const d=e.target.closest('.agdot');if(d)go(+d.dataset.i)},false)}
+    dg.addEventListener('click',e=>{const d=e.target.closest('.agdot');if(!d)return;if(+d.dataset.i===cur){still||gsap.fromTo(d,{scale:1.8},{scale:1,transformOrigin:'50% 50%',duration:.6,ease:'elastic.out(1,.4)'});return}go(+d.dataset.i)},false);
+    /* v169 · the small dots are the slides inside each station: pointing at one names it, and the dot of this very slide is marked */
+    const tip=el('g',{id:'agTip',opacity:0,'pointer-events':'none'},g),tr=el('rect',{rx:14,height:30,class:'agtr'},tip),tt=el('text',{'text-anchor':'middle','font-size':15.5,'font-weight':800,class:'agtt'},tip);
+    $$('.agdot',dg).forEach(d=>{if(+d.dataset.i===S.findIndex(x=>x.eyebrow==='خريطة العرض'))d.classList.add('now')});
+    dg.addEventListener('mouseover',e=>{const d=e.target.closest('.agdot');if(!d)return;const i=+d.dataset.i,x=+d.getAttribute('cx'),y=+d.getAttribute('cy');tt.textContent=String(i+1).padStart(2,'0')+' · '+S[i].eyebrow;const w=Math.max(90,tt.getComputedTextLength()+30);tr.setAttribute('width',w);tr.setAttribute('x',x-w/2);tr.setAttribute('y',y-50);tt.setAttribute('x',x);tt.setAttribute('y',y-29.5);gsap.killTweensOf(tip);gsap.fromTo(tip,{opacity:0,y:8},{opacity:1,y:0,duration:still?0:.25,ease:'power2.out'})});
+    dg.addEventListener('mouseout',e=>{if(e.target.closest('.agdot'))gsap.to(tip,{opacity:0,duration:.18})})}
   $$('.agr',sc).forEach(r=>gsap.set(r,{strokeDasharray:L+2,strokeDashoffset:L+2}));gsap.set('#agL',{opacity:0});gsap.set(st,{opacity:1});gsap.set('#agCar',{opacity:1});
   const car=$('#agCar'),o={t:0},put=()=>{const q=P.getPointAtLength(o.t*L),q2=P.getPointAtLength(Math.min(L,o.t*L+2));car.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+180})`)};put();
   tl.to($$('.agr',sc),{strokeDashoffset:0,duration:2.4,ease:'power1.inOut'},.3).to(o,{t:.985,duration:2.4,ease:'power1.inOut',onUpdate:put},.3).to('#agL',{opacity:1,duration:.4},2.5).to('#agCar',{opacity:0,duration:.3},2.6);
@@ -3106,7 +3116,7 @@ $('#permit .x').addEventListener('click',closePermit);mEl.addEventListener('clic
 const EMBED=true;
 const holder=a=>`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;font-family:Cairo,system-ui,sans-serif;background:#f4f5f3;color:#2f5148"><div style="font-size:54px;font-weight:900">${a.n}</div><p style="font-size:24px;color:#76777A;margin-top:14px;line-height:1.8">هنا يُفتح النظام نفسه ويُستخدم مباشرة أمام الحضور.<br>في النسخة الكاملة المرفقة يفتح النموذج الفعلي في هذا المكان.</p></body></html>`;
 let live=null;const appEl=$('#app'),frames=$('#frames');
-function rectOf(b){const s=stage.getBoundingClientRect(),r=b.getBoundingClientRect(),k=1600/s.width;return{t:(r.top-s.top)*k,l:(r.left-s.left)*k,r:(s.right-r.right)*k,b:(s.bottom-r.bottom)*k}}
+function rectOf(b){const s=stage.getBoundingClientRect(),r=b.getBoundingClientRect(),k=stageW/s.width;return{t:(r.top-s.top)*k,l:(r.left-s.left)*k,r:(s.right-r.right)*k,b:(s.bottom-r.bottom)*k}}
 const amode={};
 function showApp(a){const live_=a.u&&(amode[a.id]||'u')==='u',key=a.id+(a.tree?':'+theme:live_?':u':':m');let f=$(`iframe[data-key="${key}"]`,frames);
   if(!f){f=document.createElement('iframe');f.dataset.key=key;f.dataset.id=a.id;f.title=a.n;
@@ -3122,7 +3132,7 @@ function pillFor(a){pill.innerHTML=(a&&a.i?ic(a.i,'currentColor',1.7):GLYPH)+(a?
 const DROP_X=44/1600,DROP_Y=44/900,appS={p:0};
 /* outline: p=0 a round drop (the box is squeezed to a circle by its scale), p=1 the screen's corners */
 const appR=p=>`${(800*(1-p)+34*p).toFixed(1)}px / ${(450*(1-p)+34*p).toFixed(1)}px`;
-const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k-800,y:(r.top+r.height/2-s.top)*k-450}};
+const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=stageW/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k-stageW/2,y:(r.top+r.height/2-s.top)*k-450}};
 /* v75 · the app's own icon leaves the bar, falls to the middle of the screen, lands, and grows into the app as clear glass; closing runs it backwards and puts the icon back in the bar */
 const ag=document.createElement('div');ag.id='appgoo';ag.innerHTML='<i></i><i></i>';stage.appendChild(ag);const agA=ag.firstChild,agB=ag.lastChild;
 const drop=document.createElement('div');drop.id='appdrop';drop.innerHTML='<i></i>';stage.appendChild(drop);const dglyph=drop.firstChild;let appBusy=false;
@@ -3189,7 +3199,7 @@ $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(
  let open=false,pick=0,secs=0,tw=null,tl=null;const PW=330,PH=132,DY=100,f2=n=>String(n).padStart(2,'0');
  const flip=(el,v)=>{if(el.textContent===v)return;if(still){el.textContent=v;return}gsap.timeline().to(el,{rotationX:90,duration:.1,ease:'power2.in',transformPerspective:300}).add(()=>el.textContent=v).fromTo(el,{rotationX:-90},{rotationX:0,duration:.3,ease:'back.out(2.4)'})};
  const show=()=>{flip($('#cpS'),f2(pick+1));flip($('#cpT'),secs?String(secs):'يدوي')};
- const box=()=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=cnt.getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k,y:(r.top+r.height/2-s.top)*k,w:r.width*k,h:r.height*k}};
+ /* v171 · the stage is stageW wide (not 1600) since the fluid layout: measure in its real units so the drop leaves the counter's own centre on every screen */const box=()=>{const s=stage.getBoundingClientRect(),k=stageW/s.width,r=cnt.getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k,y:(r.top+r.height/2-s.top)*k,w:r.width*k,h:r.height*k}};
  /* auto-advance */
  const arm=()=>{if(tw)tw.kill();gsap.set(ring,{strokeDashoffset:1});cnt.classList.toggle('auto',secs>0);if(!secs)return;tw=gsap.to(ring,{strokeDashoffset:0,duration:secs,ease:'none',onComplete:()=>{if(live||modal||open){arm();return}if(cur<N-1)go(cur+1);else{secs=0;show();arm()}}})};
  window.__cnt=i=>{pick=i;if(open)show();arm()};
