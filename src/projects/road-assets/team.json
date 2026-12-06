@@ -474,8 +474,8 @@
         "period": "2024 – الآن",
         "periodEn": "2024 – now",
         "note": {
-          "ar": "نموذج بيانات أصول الطرق (279 أصلًا ومكوّنًا)، وطبقات التقسيمات الإدارية بالدقة الكاملة.",
-          "en": "Road asset data model (279 assets and components) and the full-precision administrative boundary layers."
+          "ar": "نموذج بيانات أصول الطرق (297 نوع أصل ومكوّنًا)، وطبقات التقسيمات الإدارية بالدقة الكاملة.",
+          "en": "Road asset data model (297 asset types and components) and the full-precision administrative boundary layers."
         }
       },
       {
