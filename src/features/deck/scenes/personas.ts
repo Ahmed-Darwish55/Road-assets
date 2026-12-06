@@ -10,6 +10,7 @@ import { defineScene } from "../engine/defineScene";
 export default defineScene((deck) => {
   const { $, $$, PSHOT, glassOpen, glassShut, ic, ill, shotImg, still } = deck;
   const { personaViews, personas } = deck.data;
+  /* v172 · slide «المنصة بالعربية والإنجليزية» removed at Ahmed's request; the two screens stay on the user-experience slide */
   /* 11 personas */
   return {
     html: `<div class="ptabs" role="tablist">${personas.map((p, i) => `<button class="ptab pop" role="tab" data-i="${i}" aria-selected="${i == 0}">${ic(p[1])}${p[0]}</button>`).join("")}</div><div class="screen" id="pscreen"></div>`,
