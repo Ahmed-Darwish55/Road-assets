@@ -1131,3 +1131,7 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 /* v135 */
 .aiacts{margin-top:18px;display:flex}
 .rm .ph li{padding:10px 18px;margin-bottom:9px;line-height:1.5}
+/* v137 · screens follow the theme */
+.tlt{display:none!important}
+:root[data-theme="light"] .tdk{display:none!important}
+:root[data-theme="light"] .tlt{display:block!important}

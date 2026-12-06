@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, PSHOT, SHOTS, ic, stage, still } = deck;
+  const { $, $$, PSHOT, ic, shotImg, shotNow, stage, still } = deck;
   const { personaViews, personas } = deck.data;
   /* 11 personas */
   return {
@@ -20,7 +20,7 @@ export default defineScene((deck) => {
           .map((v) => {
             const m = personaViews[v] || ["screen", "dash"];
             const k = PSHOT[v];
-            return `<div class="v${k ? " vs" : ""}"${k ? ` data-k="${k}" tabindex="0" role="button"` : ""}><div class="vh">${k ? `<img class="vimg" src="${SHOTS[k]}" alt="" draggable="false">` : ""}<span class="vi">${ic(m[0], "currentColor", 1.7)}</span></div><span class="vt">${v}</span></div>`;
+            return `<div class="v${k ? " vs" : ""}"${k ? ` data-k="${k}" tabindex="0" role="button"` : ""}><div class="vh">${k ? shotImg(k, "vimg") : ""}<span class="vi">${ic(m[0], "currentColor", 1.7)}</span></div><span class="vt">${v}</span></div>`;
           })
           .join("");
         a &&
@@ -58,7 +58,7 @@ export default defineScene((deck) => {
         const open = (k) => {
           box = document.createElement("div");
           box.className = "shotbox";
-          box.innerHTML = `<img src="${SHOTS[k]}" alt="">`;
+          box.innerHTML = `<img src="${shotNow(k)}" alt="">`;
           stage.appendChild(box);
           box.addEventListener("click", shut);
           still ||

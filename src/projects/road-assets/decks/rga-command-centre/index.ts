@@ -16,7 +16,7 @@ import file from "./deck.json";
 const treeFiles = import.meta.glob<string>("./assets/trees/*.html", { eager: true, query: "?raw", import: "default" });
 const trees = Object.fromEntries(Object.entries(treeFiles).map(([path, html]) => [path.split("/").pop()!.replace(".html", ""), html]));
 
-// assets/screen-<key>.jpg → { <key>: url } — ar / en overview, v41… one per persona view (names follow the design file's columns)
+// assets/screen-<key>.jpg → { <key>: url } — dark and light twins of every screen: v41 / v41L … per persona view, ar / arD and en / enD for the overview
 const shotFiles = import.meta.glob<string>("./assets/screen-*.jpg", { eager: true, query: "?url", import: "default" });
 const shots = Object.fromEntries(Object.entries(shotFiles).map(([path, url]) => [path.split("screen-").pop()!.replace(".jpg", ""), url]));
 

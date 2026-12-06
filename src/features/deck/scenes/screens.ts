@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $$, SHOTS, ic, stage, still } = deck;
+  const { $$, ic, shotImg, shotNow, stage, still } = deck;
   /* the platform as it is: two real screens, Arabic and English. A click enlarges one; a second click (or Esc) puts it back. */
   return {
     html: `<div class="shots">${[
@@ -17,7 +17,7 @@ export default defineScene((deck) => {
     ]
       .map(
         (q) =>
-          `<figure class="shot" data-k="${q[0]}" tabindex="0" role="button" aria-label="${q[1]}"><span class="shf"><img src="${SHOTS[q[0]]}" alt="${q[1]}" draggable="false"></span><figcaption style="direction:${q[2]}">${ic("lang")}${q[1]}</figcaption></figure>`,
+          `<figure class="shot" data-k="${q[0]}" tabindex="0" role="button" aria-label="${q[1]}"><span class="shf">${shotImg(q[0])}</span><figcaption style="direction:${q[2]}">${ic("lang")}${q[1]}</figcaption></figure>`,
       )
       .join("")}</div>`,
     on: (tl, sc) => {
@@ -41,7 +41,7 @@ export default defineScene((deck) => {
         const open = (f) => {
           box = document.createElement("div");
           box.className = "shotbox";
-          box.innerHTML = `<img src="${SHOTS[f.dataset.k]}" alt="">`;
+          box.innerHTML = `<img src="${shotNow(f.dataset.k)}" alt="">`;
           stage.appendChild(box);
           box.addEventListener("click", shut);
           still ||

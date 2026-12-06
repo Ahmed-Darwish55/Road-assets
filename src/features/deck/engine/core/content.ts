@@ -67,6 +67,13 @@ export default function content(deck: DeckContext) {
   /* real screens of the platform (design file «Presentation Screens»): ar / en overview, then one per persona view */
   const SHOTS = deck.assets.shots;
   deck.SHOTS = SHOTS;
+  /* v137 · every screen comes in both themes and follows the deck's theme. Keys: v41… are dark with a light twin v41L…; ar / en are light with dark twins arD / enD */
+  const SK = (k) => (k === "ar" || k === "en" ? [k + "D", k] : [k, k + "L"]);
+  const shotImg = (k, cls = "") =>
+    `<img class="tdk ${cls}" src="${SHOTS[SK(k)[0]]}" alt="" draggable="false"><img class="tlt ${cls}" src="${SHOTS[SK(k)[1]]}" alt="" draggable="false">`;
+  deck.shotImg = shotImg;
+  const shotNow = (k) => SHOTS[SK(k)[document.documentElement.dataset.theme === "light" ? 1 : 0]];
+  deck.shotNow = shotNow;
   /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
   let gisN = 0;
   const gisIn = (cx, cy, r) => {
