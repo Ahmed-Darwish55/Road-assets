@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, AIC, el } = deck;
+  const { $, $$, AIC, el, still } = deck;
   const { agenda } = deck.data;
   /* v126 · the stations road is as wide as the slide (1354 on a 16:9 screen, more on a wider one) */
   const AGW = deck.stageW - 246;
@@ -58,8 +58,8 @@ export default defineScene((deck) => {
         g.dataset.d = 1;
         const dg = el("g", {
           id: "agDots",
-        });
-        g.insertBefore(dg, st[0]);
+        }); /* v169 · the dots sit above the stations' wide click areas, so a press on a dot always opens that dot's slide */
+        g.insertBefore(dg, $("#agCar", g));
         const tx = (x) => {
             let lo = 0,
               hi = L;
@@ -94,10 +94,94 @@ export default defineScene((deck) => {
           "click",
           (e) => {
             const d = e.target.closest(".agdot");
-            if (d) deck.go(+d.dataset.i);
+            if (!d) return;
+            if (+d.dataset.i === deck.cur) {
+              still ||
+                gsap.fromTo(
+                  d,
+                  {
+                    scale: 1.8,
+                  },
+                  {
+                    scale: 1,
+                    transformOrigin: "50% 50%",
+                    duration: 0.6,
+                    ease: "elastic.out(1,.4)",
+                  },
+                );
+              return;
+            }
+            deck.go(+d.dataset.i);
           },
           false,
         );
+        /* v169 · the small dots are the slides inside each station: pointing at one names it, and the dot of this very slide is marked */
+        const tip = el(
+            "g",
+            {
+              id: "agTip",
+              opacity: 0,
+              "pointer-events": "none",
+            },
+            g,
+          ),
+          tr = el(
+            "rect",
+            {
+              rx: 14,
+              height: 30,
+              class: "agtr",
+            },
+            tip,
+          ),
+          tt = el(
+            "text",
+            {
+              "text-anchor": "middle",
+              "font-size": 15.5,
+              "font-weight": 800,
+              class: "agtt",
+            },
+            tip,
+          );
+        $$(".agdot", dg).forEach((d) => {
+          if (+d.dataset.i === deck.S.findIndex((x) => x.eyebrow === "خريطة العرض")) d.classList.add("now");
+        });
+        dg.addEventListener("mouseover", (e) => {
+          const d = e.target.closest(".agdot");
+          if (!d) return;
+          const i = +d.dataset.i,
+            x = +d.getAttribute("cx"),
+            y = +d.getAttribute("cy");
+          tt.textContent = String(i + 1).padStart(2, "0") + " · " + deck.S[i].eyebrow;
+          const w = Math.max(90, tt.getComputedTextLength() + 30);
+          tr.setAttribute("width", w);
+          tr.setAttribute("x", x - w / 2);
+          tr.setAttribute("y", y - 50);
+          tt.setAttribute("x", x);
+          tt.setAttribute("y", y - 29.5);
+          gsap.killTweensOf(tip);
+          gsap.fromTo(
+            tip,
+            {
+              opacity: 0,
+              y: 8,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: still ? 0 : 0.25,
+              ease: "power2.out",
+            },
+          );
+        });
+        dg.addEventListener("mouseout", (e) => {
+          if (e.target.closest(".agdot"))
+            gsap.to(tip, {
+              opacity: 0,
+              duration: 0.18,
+            });
+        });
       }
       $$(".agr", sc).forEach((r) =>
         gsap.set(r, {
