@@ -15,9 +15,11 @@ export default defineScene((deck) => {
     html: (() => {
       const D = integrations.map((x, i) => [x[0], IG_I[i], x[1]]).filter((x) => x[2] == "done"),
         C = [677, 262],
-        RX = 540,
+        RX = Math.round(Math.min(860, Math.max(560, (deck.stageW - 246) / 2 - 120))),
         RY = 186,
-        AN = [-150, -110, -70, -30, 30, 70, 110, 150];
+        AN = [
+          -162, -128, -52, -18, 18, 52, 128, 162,
+        ]; /* v157 · the integrations stand in two wings left and right, spread over the width; the middle axis is kept for what the platform is (above) and where its asset data comes from (below) */
       return `<svg id="igs" viewBox="0 0 1354 524" style="width:100%;height:100%;overflow:visible"><defs><radialGradient id="igG"><stop offset="0" stop-color="#e3c64a" stop-opacity=".42"/><stop offset=".5" stop-color="#4D7F71" stop-opacity=".2"/><stop offset="1" stop-color="#4D7F71" stop-opacity="0"/></radialGradient><radialGradient id="igCore" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#77b3a0"/><stop offset="1" stop-color="#2f594c"/></radialGradient></defs>
  <ellipse cx="${C[0]}" cy="${C[1]}" rx="330" ry="230" fill="url(#igG)" id="igGlow"/>
  <ellipse class="igorb o2" cx="${C[0]}" cy="${C[1]}" rx="${RX * 0.62}" ry="${RY * 0.62}"/><ellipse class="igorb" id="igOrb" pathLength="1" cx="${C[0]}" cy="${C[1]}" rx="${RX}" ry="${RY}"/>
@@ -45,7 +47,7 @@ export default defineScene((deck) => {
     .join("")}
   <g transform="translate(${C[0] + 22} 406)"><path d="M0 0c-6-7-6-13 0-13s6 6 0 13z" fill="#f0d968" stroke="#16231f" stroke-width="1"/><circle cy="-8" r="1.8" fill="#16231f"/></g>
   <text x="${C[0]}" y="492" text-anchor="middle" font-size="17.5" font-weight="800" fill="var(--ink)">بيانات الأصول</text><text x="${C[0]}" y="514" text-anchor="middle" font-size="17" font-weight="900" fill="var(--gold-hi)" style="direction:ltr">GIS</text></g>
- <g id="igGeo"><rect class="iggp" x="${C[0] - 104}" y="116" width="208" height="38" rx="19"/>${AIC("map", C[0] + 80, 135, "var(--gold-hi)", 0.78)}<text x="${C[0] + 62}" y="141.500" text-anchor="start" font-size="18" font-weight="800" fill="var(--ink)">منصة جيومكانية</text></g>
+ <g id="igGeo"><rect class="iggp" x="${C[0] - 104}" y="57" width="208" height="38" rx="19"/>${AIC("map", C[0] + 80, 76, "var(--gold-hi)", 0.78)}<text x="${C[0] + 62}" y="82.500" text-anchor="start" font-size="18" font-weight="800" fill="var(--ink)">منصة جيومكانية</text></g>
  ${D.map((x, i) => {
    const a = (AN[i] * Math.PI) / 180,
      px = C[0] + Math.cos(a) * RX,
@@ -176,6 +178,7 @@ export default defineScene((deck) => {
                 {
                   r: 4.5,
                   class: "igpd",
+                  opacity: 0,
                 },
                 pg,
               ),
