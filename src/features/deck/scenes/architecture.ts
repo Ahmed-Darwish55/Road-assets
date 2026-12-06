@@ -84,12 +84,12 @@ ${[
       gsap.set("#aCarG", {
         x: 1420,
         y: 328,
-        opacity: 1,
+        opacity: 0,
       });
       gsap.set("#aPat", {
         x: 1420,
         y: 330,
-        opacity: 1,
+        opacity: 0,
       });
       gsap.set("#aBeam,#aPk,#aPk2,#aAl,#aBcG,#aPatL", {
         opacity: 0,
@@ -152,9 +152,11 @@ ${[
         });
         gsap.set("#aCarG", {
           x: 1170,
+          opacity: 1,
         });
         gsap.set("#aPat", {
           x: 1150,
+          opacity: 1,
         });
         gsap.set("#aPatL", {
           opacity: 1,
@@ -219,15 +221,23 @@ ${[
         "#aCarG",
         {
           x: 1420,
-          opacity: 1,
+          opacity: 0,
         },
         0,
       )
+        .to(
+          "#aCarG",
+          {
+            opacity: 1,
+            duration: 0.3,
+          },
+          0.2,
+        )
         .set(
           "#aPat",
           {
             x: 1420,
-            opacity: 1,
+            opacity: 0,
           },
           0,
         )
@@ -341,6 +351,14 @@ ${[
             x: 1150,
             duration: 1.8,
             ease: "power2.out",
+          },
+          T[5] + 1.6,
+        )
+        .to(
+          "#aPat",
+          {
+            opacity: 1,
+            duration: 0.35,
           },
           T[5] + 1.6,
         )
