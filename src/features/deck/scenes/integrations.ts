@@ -31,6 +31,21 @@ export default defineScene((deck) => {
  }).join("")}
  <g id="igPulse"></g>
  <g id="igHub"><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle class="igring" cx="${C[0]}" cy="${C[1]}" r="96"/><circle cx="${C[0]}" cy="${C[1]}" r="92" fill="url(#igCore)" stroke="#e3c64a" stroke-width="4"/>${gisIn(C[0], C[1], 90, "geom")}${gisTx(C[0], C[1], 90)}</g>
+ <!-- v147 · where the assets come from: the GIS base under the platform, feeding it upward; and what the platform is -->
+ <g id="igGis"><path class="iggb" d="M${C[0]} 400V356"/><path class="iggf" d="M${C[0]} 400V356"/>
+  <path class="iggl" d="M${C[0]} 419L${C[0] + 84} 446L${C[0]} 473L${C[0] - 84} 446Z"/><path class="iggl" d="M${C[0]} 405L${C[0] + 84} 432L${C[0]} 459L${C[0] - 84} 432Z"/><path class="iggt" d="M${C[0]} 391L${C[0] + 84} 418L${C[0]} 445L${C[0] - 84} 418Z"/>
+  <path class="iggr" d="M${C[0] - 46} 420L${C[0] - 14} 411L${C[0] + 8} 424L${C[0] + 44} 414"/><path class="iggr" d="M${C[0] - 10} 432L${C[0] + 2} 404"/>
+  ${[
+    [-46, 420],
+    [-14, 411],
+    [8, 424],
+    [44, 414],
+  ]
+    .map((q) => `<circle class="iggn" cx="${C[0] + q[0]}" cy="${q[1]}" r="3.2"/>`)
+    .join("")}
+  <g transform="translate(${C[0] + 22} 406)"><path d="M0 0c-6-7-6-13 0-13s6 6 0 13z" fill="#f0d968" stroke="#16231f" stroke-width="1"/><circle cy="-8" r="1.8" fill="#16231f"/></g>
+  <text x="${C[0]}" y="492" text-anchor="middle" font-size="17.5" font-weight="800" fill="var(--ink)">بيانات الأصول</text><text x="${C[0]}" y="514" text-anchor="middle" font-size="17" font-weight="900" fill="var(--gold-hi)" style="direction:ltr">GIS</text></g>
+ <g id="igGeo"><rect class="iggp" x="${C[0] - 104}" y="116" width="208" height="38" rx="19"/>${AIC("map", C[0] + 80, 135, "var(--gold-hi)", 0.78)}<text x="${C[0] + 62}" y="141.500" text-anchor="start" font-size="18" font-weight="800" fill="var(--ink)">منصة جيومكانية</text></g>
  ${D.map((x, i) => {
    const a = (AN[i] * Math.PI) / 180,
      px = C[0] + Math.cos(a) * RX,
@@ -46,6 +61,12 @@ export default defineScene((deck) => {
         pg = $("#igPulse", sc),
         rg = $$(".igring", sc);
       pg.innerHTML = "";
+      deck.loop($(".iggf", sc), {
+        strokeDashoffset: -22,
+        duration: 0.9,
+        ease: "none",
+        repeat: -1,
+      });
       bs.forEach((p) => {
         const L = p.getTotalLength();
         p._L = L;
@@ -100,6 +121,26 @@ export default defineScene((deck) => {
             duration: 0.8,
           },
           1.2,
+        )
+        .from(
+          "#igGis",
+          {
+            opacity: 0,
+            y: 24,
+            duration: 0.7,
+            ease: "power3.out",
+          },
+          0.9,
+        )
+        .from(
+          "#igGeo",
+          {
+            opacity: 0,
+            y: -12,
+            duration: 0.5,
+            ease: "power2.out",
+          },
+          1.1,
         )
         .from(
           ns,

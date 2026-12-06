@@ -1154,3 +1154,14 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 /* v146 · closed loop is one drawing: its box keeps the drawing's proportions and sits centred, so the three feeds stay attached to their connectors on any screen; the button moves under the ring, clear of the text */
 .lp2{aspect-ratio:1354/540;max-width:100%;margin-inline:auto}
 .lp2 #goPav{left:calc(1010 / 1354 * 100% - 128px);bottom:8px}
+/* v147 · GIS base on the integrations slide */
+.iggb{fill:none;stroke:#e3c64a;stroke-opacity:.3;stroke-width:9;stroke-linecap:round}
+.iggf{fill:none;stroke:#f0d968;stroke-width:3;stroke-linecap:round;stroke-dasharray:5 6}
+.iggl{fill:#1d3a33;stroke:#cfe6de;stroke-opacity:.7;stroke-width:1.4;stroke-linejoin:round}
+.iggt{fill:#2a5247;stroke:#f0d968;stroke-width:2;stroke-linejoin:round}
+.iggr{fill:none;stroke:#f0d968;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iggn{fill:#16231f;stroke:#f0d968;stroke-width:1.5}
+:root[data-theme="light"] .iggl{fill:#dfe9e5;stroke:#4D7F71}
+:root[data-theme="light"] .iggt{fill:#cfe2db;stroke:#8a7410}
+:root[data-theme="light"] .iggr,:root[data-theme="light"] .iggf{stroke:#8a7410}
+.iggp{fill:#16231f;stroke:var(--gold-hi);stroke-width:1.6}:root[data-theme="light"] .iggp{fill:#fff;stroke:#8a7410}
