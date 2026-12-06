@@ -1244,3 +1244,10 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .v .vpv,.dsv .dpv{opacity:0;transform:scale(.3);transform-origin:50% 60%;transition:opacity .18s ease-in,transform .26s cubic-bezier(.5,0,.9,.4)}
 .v.vs:hover .vpv,.v.vs:focus-visible .vpv,.dsc:hover .dpv,.dsc:focus-visible .dpv{opacity:1;transform:none;transition:opacity .22s ease-out,transform .95s cubic-bezier(.3,1.7,.45,1);transition:opacity .22s ease-out,transform .95s linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
 @media (prefers-reduced-motion:reduce){.v .vpv,.dsv .dpv{transform:none;transition:opacity .2s}}
+
+/* v167 liquid-glass language switch */
+.sw.swg{position:relative;align-self:center;gap:0;padding:5px;border-radius:99px;background:rgba(var(--ink-rgb),.07);border:1px solid rgba(var(--ink-rgb),.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -10px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.sw.swg button{position:relative;z-index:1;border:0;background:none!important;padding:8px 26px;font-size:17px;font-weight:800;color:var(--mute);transition:color .3s}
+.sw.swg button[aria-pressed=true]{color:#1a1a12}
+.sw.swg .swt{position:absolute;top:5px;bottom:5px;left:0;width:60px;border-radius:99px;background:linear-gradient(180deg,#f3df7f,#d4b53a);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(120,96,0,.35),0 4px 12px -3px rgba(227,198,74,.6);will-change:transform,width}
+.uxshot .uxs{transition:none;transform:none;will-change:transform,opacity}
