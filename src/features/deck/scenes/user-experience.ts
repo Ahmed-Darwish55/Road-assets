@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, UX_I, hb, still } = deck;
+  const { $, $$, UX_I, hb, shotImg, shotNow, stage, still } = deck;
   const { uxPrinciples } = deck.data;
   /* 19 UX */
   return {
@@ -19,53 +19,77 @@ export default defineScene((deck) => {
  ]
    .map((b) => `<button data-k="${b[0]}" data-v="${b[1]}" aria-pressed="${!!b[3]}">${b[2]}</button>`)
    .join("")}</div>
- <div class="mini"><div class="f" id="mf" dir="rtl"><div class="hd"><span id="mT">الصورة التشغيلية</span><span>☰</span></div><div class="bd"><div class="kp">${[1, 2, 3].map((i) => `<div class="k"><span class="kl"></span><b></b></div>`).join("")}</div><div class="mp"></div></div></div></div></div></div>`,
+ <div class="uxshot" id="uxshot" tabindex="0" role="button" aria-label="تكبير الشاشة">${["ar", "en"].map((k) => `<div class="uxs${k == "ar" ? " on" : ""}" data-l="${k}">${shotImg(k)}</div>`).join("")}</div></div></div></div>`,
     on: (tl, sc) => {
-      const st = {
-          lang: "ar",
-          mode: "lt",
-          size: "d",
-        },
-        L = {
-          ar: ["الصورة التشغيلية", ["حوادث نشطة", "كاميرات متصلة", "مناطق عمل"]],
-          en: ["Operations picture", ["Active incidents", "Cameras online", "Work zones"]],
-        },
-        V = ["—", "—", "—"];
+      let lang = "ar",
+        box = null;
       const draw = () => {
-        const f = $("#mf");
-        f.dir = st.lang == "ar" ? "rtl" : "ltr";
-        f.classList.toggle("dk", st.mode == "dk");
-        f.classList.toggle("m", st.size == "m");
-        $("#mT").textContent = L[st.lang][0];
-        $$(".k", f).forEach((k, i) => {
-          $(".kl", k).textContent = L[st.lang][1][i];
-          $("b", k).textContent = V[i];
-        });
-        $$("#sw button").forEach((b) => b.setAttribute("aria-pressed", st[b.dataset.k] == b.dataset.v));
+        $$("#uxshot .uxs").forEach((u) => u.classList.toggle("on", u.dataset.l == lang));
+        $$("#sw button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v == lang));
+      };
+      const shut = () => {
+        if (!box) return;
+        const b = box;
+        box = null;
+        still
+          ? b.remove()
+          : gsap.to(b, {
+              opacity: 0,
+              duration: 0.25,
+              ease: "power2.in",
+              onComplete: () => b.remove(),
+            });
+      };
+      const open = () => {
+        box = document.createElement("div");
+        box.className = "shotbox";
+        box.innerHTML = `<img src="${shotNow(lang)}" alt="">`;
+        stage.appendChild(box);
+        box.addEventListener("click", shut);
+        still ||
+          gsap.fromTo(
+            box,
+            {
+              opacity: 0,
+            },
+            {
+              opacity: 1,
+              duration: 0.3,
+            },
+          );
+        still ||
+          gsap.fromTo(
+            box.firstChild,
+            {
+              scale: 0.72,
+            },
+            {
+              scale: 1,
+              duration: 0.55,
+              ease: "back.out(1.4)",
+            },
+          );
       };
       if (!sc.dataset.b) {
         sc.dataset.b = 1;
         $("#sw").addEventListener("click", (e) => {
           const b = e.target.closest("button");
           if (!b) return;
-          st[b.dataset.k] = b.dataset.v;
+          lang = b.dataset.v;
           draw();
-          still ||
-            gsap.fromTo(
-              "#mf .k",
-              {
-                x: st.lang == "ar" ? 20 : -20,
-                opacity: 0.3,
-              },
-              {
-                x: 0,
-                opacity: 1,
-                duration: 0.35,
-                stagger: 0.06,
-              },
-            );
+        });
+        $("#uxshot").addEventListener("click", open);
+        $("#uxshot").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+        deck.listen(document, "keydown", (e) => {
+          if (e.key === "Escape") shut();
         });
       }
+      lang = "ar";
       draw();
     },
   };

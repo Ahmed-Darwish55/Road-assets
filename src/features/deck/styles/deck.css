@@ -1165,3 +1165,10 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 :root[data-theme="light"] .iggt{fill:#cfe2db;stroke:#8a7410}
 :root[data-theme="light"] .iggr,:root[data-theme="light"] .iggf{stroke:#8a7410}
 .iggp{fill:#16231f;stroke:var(--gold-hi);stroke-width:1.6}:root[data-theme="light"] .iggp{fill:#fff;stroke:#8a7410}
+
+/* v151 UX slide: real platform screen, Arabic / English, follows the theme */
+.uxshot{flex:1;display:grid;place-items:center;min-height:0;cursor:zoom-in;outline:none}
+.uxshot .uxs{grid-area:1/1;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(227,198,74,.85),0 24px 50px -24px #000;opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.uxshot .uxs.on{opacity:1;transform:none}
+.uxshot .uxs img{width:100%;height:100%;object-fit:cover;display:block}
+.uxshot:focus-visible .uxs.on{box-shadow:0 0 0 3px #e3c64a}
