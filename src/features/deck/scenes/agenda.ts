@@ -147,41 +147,49 @@ export default defineScene((deck) => {
         $$(".agdot", dg).forEach((d) => {
           if (+d.dataset.i === deck.S.findIndex((x) => x.eyebrow === "خريطة العرض")) d.classList.add("now");
         });
-        dg.addEventListener("mouseover", (e) => {
-          const d = e.target.closest(".agdot");
-          if (!d) return;
-          const i = +d.dataset.i,
-            x = +d.getAttribute("cx"),
-            y = +d.getAttribute("cy");
-          tt.textContent = String(i + 1).padStart(2, "0") + " · " + deck.S[i].eyebrow;
-          const w = Math.max(90, tt.getComputedTextLength() + 30);
-          tr.setAttribute("width", w);
-          tr.setAttribute("x", x - w / 2);
-          tr.setAttribute("y", y - 50);
-          tt.setAttribute("x", x);
-          tt.setAttribute("y", y - 29.5);
-          gsap.killTweensOf(tip);
-          gsap.fromTo(
-            tip,
-            {
-              opacity: 0,
-              y: 8,
-            },
-            {
-              opacity: 1,
-              y: 0,
-              duration: still ? 0 : 0.25,
-              ease: "power2.out",
-            },
-          );
-        });
-        dg.addEventListener("mouseout", (e) => {
-          if (e.target.closest(".agdot"))
-            gsap.to(tip, {
-              opacity: 0,
-              duration: 0.18,
-            });
-        });
+        dg.addEventListener(
+          "mouseover",
+          (e) => {
+            const d = e.target.closest(".agdot");
+            if (!d) return;
+            const i = +d.dataset.i,
+              x = +d.getAttribute("cx"),
+              y = +d.getAttribute("cy");
+            tt.textContent = String(i + 1).padStart(2, "0") + " · " + deck.S[i].eyebrow;
+            const w = Math.max(90, tt.getComputedTextLength() + 30);
+            tr.setAttribute("width", w);
+            tr.setAttribute("x", x - w / 2);
+            tr.setAttribute("y", y - 50);
+            tt.setAttribute("x", x);
+            tt.setAttribute("y", y - 29.5);
+            gsap.killTweensOf(tip);
+            gsap.fromTo(
+              tip,
+              {
+                opacity: 0,
+                y: 8,
+              },
+              {
+                opacity: 1,
+                y: 0,
+                duration: still ? 0 : 0.25,
+                ease: "power2.out",
+              },
+            );
+          },
+          false,
+        );
+        dg.addEventListener(
+          "mouseout",
+          (e) => {
+            if (e.target.closest(".agdot"))
+              gsap.to(tip, {
+                opacity: 0,
+                duration: 0.18,
+              });
+          },
+          false,
+        );
       }
       $$(".agr", sc).forEach((r) =>
         gsap.set(r, {

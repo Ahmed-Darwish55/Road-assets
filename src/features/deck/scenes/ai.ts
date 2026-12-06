@@ -35,7 +35,7 @@ export default defineScene((deck) => {
         bar = $(".aibar u", sc);
       if (!g.dataset.b) {
         g.dataset.b = 1;
-        $("#aiCop", sc).addEventListener("click", () => deck.openApp("cop"));
+        $("#aiCop", sc).addEventListener("click", () => deck.openApp("cop"), false);
         const df = el("defs", {}, g),
           cp = el(
             "clipPath",

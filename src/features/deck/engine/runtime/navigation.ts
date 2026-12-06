@@ -48,6 +48,12 @@ export default function navigation(deck: DeckContext) {
   deck.busy = false;
   let tlNow = null;
   function leave() {
+    /* v176 · an enlarged picture never outlives its slide */ if (typeof deck.gz !== "undefined" && deck.gz) {
+      const g = deck.gz;
+      deck.gz = null;
+      gsap.killTweensOf([g.z, g.b]);
+      g.box.remove();
+    }
     if (tlNow) {
       tlNow.progress(1, true);
       tlNow.kill();
@@ -84,8 +90,11 @@ export default function navigation(deck: DeckContext) {
       if (pre) {
         const sub = gsap.timeline();
         if (sc._ac) sc._ac.abort();
-        sc._ac = new AbortController();
+        sc._ac =
+          new AbortController(); /* v176 · every binding guard is cleared with the listeners it protected, so a slide visited twice keeps working */
         delete sc.dataset.b;
+        delete sc.dataset.z;
+        delete sc.dataset.lb;
         BIND = {
           sc,
           signal: sc._ac.signal,

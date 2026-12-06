@@ -78,7 +78,7 @@ export default function content(deck: DeckContext) {
   deck.shotImg = shotImg;
   const shotNow = (k) => SHOTS[SK(k)[document.documentElement.dataset.theme === "light" ? 1 : 0]];
   /* v158 · every picture opens the same way, like liquid glass: it leaves the place it was pressed, springs to the middle and settles with a jelly wobble; a press sends it back to where it came from */
-  let gz = null;
+  deck.gz = null;
   function glassRect(z, from) {
     const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sc")) || 1,
       a = z.getBoundingClientRect(),
@@ -93,14 +93,15 @@ export default function content(deck: DeckContext) {
       : null;
   }
   function glassOpen(key, from) {
-    if (gz || !SHOTS[SK(key)[0]]) return;
+    if (deck.gz && !deck.gz.box.isConnected) deck.gz = null;
+    if (deck.gz || !SHOTS[SK(key)[0]]) return;
     const box = document.createElement("div");
     box.className = "shotbox";
     box.innerHTML = `<i class="shb"></i><div class="shz"><img src="${shotNow(key)}" alt=""><i class="shs"></i></div>`;
     stage.appendChild(box);
     const z = box.children[1],
       b = box.firstChild;
-    gz = {
+    deck.gz = {
       box,
       z,
       b,
@@ -204,9 +205,9 @@ export default function content(deck: DeckContext) {
       );
   }
   function glassShut() {
-    if (!gz) return;
-    const { box, z, b, from } = gz;
-    gz = null;
+    if (!deck.gz) return;
+    const { box, z, b, from } = deck.gz;
+    deck.gz = null;
     if (still) {
       box.remove();
       return;
