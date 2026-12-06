@@ -29,8 +29,7 @@ export default defineScene((deck) => {
       const g = $("#loopB", sc),
         cx = 1010,
         cy = 272,
-        R = 178,
-        FY = [118, 292, 424];
+        R = 178;
       if (!g.dataset.b) {
         g.dataset.b = 1;
         $("#goPav").addEventListener("click", () => deck.openApp("pavement"), false);
@@ -134,8 +133,8 @@ export default defineScene((deck) => {
           );
           t.textContent = n;
           if (left) {
-            /* v168 · each side note sits on the same line as its station, and one straight lead joins them: a dot at the note, a small ring at the station */ const tw =
-                t.getComputedTextLength() || n.length * 11,
+            /* v168 · each side note sits on the same line as its station, and one straight lead joins them: a dot at the note, a small ring at the station */
+            const tw = t.getComputedTextLength() || n.length * 11,
               x0 = x - 46 - tw - 16,
               yy = y + 8 + low,
               xe = 626,

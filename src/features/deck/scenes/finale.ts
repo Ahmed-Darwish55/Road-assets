@@ -3,13 +3,13 @@ import gsap from "gsap";
 import { defineScene } from "../engine/defineScene";
 
 /**
- * Scene «finale»
- * Reads from the project JSON: chapters
+ * Scene «finale» — منصة واحدة. يعتمد عليها الجميع.
+ * Reads from the project JSON: chapters, finaleLink ({ label, href } — the «مدار بلس» link under the closing words)
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, el, ic, still } = deck;
-  const { chapters } = deck.data;
+  const { chapters, finaleLink } = deck.data;
   /* 27 close */
   /* finale · v95: the eight stations of the journey rise from the road and take their places on one orbit; the mark closes around them and the road carries on. Same words as before */
   function finale2(tl, sc) {
@@ -133,40 +133,15 @@ export default defineScene((deck) => {
         },
         g,
       );
-      /* the road that carries on, out of the mark and off the screen */
-      const RD = `M${C[0] - 62} ${C[1] + 172}C${C[0] - 250} ${C[1] + 318} 540 770 -40 736`;
-      el(
-        "path",
-        {
-          class: "f2re",
-          d: RD,
-        },
-        g,
-      );
-      el(
-        "path",
-        {
-          class: "f2rc",
-          d: RD,
-        },
-        g,
-      );
-      el(
-        "path",
-        {
-          class: "f2rl",
-          id: "f2rl",
-          d: RD,
-        },
-        g,
-      );
+      /* v182 · a plain wrapper around the mark: GSAP scales it about the mark's centre without touching the mark's own transform */
+      const mw = el("g", { id: "f2mkw" }, g);
       const m = el(
         "g",
         {
           id: "f2mk",
           transform: `translate(${C[0] - 120 * K} ${C[1] - 120 * K}) scale(${K})`,
         },
-        g,
+        mw,
       );
       const rw = el(
           "g",
@@ -252,7 +227,8 @@ export default defineScene((deck) => {
           pathLength: 1,
         },
         m,
-      ); /* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */
+      );
+      /* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */
       const run = el(
         "g",
         {
@@ -261,7 +237,7 @@ export default defineScene((deck) => {
         m,
       );
       [0, 180].forEach((a) => {
-        const q = el(
+        const qr = el(
           "g",
           {
             transform: `rotate(${a} 120 120)`,
@@ -274,7 +250,7 @@ export default defineScene((deck) => {
             d: "M120 20A100 100 0 0 1 151 25",
             class: "inrn",
           },
-          q,
+          qr,
         );
       });
       el(
@@ -286,45 +262,6 @@ export default defineScene((deck) => {
         },
         m,
       );
-      const rd = el(
-        "g",
-        {
-          "clip-path": "url(#f2clip)",
-        },
-        m,
-      );
-      el(
-        "path",
-        {
-          class: "f2mr",
-          d: "M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z",
-        },
-        rd,
-      );
-      el(
-        "path",
-        {
-          class: "inedge",
-          d: "M60 196C78 150 130 130 138 70",
-        },
-        rd,
-      );
-      el(
-        "path",
-        {
-          class: "inedge",
-          d: "M150 70C150 128 122 154 166 196",
-        },
-        rd,
-      );
-      el(
-        "path",
-        {
-          id: "f2lane",
-          d: "M112 196C106 156 134 134 144 74",
-        },
-        rd,
-      );
       const pin = el(
         "g",
         {
@@ -335,19 +272,39 @@ export default defineScene((deck) => {
       el(
         "path",
         {
-          d: "M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z",
+          d: "M112 66C104 57 100 51 100 45A12 12 0 0 1 124 45C124 51 120 57 112 66Z",
         },
         pin,
       );
       el(
         "circle",
         {
-          cx: 144,
+          cx: 112,
           cy: 45,
           r: 4.6,
         },
         pin,
       );
+      /* v186 · one road. The mark's own road (wide at the top, narrowing and leaning left) and the road that runs on out of the mark
+         and off the screen are one piece: same asphalt, same gold edges, one lane line. It sits over the mark and under the stations,
+         and a mask along its centre line reveals all of it in one stroke of the pen, from the top of the mark to the edge of the screen */
+      const A = (x, y) => `${(C[0] + (x - 120) * K).toFixed(1)} ${(C[1] + (y - 120) * K).toFixed(1)}`;
+      const RD = `M${A(93.1, 195.4)}L${A(90, 200)}C${A(56, 250)} 540 770 -40 736`;
+      const rm = el("mask", { id: "f2rm", maskUnits: "userSpaceOnUse", x: -200, y: 0, width: 1900, height: 900 }, df);
+      el(
+        "path",
+        { id: "f2rmp", d: `M${A(112, 70)}C${A(106, 114)} ${A(120, 158)} ${A(90, 200)}C${A(56, 250)} 540 770 -40 736`, fill: "none", stroke: "#fff", "stroke-width": 210 },
+        rm,
+      );
+      const road = el("g", { id: "f2rg", mask: "url(#f2rm)" }, g);
+      el("path", { class: "f2re", d: RD }, road);
+      el("path", { class: "f2rc", d: RD }, road);
+      const rd = el("g", { transform: `translate(${C[0] - 120 * K} ${C[1] - 120 * K}) scale(${K})` }, road);
+      el("path", { class: "f2mr", d: "M60 70C84 120 108 150 80.3 193.1L99.7 206.9C130 160 132 112 166 70Z" }, rd);
+      el("path", { class: "inedge", d: "M60 70C84 120 108 150 80.3 193.1" }, rd);
+      el("path", { class: "inedge", d: "M166 70C132 112 130 160 99.7 206.9" }, rd);
+      el("path", { id: "f2lane", d: "M112 70C106 114 120 158 90 200" }, rd);
+      el("path", { class: "f2rl", id: "f2rl", d: `M${A(90, 200)}C${A(56, 250)} 540 770 -40 736` }, road);
       /* the eight stations, as numbered nodes */
       chapters.forEach((n, i) => {
         const [x, y] = NP(i),
@@ -399,8 +356,10 @@ export default defineScene((deck) => {
         l.textContent = n;
       });
     }
+    if (!$(".f2rip", g)) [0, 1].forEach(() => el("circle", { class: "f2rip", cx: C[0], cy: C[1], r: 100 * K + 8 }, g));
     const ns = q(".f2nb"),
-      ls = q(".f2nl");
+      ls = q(".f2nl"),
+      ML = Math.ceil($("#f2rmp", sc).getTotalLength()) + 4;
     tl.from(
       "#f2glo",
       {
@@ -462,24 +421,9 @@ export default defineScene((deck) => {
         },
         2.3,
       )
-      .fromTo(
-        "#f2clipr",
-        {
-          attr: {
-            y: 200,
-            height: 0,
-          },
-        },
-        {
-          attr: {
-            y: 60,
-            height: 150,
-          },
-          duration: 0.9,
-          ease: "power2.out",
-        },
-        2.5,
-      )
+      /* v186 · one stroke of the pen: the road is drawn from the top of the mark, down through its narrow end and on out across the screen */
+      .fromTo("#f2rmp", { strokeDasharray: ML, strokeDashoffset: ML }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut" }, 2.6)
+      .set("#f2rmp", { clearProps: "strokeDasharray,strokeDashoffset" })
       .from(
         "#f2pin",
         {
@@ -523,35 +467,6 @@ export default defineScene((deck) => {
         },
         3.6,
       )
-      /* and the road goes on */ .from(
-        q(".f2re,.f2rc"),
-        {
-          strokeDashoffset: (i) => 0,
-          opacity: 0,
-          duration: 0.8,
-        },
-        4,
-      )
-      .fromTo(
-        q(".f2re,.f2rc"),
-        {
-          clipPath: "inset(0 0 0 100%)",
-        },
-        {
-          clipPath: "inset(0 0 0 0%)",
-          duration: 1.6,
-          ease: "power2.inOut",
-        },
-        4,
-      )
-      .from(
-        "#f2rl",
-        {
-          opacity: 0,
-          duration: 0.6,
-        },
-        5.2,
-      )
       .from(
         "#fGo",
         {
@@ -563,15 +478,66 @@ export default defineScene((deck) => {
         4.6,
       )
       .from(
-        "#fLink",
+        "#fHint",
         {
-          y: 12,
+          y: 10,
           opacity: 0,
           duration: 0.5,
           ease: "power2.out",
         },
-        5,
+        5.2,
       );
+    /* v182 · the mark is the way in: it wakes under the pointer, and a press drives into the road before the platform opens */
+    const en = $("#fEnter", sc);
+    if (en && !en.dataset.b) {
+      en.dataset.b = 1;
+      const mk = $("#f2mkw", sc),
+        O = `${C[0]} ${C[1]}`,
+        lanes = () => deck.loops.filter((l) => l.targets && [$("#f2lane", sc), $("#f2rl", sc)].includes(l.targets()[0]));
+      let hov = null,
+        going = false;
+      const wake = (on) => {
+        if (still) return;
+        if (hov) hov.kill();
+        lanes().forEach((ln) => gsap.to(ln, { timeScale: on ? 3.2 : 1, duration: 0.6, ease: "power2.out" }));
+        hov = gsap
+          .timeline()
+          .to(mk, { scale: on ? 1.05 : 1, svgOrigin: O, duration: 0.7, ease: on ? "back.out(1.8)" : "power3.out" }, 0)
+          .to("#f2pin", { scale: on ? 1.18 : 1, svgOrigin: "112 66", duration: 0.6, ease: on ? "back.out(2.4)" : "power3.out" }, 0)
+          .to("#f2glo", { opacity: on ? 1 : 0.7, scale: on ? 1.08 : 1, transformOrigin: "50% 50%", duration: 0.8, ease: "power2.out" }, 0)
+          .to("#fGo", { scale: on ? 1.06 : 1, duration: 0.6, ease: on ? "back.out(2)" : "power3.out" }, 0);
+        if (on) hov.fromTo(ns, { scale: 1 }, { scale: 1.22, transformOrigin: "50% 50%", duration: 0.16, ease: "power2.out", stagger: 0.07, yoyo: true, repeat: 1 }, 0.05);
+      };
+      const go = $("#fGo", sc);
+      [en, go].forEach((t) => {
+        t.addEventListener("pointerenter", () => wake(true));
+        t.addEventListener("pointerleave", () => wake(false));
+        t.addEventListener("focus", () => wake(true));
+        t.addEventListener("blur", () => wake(false));
+      });
+      go.addEventListener("click", (e) => en.dispatchEvent(new MouseEvent("click", { bubbles: false, cancelable: true })) || e.preventDefault());
+      en.addEventListener("click", (e) => {
+        if (still || going) return;
+        e.preventDefault();
+        going = true;
+        const open = () => window.open(en.href, "_blank", "noopener");
+        /* the camera drives into the road: the mark grows past the frame and softens, the words slip aside; then it eases back for when the viewer returns */
+        gsap
+          .timeline({
+            onComplete: () => {
+              going = false;
+            },
+          })
+          .to(mk, { scale: 3.4, svgOrigin: `${C[0]} ${C[1] + 20}`, duration: 0.9, ease: "power3.in" }, 0)
+          .to("#fin", { filter: "blur(10px)", duration: 0.9, ease: "power2.in" }, 0)
+          .to(".f2n", { opacity: 0, duration: 0.4 }, 0.1)
+          .to(".finale.f2, #fGo, #fHint", { opacity: 0, duration: 0.45, ease: "power2.in" }, 0.15)
+          .add(open, 0.8)
+          .to(mk, { scale: 1, svgOrigin: `${C[0]} ${C[1] + 20}`, duration: 1.1, ease: "power3.out" }, 1.4)
+          .to("#fin", { filter: "blur(0px)", duration: 0.8, ease: "power2.out", clearProps: "filter" }, 1.4)
+          .to(".f2n, .finale.f2, #fGo, #fHint", { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.7);
+      });
+    }
     deck.loop("#f2orb", {
       rotation: 360,
       svgOrigin: "120 120",
@@ -604,8 +570,8 @@ export default defineScene((deck) => {
       repeat: -1,
     });
     deck.loop("#f2rl", {
-      strokeDashoffset: 76,
-      duration: 1.5,
+      strokeDashoffset: -72,
+      duration: 1.6,
       ease: "none",
       repeat: -1,
     });
@@ -643,6 +609,15 @@ export default defineScene((deck) => {
       repeat: -1,
       ease: "sine.inOut",
     });
+    /* v182 · «you can press this»: once the mark has settled, a ring ripples out of it every few seconds and the pin bobs, like a map pin waiting to be tapped */
+    if (!still) {
+      q(".f2rip").forEach((r, i) =>
+        deck.loops.push(
+          gsap.fromTo(r, { scale: 0.98, opacity: 0.75, transformOrigin: "50% 50%" }, { scale: 1.32, opacity: 0, duration: 2.6, ease: "power2.out", repeat: -1, repeatDelay: 0.6, delay: 6.5 + i * 1.6 }),
+        ),
+      );
+      deck.loop("#f2pin", { y: -6, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 6 });
+    }
   }
   function finale(tl, sc) {
     const g = $("#fin", sc),
@@ -861,6 +836,6 @@ export default defineScene((deck) => {
   }
   return {
     on: finale2,
-    raw: `<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" >${ic("link")}مدار بلس</a></div>`,
+    raw: `<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p>${finaleLink ? `<a class="fgo" id="fGo" href="${finaleLink.href}" target="_blank" rel="noopener">والطريق مستمر${ic("link")}</a><small class="fhint" id="fHint">${finaleLink.enter || "اضغط الزر أو الشعار للدخول إلى"} ${finaleLink.label}</small>` : `<span class="fgo" id="fGo">والطريق مستمر</span>`}</div>${finaleLink ? `<a class="fenter" id="fEnter" href="${finaleLink.href}" target="_blank" rel="noopener" aria-label="${finaleLink.enter || "الدخول إلى"} ${finaleLink.label}"><i class="fdisc"></i></a>` : ""}`,
   };
 });

@@ -1,7 +1,9 @@
 import gsap from "gsap";
 import content from "./core/content";
 import dom from "./core/dom";
+import gis from "./core/gis";
 import icons from "./core/icons";
+import shots from "./core/shots";
 import apps from "./runtime/apps";
 import boot from "./runtime/boot";
 import counter from "./runtime/counter";
@@ -14,7 +16,7 @@ import theme from "./runtime/theme";
 import type { DeckContext, DeckDefinition, DeckInstance } from "./types";
 
 /** Run before the scenes: helpers, icons, shared maps. */
-const CORE = [dom, icons, content];
+const CORE = [dom, icons, content, shots, gis];
 /** Run after the slides are known. Order matters: each module may use what the ones before it published. */
 const RUNTIME = [mount, island, navigation, theme, permit, apps, counter, rail, boot];
 
@@ -71,6 +73,7 @@ export function createDeck(host: HTMLElement, definition: DeckDefinition): DeckI
 
   return {
     count: deck.S.length,
+    get overlayOpen() { return !!(deck.live || deck.modal || host.querySelector(".shotbox")); },
     go: (index) => deck.go(index),
     next: () => deck.go(deck.cur + 1),
     prev: () => deck.go(deck.cur - 1),

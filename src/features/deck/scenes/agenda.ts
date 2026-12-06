@@ -4,24 +4,26 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «agenda» — ثماني محطات لهدف واحد
- * Reads from the project JSON: agenda
+ * Reads from the project JSON: agenda · chapters (names a dot whose slide is bare, so carries no eyebrow)
+ * Publishes on the deck context (read by engine/runtime/navigation.ts for the between-chapters zoom):
+ *   deck.AGW — the stations road's width in design units · deck.AGP — the stations' centres · deck.AGD — the road path
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, AIC, el, still } = deck;
   const { agenda } = deck.data;
   /* v126 · the stations road is as wide as the slide (1354 on a 16:9 screen, more on a wider one) */
-  const AGW = deck.stageW - 246;
-  deck.AGW = AGW;
-  const AGS = (AGW - 248) / 7;
+  const AGW = deck.stageW - 246,
+    AGS = (AGW - 248) / 7;
   const AGP = agenda.map((_, i) => [AGW - 92 - i * AGS, i % 2 ? 326 : 234]);
-  deck.AGP = AGP;
   const AGD =
     `M${AGW} 280C${AGW - 34} 280 ${AGW - 38} 234 ${AGW - 92} 234` +
     AGP.slice(1)
       .map((q) => `S${q[0] + AGS / 2} ${q[1]} ${q[0]} ${q[1]}`)
       .join("") +
     "S30 280 0 280";
+  deck.AGW = AGW;
+  deck.AGP = AGP;
   deck.AGD = AGD;
   return {
     html: `<svg id="agd" viewBox="0 0 ${AGW} 552" style="width:100%;height:100%;overflow:visible">
@@ -58,7 +60,8 @@ export default defineScene((deck) => {
         g.dataset.d = 1;
         const dg = el("g", {
           id: "agDots",
-        }); /* v169 · the dots sit above the stations' wide click areas, so a press on a dot always opens that dot's slide */
+        });
+        /* v169 · the dots sit above the stations' wide click areas, so a press on a dot always opens that dot's slide */
         g.insertBefore(dg, $("#agCar", g));
         const tx = (x) => {
             let lo = 0,
@@ -144,8 +147,9 @@ export default defineScene((deck) => {
             },
             tip,
           );
+        const self = deck.S.findIndex((x) => x.scene === "agenda");
         $$(".agdot", dg).forEach((d) => {
-          if (+d.dataset.i === deck.S.findIndex((x) => x.eyebrow === "خريطة العرض")) d.classList.add("now");
+          if (+d.dataset.i === self) d.classList.add("now");
         });
         dg.addEventListener(
           "mouseover",
@@ -155,7 +159,9 @@ export default defineScene((deck) => {
             const i = +d.dataset.i,
               x = +d.getAttribute("cx"),
               y = +d.getAttribute("cy");
-            tt.textContent = String(i + 1).padStart(2, "0") + " · " + deck.S[i].eyebrow;
+            /* a bare slide (the opening and the closing) carries no eyebrow: it is named by its chapter, as the rail and the header already do */
+            tt.textContent =
+              String(i + 1).padStart(2, "0") + " · " + (deck.S[i].eyebrow || deck.data.chapters[deck.S[i].ch]);
             const w = Math.max(90, tt.getComputedTextLength() + 30);
             tr.setAttribute("width", w);
             tr.setAttribute("x", x - w / 2);

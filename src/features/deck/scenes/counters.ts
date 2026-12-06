@@ -4,12 +4,11 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «counters» — رحلة القراءة: من الطريق إلى المركز مباشرة
- * Reads from the project JSON: —
+ * Reads from the project JSON: — (the illustration's own labels live in this file)
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, AIC, still } = deck;
-  deck.win = 0;
   /* 7 counters journey */
   const CJ = {
     lab: (x, y, t, u, c) =>

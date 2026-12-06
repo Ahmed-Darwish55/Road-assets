@@ -8,9 +8,11 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, MAPD, el, ic, still } = deck;
+  const { $, $$, el, ic, still } = deck;
   const { roads: ROADS } = deck.data;
   /* 2 network */
+  const MAPD = deck.assets.map;
+  deck.MAPD = MAPD;
   const smooth = (pts) => {
     if (pts.length < 3) return "M" + pts.map((p) => p.join(" ")).join("L");
     let d = "M" + pts[0].join(" ");

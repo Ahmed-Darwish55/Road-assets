@@ -4,11 +4,12 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «architecture» — من الحسّاس على الطريق… إلى شاشة متخذ القرار
- * Reads from the project JSON: —
+ * Reads from the project JSON: — (every label here is part of the drawing)
+ * Uses the shared helpers gisIn/gisTx (engine/core/gis) for the platform node's glyph.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, AIC, gisIn, gisTx, still } = deck;
+  const { $, $$, AIC, still, gisIn, gisTx } = deck;
   /* 22 architecture */
   return {
     html: `<svg id="arch" viewBox="0 18 1354 482" style="width:100%;height:100%;display:block">

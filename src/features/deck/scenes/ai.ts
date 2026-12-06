@@ -5,11 +5,14 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «ai» — ليس محادثة… بل ذكاء تشغيلي
  * Reads from the project JSON: aiQuestion, roads
+ * The launch button opens the «cop» app through deck.openApp (engine/runtime/apps).
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, MAPD, el, hb, ic, smooth, still } = deck;
   const { aiQuestion, roads: ROADS } = deck.data;
+  /* the question typewriter's interval id — kept on the deck context, never at module scope */
+  deck.typer = undefined;
   /* 25 AI */
   return {
     html: `<div class="ai"><div><div class="vs"><div class="card pop">${hb("chat", "محادثة عادية")}<p>تسأل، فتحصل على نص.</p></div><div class="card op pop">${hb("spark", "ذكاء تشغيلي")}<p>يفهم السؤال، يصل إلى بيانات المركز، يحلّل مكانيًا، ويعرض النتيجة على الخريطة مع تقرير.</p></div></div>

@@ -4,13 +4,18 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «personas» — المنصة نفسها… بعين كل مستخدم
- * Reads from the project JSON: personaViews, personas
+ * Reads from the project JSON: personas, personaViews, personaShots
+ * Each tile keeps its drawing; where `personaShots` names a real screen (assets/shots/<key>.jpg)
+ * hovering shows the screen over the drawing and a click enlarges it with the shared viewer.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, PSHOT, glassOpen, glassShut, ic, ill, shotImg, still } = deck;
-  const { personaViews, personas } = deck.data;
-  /* v172 · slide «المنصة بالعربية والإنجليزية» removed at Ahmed's request; the two screens stay on the user-experience slide */
+  const { $, $$, ic, ill, shotImg, glassOpen, glassShut, still } = deck;
+  const { personaViews, personas, personaShots } = deck.data;
+  /* Esc closes the enlarged screen. Bound once per deck (the engine clears the per-visit guard), and dropped on destroy. */
+  deck.listen(document, "keydown", (e) => {
+    if (e.key === "Escape") glassShut();
+  });
   /* 11 personas */
   return {
     html: `<div class="ptabs" role="tablist">${personas.map((p, i) => `<button class="ptab pop" role="tab" data-i="${i}" aria-selected="${i == 0}">${ic(p[1])}${p[0]}</button>`).join("")}</div><div class="screen" id="pscreen"></div>`,
@@ -20,10 +25,8 @@ export default defineScene((deck) => {
         $("#pscreen").innerHTML = personas[i][2]
           .map((v) => {
             const m = personaViews[v] || ["screen", "dash"];
-            const k =
-              PSHOT[
-                v
-              ]; /* the drawn tile as before; where the design file has the real screen, hovering shows it over the drawing and a click enlarges it */
+            const k = personaShots[v];
+            /* the drawn tile as before; where the design file has the real screen, hovering shows it over the drawing and a click enlarges it */
             return `<div class="v${k ? " vs" : ""}"${k ? ` data-k="${k}" tabindex="0" role="button"` : ""}><div class="vh"><span class="vi">${ic(m[0], "currentColor", 1.7)}</span>${ill(m[1])}</div><span class="vt">${v}</span>${k ? `<span class="vpv">${shotImg(k, "vimg")}</span>` : ""}</div>`;
           })
           .join("");
@@ -45,7 +48,6 @@ export default defineScene((deck) => {
           if (t) show(+t.dataset.i);
         });
         /* a click on a tile enlarges its screen; a click on the enlarged screen, or Esc, puts it back */
-        const shut = glassShut;
         const open = (k, t) => glassOpen(k, t);
         $("#pscreen").addEventListener("click", (e) => {
           const t = e.target.closest(".vs");
@@ -57,9 +59,6 @@ export default defineScene((deck) => {
             e.preventDefault();
             open(t.dataset.k, t);
           }
-        });
-        deck.listen(document, "keydown", (e) => {
-          if (e.key === "Escape") shut();
         });
       }
       show(0, false);

@@ -127,8 +127,10 @@ export default function icons(deck: DeckContext) {
     `<g transform="translate(${x - 12 * z} ${y - 12 * z}) scale(${z})" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</g>`;
   deck.AIC = AIC;
   const sign = `<svg viewBox="0 0 66 60"><path d="M33 4L62 55H4z" fill="#f3f1e8" stroke="#A8483D" stroke-width="6" stroke-linejoin="round"/><path d="M33 22v16M33 45v1" stroke="#1b2522" stroke-width="5" stroke-linecap="round"/></svg>`;
+  deck.sign = sign;
   const signK = (k) =>
     `<svg viewBox="0 0 66 60" aria-hidden="true"><path d="M33 4L62 55H4z" fill="#f3f1e8" stroke="#A8483D" stroke-width="6" stroke-linejoin="round"/><g transform="translate(21.6 26.3) scale(.95)" fill="none" stroke="#1b2522" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${I[k]}</g></svg>`;
+  deck.signK = signK;
   const hb = (k, t) => `<b class="hb">${ic(k)}<span>${t}</span></b>`;
   deck.hb = hb;
   const chipI = (k, t, cls = "") => `<span class="chip ${cls}"><span class="ci">${ic(k)}</span>${t}</span>`;

@@ -6,7 +6,9 @@ import type { DeckContext } from "../types";
  * Slide lifecycle: enter / leave timelines, counter, station zoom between chapters, keyboard.
  */
 export default function navigation(deck: DeckContext) {
-  const { $, $$, AGD, AGP, AGW, AIC, N, X, roadEl, still, world } = deck;
+  const { $, $$, AGD, AGP, AIC, N, X, roadEl, still, world } = deck;
+  /* the agenda scene draws the station road and publishes the width it used; 1354 is that width on a 16:9 screen */
+  const AGW = deck.AGW || 1354;
   const { agenda, chapters } = deck.data;
   deck.loop = loop;
   deck.enter = enter;
@@ -48,12 +50,8 @@ export default function navigation(deck: DeckContext) {
   deck.busy = false;
   let tlNow = null;
   function leave() {
-    /* v176 · an enlarged picture never outlives its slide */ if (typeof deck.gz !== "undefined" && deck.gz) {
-      const g = deck.gz;
-      deck.gz = null;
-      gsap.killTweensOf([g.z, g.b]);
-      g.box.remove();
-    }
+    /* v176 · an enlarged picture never outlives its slide */
+    deck.glassKill();
     if (tlNow) {
       tlNow.progress(1, true);
       tlNow.kill();
@@ -90,8 +88,8 @@ export default function navigation(deck: DeckContext) {
       if (pre) {
         const sub = gsap.timeline();
         if (sc._ac) sc._ac.abort();
-        sc._ac =
-          new AbortController(); /* v176 · every binding guard is cleared with the listeners it protected, so a slide visited twice keeps working */
+        sc._ac = new AbortController();
+        /* v176 · every binding guard is cleared with the listeners it protected, so a slide visited twice keeps working */
         delete sc.dataset.b;
         delete sc.dataset.z;
         delete sc.dataset.lb;
@@ -281,6 +279,7 @@ export default function navigation(deck: DeckContext) {
   function zmBuild() {
     zm = document.createElement("div");
     zm.id = "zmap";
+    /* v126 · the station map is as wide as the agenda slide drew it (AGW), not a fixed 1354 */
     zm.innerHTML = `<svg viewBox="0 0 ${AGW} 552"><path d="${AGD}" fill="none" stroke="#B99C16" stroke-width="54"/><path id="zmP" d="${AGD}" fill="none" stroke="#1b2522" stroke-width="47"/><path d="${AGD}" fill="none" stroke="#f3f1e8" stroke-opacity=".65" stroke-width="3" stroke-dasharray="22 18"/>
   ${agenda
     .map((x, i) => {

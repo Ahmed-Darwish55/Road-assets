@@ -4,12 +4,13 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «expansion» — التوسّع في المنصة… تكامل مع الأنظمة المرتبطة بالهيئة
- * Reads from the project JSON: expansion
+ * Reads from the project JSON: expansion, expansionCaption
+ * Uses the shared helpers gisIn/gisTx (engine/core/gis) for the junction node's glyph.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, I, gisIn, gisTx, still } = deck;
-  const { expansion } = deck.data;
+  const { expansion, expansionCaption = "" } = deck.data;
   const EXY = [78, 204, 336, 462];
   const EXD = (i) => {
     const r = i < 4,
@@ -35,7 +36,7 @@ export default defineScene((deck) => {
    .join("")}
  <!-- the junction -->
  <g id="exHub"><circle cx="677" cy="270" r="96" fill="#1d2623" stroke="#B99C16" stroke-width="4"/><circle id="exRing" cx="677" cy="270" r="80" fill="none" stroke="#f3f1e8" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="14 12"/><circle cx="677" cy="270" r="62" fill="#4D7F71" stroke="#e3c64a" stroke-width="3.5"/>${gisIn(677, 270, 60, "contour")}${gisTx(677, 270, 60)}</g>
- <g class="excap"><rect x="487" y="478" width="380" height="44" rx="22" fill="var(--cb)" stroke="var(--gold-hi)" stroke-width="1.6"/><text x="677" y="507" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">رفع قدرات المنصة وفق احتياجات الهيئة</text></g>
+ <g class="excap"><rect x="487" y="478" width="380" height="44" rx="22" fill="var(--cb)" stroke="var(--gold-hi)" stroke-width="1.6"/><text x="677" y="507" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">${expansionCaption}</text></g>
  <!-- destinations: one road sign per system -->
  ${expansion
    .map((e, i) => {

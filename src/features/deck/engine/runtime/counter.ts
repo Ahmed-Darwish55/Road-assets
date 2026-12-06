@@ -61,7 +61,8 @@ export default function counter(deck: DeckContext) {
       flip($("#cpS"), f2(pick + 1));
       flip($("#cpT"), secs ? String(secs) : "يدوي");
     };
-    /* v171 · the stage is stageW wide (not 1600) since the fluid layout: measure in its real units so the drop leaves the counter's own centre on every screen */
+    /* v171 · the stage is stageW wide (not 1600) since the fluid layout: measure in its real units so the drop
+       leaves the counter's own centre on every screen */
     const box = () => {
       const s = stage.getBoundingClientRect(),
         k = deck.stageW / s.width,
@@ -142,192 +143,35 @@ export default function counter(deck: DeckContext) {
         return;
       }
       /* v180 · the counter itself becomes the panel, as Safari's menu grows out of its button: a blurred glass pill that stretches down first and widens a moment later, overshoots and settles sharp; closing gathers it back into a tall pill that is drawn into the counter */
-      gsap.set(G, {
-        opacity: 0,
-      });
+      gsap.set(G, { opacity: 0 });
       const cy = b.y + DY;
       if (o) {
         pick = deck.cur;
         show();
-        gsap.set(P, {
-          display: "block",
-          opacity: 1,
-          xPercent: -50,
-          yPercent: -50,
-          x: b.x,
-          y: b.y,
-          width: b.w,
-          height: b.h,
-          borderRadius: b.h / 2,
-          scaleX: 1,
-          scaleY: 1,
-          filter: "blur(7px)",
-        });
-        gsap.set(P.children, {
-          opacity: 0,
-          filter: "blur(6px)",
-        });
+        gsap.set(P, { display: "block", opacity: 1, xPercent: -50, yPercent: -50, x: b.x, y: b.y, width: b.w, height: b.h, borderRadius: b.h / 2, scaleX: 1, scaleY: 1, filter: "blur(7px)" });
+        gsap.set(P.children, { opacity: 0, filter: "blur(6px)" });
         tl = gsap
           .timeline()
-          .to(
-            cnt,
-            {
-              scaleX: 1.06,
-              scaleY: 0.92,
-              duration: 0.12,
-              ease: "power2.out",
-            },
-            0,
-          )
-          .to(
-            cnt,
-            {
-              scaleX: 1,
-              scaleY: 1,
-              duration: 0.55,
-              ease: "elastic.out(1.1,.4)",
-            },
-            0.12,
-          )
-          .to(
-            P,
-            {
-              y: cy,
-              duration: 0.5,
-              ease: "elastic.out(1,.78)",
-            },
-            0,
-          )
-          .to(
-            P,
-            {
-              height: PH,
-              duration: 0.58,
-              ease: "elastic.out(1.05,.62)",
-            },
-            0,
-          )
-          .to(
-            P,
-            {
-              width: PW,
-              duration: 0.62,
-              ease: "elastic.out(1.05,.6)",
-            },
-            0.07,
-          )
-          .to(
-            P,
-            {
-              borderRadius: 26,
-              duration: 0.35,
-              ease: "power2.out",
-            },
-            0.05,
-          )
-          .to(
-            P,
-            {
-              filter: "blur(0px)",
-              duration: 0.26,
-              ease: "power2.out",
-            },
-            0.12,
-          )
-          .to(
-            P.children,
-            {
-              opacity: 1,
-              filter: "blur(0px)",
-              duration: 0.28,
-              stagger: 0.04,
-              ease: "power2.out",
-            },
-            0.16,
-          )
-          .set(P, {
-            clearProps: "filter",
-          });
+          .to(cnt, { scaleX: 1.06, scaleY: 0.92, duration: 0.12, ease: "power2.out" }, 0)
+          .to(cnt, { scaleX: 1, scaleY: 1, duration: 0.55, ease: "elastic.out(1.1,.4)" }, 0.12)
+          .to(P, { y: cy, duration: 0.5, ease: "elastic.out(1,.78)" }, 0)
+          .to(P, { height: PH, duration: 0.58, ease: "elastic.out(1.05,.62)" }, 0)
+          .to(P, { width: PW, duration: 0.62, ease: "elastic.out(1.05,.6)" }, 0.07)
+          .to(P, { borderRadius: 26, duration: 0.35, ease: "power2.out" }, 0.05)
+          .to(P, { filter: "blur(0px)", duration: 0.26, ease: "power2.out" }, 0.12)
+          .to(P.children, { opacity: 1, filter: "blur(0px)", duration: 0.28, stagger: 0.04, ease: "power2.out" }, 0.16)
+          .set(P, { clearProps: "filter" });
       } else {
         tl = gsap
           .timeline()
-          .to(
-            P.children,
-            {
-              opacity: 0,
-              filter: "blur(6px)",
-              duration: 0.14,
-              ease: "power1.in",
-            },
-            0,
-          )
-          .to(
-            P,
-            {
-              filter: "blur(6px)",
-              duration: 0.18,
-            },
-            0.04,
-          )
-          .to(
-            P,
-            {
-              width: b.w * 0.72,
-              borderRadius: b.h / 2,
-              duration: 0.2,
-              ease: "power2.in",
-            },
-            0.04,
-          )
-          .to(
-            P,
-            {
-              height: b.h,
-              y: b.y,
-              duration: 0.26,
-              ease: "power3.in",
-            },
-            0.1,
-          )
-          .to(
-            P,
-            {
-              width: b.w,
-              duration: 0.12,
-              ease: "power1.out",
-            },
-            0.26,
-          )
-          .to(
-            P,
-            {
-              opacity: 0,
-              duration: 0.08,
-            },
-            0.32,
-          )
-          .set(
-            P,
-            {
-              display: "none",
-              clearProps: "filter",
-            },
-            0.4,
-          )
-          .fromTo(
-            cnt,
-            {
-              scaleX: 0.94,
-              scaleY: 1.1,
-            },
-            {
-              scaleX: 1,
-              scaleY: 1,
-              duration: 0.6,
-              ease: "elastic.out(1.1,.36)",
-            },
-            0.32,
-          );
+          .to(P.children, { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power1.in" }, 0)
+          .to(P, { filter: "blur(6px)", duration: 0.18 }, 0.04)
+          .to(P, { width: b.w * 0.72, borderRadius: b.h / 2, duration: 0.2, ease: "power2.in" }, 0.04)
+          .to(P, { height: b.h, y: b.y, duration: 0.26, ease: "power3.in" }, 0.1)
+          .to(P, { width: b.w, duration: 0.12, ease: "power1.out" }, 0.26)
+          .to(P, { opacity: 0, duration: 0.08 }, 0.32)
+          .set(P, { display: "none", clearProps: "filter" }, 0.4)
+          .fromTo(cnt, { scaleX: 0.94, scaleY: 1.1 }, { scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1.1,.36)" }, 0.32);
       }
     };
     cnt.addEventListener("click", () => toggle(!open), false);

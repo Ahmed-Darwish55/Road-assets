@@ -4,10 +4,21 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «design-process» — نتفق على الشكل قبل أن نكتب الكود
  * Reads from the project JSON: —
+ * Reads from the deck assets: the real screens `d1` / `d2` / `v41` through deck.shotImg / deck.glassOpen.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, el, glassOpen, glassShut, shotImg, tiles } = deck;
+  const { $, $$, el, tiles, shotImg, glassOpen, glassShut } = deck;
+  /* Esc closes the enlarged screen. Bound once per deck (the engine clears the per-visit guard), and dropped on destroy. */
+  deck.listen(document, "keydown", (e) => {
+    if (e.key === "Escape") glassShut();
+  });
+  /* v138/v166 · each step also carries the screen it produced: it springs out on hover and opens full size on click */
+  const DSK = {
+    sk: "d1",
+    wf: "d2",
+    ui: "v41",
+  };
   /* 20 design process */
   return {
     html: `<div class="fill">
@@ -18,20 +29,7 @@ export default defineScene((deck) => {
  ]
    .map(
      (p) =>
-       `<div class="card pop dsc" style="padding:14px" data-s="${
-         {
-           sk: "d1",
-           wf: "d2",
-           ui: "v41",
-         }[p[2]]
-       }" tabindex="0" role="button"><div class="dsv"><svg viewBox="0 0 400 150" style="width:100%;height:190px" data-k="${p[2]}"></svg><span class="dpv">${shotImg(
-         {
-           sk: "d1",
-           wf: "d2",
-           ui: "v41",
-         }[p[2]],
-         "dimg",
-       )}</span></div><b style="margin-top:8px">${p[0]}</b><p>${p[1]}</p></div>`,
+       `<div class="card pop dsc" style="padding:14px" data-s="${DSK[p[2]]}" tabindex="0" role="button"><div class="dsv"><svg viewBox="0 0 400 150" style="width:100%;height:190px" data-k="${p[2]}"></svg><span class="dpv">${shotImg(DSK[p[2]], "dimg")}</span></div><b style="margin-top:8px">${p[0]}</b><p>${p[1]}</p></div>`,
    )
    .join("")}</div>
  <div style="display:grid;grid-template-columns:1fr;gap:18px;align-content:start">${tiles(
@@ -45,7 +43,6 @@ export default defineScene((deck) => {
     on: (tl, sc) => {
       if (!sc.dataset.z) {
         sc.dataset.z = 1;
-        const shut = glassShut;
         const open = (k, c) => glassOpen(k, $(".dsv", c) || c);
         sc.addEventListener("click", (e) => {
           const c = e.target.closest(".dsc");
@@ -57,9 +54,6 @@ export default defineScene((deck) => {
             e.preventDefault();
             open(c.dataset.s, c);
           }
-        });
-        deck.listen(document, "keydown", (e) => {
-          if (e.key === "Escape") shut();
         });
       }
       $$("svg[data-k]", sc).forEach((s) => {

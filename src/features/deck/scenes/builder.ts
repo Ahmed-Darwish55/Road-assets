@@ -10,7 +10,6 @@ import { defineScene } from "../engine/defineScene";
 export default defineScene((deck) => {
   const { $, $$, MAPD, el, ic, smooth, still } = deck;
   const { builderBlocks, roads: ROADS } = deck.data;
-  deck.typer = undefined;
   return {
     html: `<div class="bd">
  <div class="bdS">

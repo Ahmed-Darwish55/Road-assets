@@ -11,10 +11,8 @@ export default defineScene((deck) => {
   const { $, $$, I, ic, still } = deck;
   const { devPhases } = deck.data;
   /* v177 · a modern saloon in side view: shaped body with a waist line, tinted glass with a reflection, alloy wheels, head and tail lights */
-  const rlCar = (
-    c,
-    flip,
-  ) => `<g${flip ? "" : ' transform="scale(-1 1)"'}><defs><linearGradient id="rcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e58a"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#9c800f"/></linearGradient><linearGradient id="rcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset=".55" stop-color="#4f6f7e"/><stop offset="1" stop-color="#22343c"/></linearGradient><radialGradient id="rcR"><stop offset="0" stop-color="#f1f4f3"/><stop offset=".7" stop-color="#9aa5a3"/><stop offset="1" stop-color="#5d6765"/></radialGradient><radialGradient id="rcL" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#fff7c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c9" stop-opacity="0"/></radialGradient></defs>
+  const rlCar = (c, flip) =>
+    `<g${flip ? "" : ' transform="scale(-1 1)"'}><defs><linearGradient id="rcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e58a"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#9c800f"/></linearGradient><linearGradient id="rcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset=".55" stop-color="#4f6f7e"/><stop offset="1" stop-color="#22343c"/></linearGradient><radialGradient id="rcR"><stop offset="0" stop-color="#f1f4f3"/><stop offset=".7" stop-color="#9aa5a3"/><stop offset="1" stop-color="#5d6765"/></radialGradient><radialGradient id="rcL" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#fff7c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c9" stop-opacity="0"/></radialGradient></defs>
  <ellipse cx="0" cy="14.5" rx="31" ry="3.2" fill="#000" opacity=".42"/><path d="M30 2l26-5v14l-26-5z" fill="url(#rcL)" opacity=".75"/>
  <path d="M-31 8.5Q-32 3.5 -28 1.5L-21 -.5Q-15 -2 -11 -6.5Q-6.5 -11.5 1 -11.5H9Q15.5 -11.5 20 -6L23.5 -1.5Q30 -.5 31.5 2.5Q32.5 5 31.5 8.5Q31 10 29 10H-29Q-31 10 -31 8.5Z" fill="url(#rcB)" stroke="#7a640a" stroke-width=".8"/>
  <path d="M-9.5 -5.5Q-5.5 -10 1 -10H5.5V-1.2H-13.5Q-12 -3 -9.5 -5.5ZM7.5 -10H9Q14.5 -10 18 -5.5L20.3 -1.2H7.5Z" fill="url(#rcG)"/><path d="M-7 -6.5L-2.5 -9.2M10 -8.8L13.5 -5.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round"/>
@@ -35,6 +33,7 @@ export default defineScene((deck) => {
     });
     return d;
   })();
+  /* 21 dev method: six phases as signs along one road; a car passes them in order and each lights up as it is reached */
   return {
     html: `<div class="dvw">
  <svg id="dvs" viewBox="0 0 1354 350" style="width:100%;height:350px;display:block;overflow:visible">

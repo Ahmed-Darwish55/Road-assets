@@ -5,6 +5,11 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «infrastructure» — من ثلاثة خوادم… إلى بيئة سحابية
  * Reads from the project JSON: infrastructure
+ *   — each row is one data centre: { k, cx, t, n, nt, c } where `c` lists its parts
+ *     [partKey, value, decimals, unit, fill 0..1, name, allowance]; a row of four parts
+ *     is drawn tighter (152 apart, 0.88 scale) than a row of three (200 apart, full size).
+ * The two counts above the cloud, the On-Prem rack beside it and the three totals on the
+ * bottom rule are labels inside the drawing, so they stay in this file.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
@@ -19,7 +24,7 @@ export default defineScene((deck) => {
       const n = Math.round(f * 10);
       return `<rect x="-88" y="-30" width="176" height="52" rx="6" fill="#35594f" stroke="#7fb5a5" stroke-width="2"/><path d="M-82 29H-10M-2 29H82" stroke="#B99C16" stroke-width="10" stroke-dasharray="5 3"/><path d="M-88 -8a8 8 0 010 16M88 -8a8 8 0 000 16" fill="var(--bgs)" stroke="#7fb5a5" stroke-width="2"/>${[...Array(10)].map((_, i) => `<rect class="rc${i < n ? " lit" : ""}" x="${(-76 + i * 15.4).toFixed(1)}" y="-20" width="11.5" height="32" rx="2.5" fill="${i < n ? "#e3c64a" : "rgba(255,255,255,.16)"}"/>`).join("")}`;
     },
-    gpu: (f) => {
+    gpu: () => {
       const fan = (x) =>
         `<g transform="translate(${x} -3)"><circle r="23" fill="rgba(227,198,74,.12)" stroke="#B99C16" stroke-width="1.5"/><g class="fan">${[0, 60, 120, 180, 240, 300].map((a) => `<path d="M0 0C5 -7 13 -9 19 -5" transform="rotate(${a})" fill="none" stroke="#e3c64a" stroke-width="3.2" stroke-linecap="round"/>`).join("")}</g><circle r="5" fill="#e3c64a"/></g>`;
       return `<path d="M-56 36H14" stroke="#B99C16" stroke-width="10" stroke-dasharray="5 3"/><path d="M76 -42V42" stroke="var(--gold-hi)" stroke-width="4.5" stroke-linecap="round"/><rect x="-72" y="-34" width="144" height="64" rx="9" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="2.5"/>${fan(-34)}${fan(32)}<circle cx="-62" cy="-24" r="3" fill="var(--gold-hi)"/>`;
@@ -29,8 +34,6 @@ export default defineScene((deck) => {
       return `<path d="M-48 -40V40A48 14 0 0048 40V-40" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="2.5"/><g class="lvl"><path d="M-46.5 ${yl}A46.5 13 0 0046.5 ${yl}V40A46.5 13 0 01-46.5 40Z" fill="#e3c64a" fill-opacity=".85"/><ellipse cx="0" cy="${yl}" rx="46.5" ry="13" fill="#f0d968"/></g><path d="M-48 -13A48 14 0 0048 -13M-48 14A48 14 0 0048 14" fill="none" stroke="var(--ink)" stroke-opacity="0.5" stroke-width="2"/><ellipse cx="0" cy="-40" rx="48" ry="14" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="2.5"/><ellipse cx="0" cy="-40" rx="14" ry="4" fill="none" stroke="var(--gold-hi)" stroke-width="2"/><circle cx="34" cy="50" r="3" fill="#7fb5a5"/>`;
     },
   };
-  const gpuPill = (x, y, w, t) =>
-    `<g class="gpu"><rect x="${x}" y="${y}" width="${w}" height="36" rx="18" fill="var(--cb)" stroke="var(--gold-hi)" stroke-width="1.6"/><g transform="translate(${x + 14} ${y + 8})" fill="none" stroke="var(--gold-hi)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="26" height="14" rx="2.5"/><circle cx="9" cy="9" r="3.6"/><path d="M17 7h5M17 11h5M4 16v3.5M9.5 16v3.5M15 16v3.5"/></g><text x="${x + w - 14}" y="${y + 24}" text-anchor="end" font-size="16" font-weight="800" fill="var(--ink)" style="direction:ltr;unicode-bidi:isolate">${t}</text></g>`;
   return {
     html: `<svg id="inf" viewBox="0 0 1354 566" style="width:100%;height:100%;overflow:visible">
  ${[
@@ -63,6 +66,7 @@ export default defineScene((deck) => {
     .join("")}`,
    )
    .join("")}
+ <!-- the AI centre's own rack, on premises beside the cloud -->
  <g class="pop" id="onp"><g transform="translate(-34 0)"><path d="M262 106H520" stroke="var(--gold-hi)" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M318 32V20a6 6 0 016-6h134a6 6 0 016 6v12" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="3" stroke-linejoin="round"/>
   <rect x="284" y="32" width="214" height="72" rx="10" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="3"/>${[0, 1, 2, 3, 4].map((k) => `<circle class="led" cx="${343 + k * 24}" cy="23" r="2.6" fill="#e3c64a"/>`).join("")}
   <text x="391" y="64" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">مركز ذكاء اصطناعي</text><text x="391" y="90" text-anchor="middle" font-size="17" font-weight="800" fill="var(--gold-hi)" style="direction:ltr">On-Prem</text>

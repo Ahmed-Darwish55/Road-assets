@@ -4,13 +4,13 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «challenges» — تحدّيات واجهتنا على الطريق
- * Reads from the project JSON: challenges
+ * Reads from the project JSON: challenges — [title, desc, [[iconKey, pointText], …], extraLabel?]
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, CH_I, I, ic, still } = deck;
   const { challenges } = deck.data;
-  /* 5 challenges */
+  /* one barrier per challenge, spread between the start and the finish flag */
   const CHX = (i) => 1172 - i * (930 / (challenges.length - 1));
   return {
     html: `<div class="chw">

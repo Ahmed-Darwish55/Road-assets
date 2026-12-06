@@ -3,12 +3,13 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «standards» — نموذج بيانات مبني على معايير دولية
- * Reads from the project JSON: standards
+ * Reads from the project JSON: standards — [[family, [[clause, iconKey, what it gives the model], …]], …]
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $$, ic, still } = deck;
   const { standards } = deck.data;
+  /* v124 · one column per standards family: its name, a rule under it, and the clauses it gives the data model */
   return {
     html: `<div class="std">
  ${standards
@@ -19,62 +20,10 @@ export default defineScene((deck) => {
    .join("")}</div>`,
     on: (tl, sc) => {
       if (still) return;
-      tl.fromTo(
-        $$(".stdw", sc),
-        {
-          y: 26,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.14,
-          ease: "power3.out",
-        },
-        0.15,
-      )
-        .fromTo(
-          $$(".stdu", sc),
-          {
-            scaleX: 0,
-          },
-          {
-            scaleX: 1,
-            duration: 0.6,
-            stagger: 0.14,
-            ease: "power2.out",
-          },
-          0.3,
-        )
-        .fromTo(
-          $$(".stdc li", sc),
-          {
-            x: 24,
-            opacity: 0,
-          },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.45,
-            stagger: 0.07,
-            ease: "power2.out",
-          },
-          0.5,
-        )
-        .fromTo(
-          $$(".stdc", sc).slice(1),
-          {
-            "--dv": 0,
-          },
-          {
-            "--dv": 1,
-            duration: 0.8,
-            stagger: 0.14,
-            ease: "power2.inOut",
-          },
-          0.2,
-        );
+      tl.fromTo($$(".stdw", sc), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.14, ease: "power3.out" }, 0.15)
+        .fromTo($$(".stdu", sc), { scaleX: 0 }, { scaleX: 1, duration: 0.6, stagger: 0.14, ease: "power2.out" }, 0.3)
+        .fromTo($$(".stdc li", sc), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, stagger: 0.07, ease: "power2.out" }, 0.5)
+        .fromTo($$(".stdc", sc).slice(1), { "--dv": 0 }, { "--dv": 1, duration: 0.8, stagger: 0.14, ease: "power2.inOut" }, 0.2);
     },
   };
 });

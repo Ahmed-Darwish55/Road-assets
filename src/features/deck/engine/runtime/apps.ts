@@ -39,10 +39,11 @@ export default function apps(deck: DeckContext) {
       f.dataset.id = a.id;
       f.title = a.n;
       if (a.tree) {
-        f.srcdoc = TREES[a.tree].replace(
-          "<head>",
-          "<head><style>" + SBAR + '</style><script>window.__mode="' + deck.theme + '";window.__lang="ar"<\/script>',
-        );
+        /* a data-model tree is its own chunk, fetched the first time it is opened */
+        const mode = deck.theme;
+        TREES[a.tree]().then((html) => {
+          f.srcdoc = html.replace("<head>", "<head><style>" + SBAR + '</style><script>window.__mode="' + mode + '";window.__lang="ar"<\/script>');
+        });
       } else if (live_) {
         f.allow = "autoplay; fullscreen";
         f.referrerPolicy = "no-referrer-when-downgrade";

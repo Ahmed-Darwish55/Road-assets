@@ -4,6 +4,7 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «hub» — ما يعمل على المنصة اليوم… وما في الطريق
  * Reads from the project JSON: hubSources
+ * Shared helpers: deck.gisIn('map') + deck.gisTx draw the platform disc at the centre of the ring (v140).
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
@@ -124,6 +125,7 @@ export default defineScene((deck) => {
           },
           c,
         );
+        /* v140 · the hub says "GIS" with the Kingdom and its live points, and the name below the glyph */
         c.insertAdjacentHTML("beforeend", gisIn(cx, cy, 82, "map") + gisTx(cx, cy, 82));
       }
       deck.loop("#hub .hf", {

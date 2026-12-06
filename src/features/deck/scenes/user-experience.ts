@@ -5,11 +5,16 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «user-experience» — واجهة واحدة… تتكيّف مع من يستخدمها
  * Reads from the project JSON: uxPrinciples
+ * Reads from the deck assets: the real screens `ar` / `en` through deck.shotImg / deck.glassOpen.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, UX_I, glassOpen, glassShut, hb, shotImg, still } = deck;
+  const { $, $$, UX_I, hb, still, shotImg, glassOpen, glassShut } = deck;
   const { uxPrinciples } = deck.data;
+  /* Esc closes the enlarged screen. Bound once per deck (the engine clears the per-visit guard), and dropped on destroy. */
+  deck.listen(document, "keydown", (e) => {
+    if (e.key === "Escape") glassShut();
+  });
   /* 19 UX */
   return {
     html: `<div class="ux"><div class="uxl">${uxPrinciples.map((p, k) => `<div class="card pop">${hb(UX_I[k], p[0])}<p>${p[1]}</p></div>`).join("")}</div>
@@ -21,12 +26,10 @@ export default defineScene((deck) => {
    .join("")}</div>
  <div class="uxshot" id="uxshot" tabindex="0" role="button" aria-label="تكبير الشاشة">${["ar", "en"].map((k) => `<div class="uxs${k == "ar" ? " on" : ""}" data-l="${k}">${shotImg(k)}</div>`).join("")}</div></div></div></div>`,
     on: (tl, sc) => {
-      let lang = "ar",
-        box = null;
-      /* v167 · the language switch behaves like a liquid-glass segmented control: the thumb stretches as it leaves, travels and settles on a spring; the screen it leaves slides away softly and the other one arrives from the opposite side */
+      let lang = "ar";
       const us = $$("#uxshot .uxs"),
-        thumb = $("#swt"),
-        k = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sc")) || 1;
+        thumb = $("#swt");
+      /* v167 · the language switch behaves like a liquid-glass segmented control: the thumb stretches as it leaves, travels and settles on a spring */
       const place = (anim) => {
         const b = $(`#sw button[data-v="${lang}"]`),
           x = b.offsetLeft,
@@ -132,7 +135,6 @@ export default defineScene((deck) => {
             clearProps: "transform,transformOrigin",
           });
       };
-      const shut = glassShut;
       const open = () => glassOpen(lang, $("#uxshot .uxs.on"));
       if (!sc.dataset.b) {
         sc.dataset.b = 1;
@@ -149,9 +151,6 @@ export default defineScene((deck) => {
             e.preventDefault();
             open();
           }
-        });
-        deck.listen(document, "keydown", (e) => {
-          if (e.key === "Escape") shut();
         });
       }
       lang = "ar";

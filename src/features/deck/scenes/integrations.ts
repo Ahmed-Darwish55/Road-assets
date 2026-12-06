@@ -5,6 +5,8 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «integrations» — نقاط التكامل… ما تمّ ربطه بالمنصة
  * Reads from the project JSON: integrations
+ * The core disc carries the shared geospatial glyph (deck.gisIn 'geom' + deck.gisTx); the GIS base
+ * under it and the «منصة جيومكانية» tag are drawing labels of this illustration, so they stay in code.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
@@ -17,9 +19,8 @@ export default defineScene((deck) => {
         C = [677, 262],
         RX = 540,
         RY = 186,
-        AN = [
-          -152, -116, -64, -28, 28, 64, 116, 152,
-        ]; /* v161 · back to the fixed orbit (nothing here depends on the screen any more); the two nodes above and the two below stand a little further from the middle so the geospatial tag and the GIS base have room */
+        AN = [-152, -116, -64, -28, 28, 64, 116, 152];
+      /* v161 · back to the fixed orbit (nothing here depends on the screen any more); the two nodes above and the two below stand a little further from the middle so the geospatial tag and the GIS base have room */
       return `<svg id="igs" viewBox="0 0 1354 524" style="width:100%;height:100%;overflow:visible"><defs><radialGradient id="igG"><stop offset="0" stop-color="#e3c64a" stop-opacity=".42"/><stop offset=".5" stop-color="#4D7F71" stop-opacity=".2"/><stop offset="1" stop-color="#4D7F71" stop-opacity="0"/></radialGradient><radialGradient id="igCore" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#77b3a0"/><stop offset="1" stop-color="#2f594c"/></radialGradient></defs>
  <ellipse cx="${C[0]}" cy="${C[1]}" rx="330" ry="230" fill="url(#igG)" id="igGlow"/>
  <ellipse class="igorb o2" cx="${C[0]}" cy="${C[1]}" rx="${RX * 0.62}" ry="${RY * 0.62}"/><ellipse class="igorb" id="igOrb" pathLength="1" cx="${C[0]}" cy="${C[1]}" rx="${RX}" ry="${RY}"/>
@@ -135,19 +136,20 @@ export default defineScene((deck) => {
           0.9,
         )
         .add(() => {
-          /* the line under the GIS base writes itself, like a message arriving */ const T = "بيانات الأصول من",
-            t = $("#igMsgT"),
-            g = $("#igMsgG"),
-            c = $("#igCar");
+          /* the line under the GIS base writes itself, like a message arriving */
+          const T = "بيانات الأصول من",
+            msgT = $("#igMsgT", sc),
+            msgG = $("#igMsgG", sc),
+            msgC = $("#igCar", sc);
           if (still) {
-            t.textContent = T;
-            g.style.opacity = 1;
-            c.style.display = "none";
+            msgT.textContent = T;
+            msgG.style.opacity = 1;
+            msgC.style.display = "none";
             return;
           }
-          t.textContent = "";
-          g.style.opacity = 0;
-          c.style.display = "";
+          msgT.textContent = "";
+          msgG.style.opacity = 0;
+          msgC.style.display = "";
           const o = {
             n: 0,
           };
@@ -156,14 +158,14 @@ export default defineScene((deck) => {
             duration: 1.1,
             ease: "none",
             onUpdate() {
-              t.textContent = T.slice(0, Math.round(o.n));
+              msgT.textContent = T.slice(0, Math.round(o.n));
             },
             onComplete() {
-              gsap.to(g, {
+              gsap.to(msgG, {
                 opacity: 1,
                 duration: 0.3,
               });
-              deck.loop(c, {
+              deck.loop(msgC, {
                 opacity: 0,
                 duration: 0.5,
                 yoyo: true,

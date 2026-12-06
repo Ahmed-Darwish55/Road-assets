@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { usePreferences } from "@/app/PreferencesProvider";
 import { HubLayout } from "@/components/layout/HubLayout";
 import { EmbeddedPage, ViewerLayout } from "@/components/layout/ViewerLayout";
@@ -16,6 +16,7 @@ import { deckLoader, deckUrl, findDeck } from "./registry";
 export default function DeckViewer() {
   const { lang, t } = usePreferences();
   const { slug = "" } = useParams();
+  const navigate = useNavigate();
   const deck = findDeck(slug);
   const load = deck && !deck.src ? deckLoader(slug) : undefined;
   const [definition, setDefinition] = useState<DeckDefinition>();
@@ -39,5 +40,5 @@ export default function DeckViewer() {
       </HubLayout>
     );
   }
-  return definition ? <Deck definition={definition} /> : null;
+  return definition ? <Deck definition={definition} onExit={() => navigate("/presentations")} /> : null;
 }

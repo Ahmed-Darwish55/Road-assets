@@ -4,12 +4,13 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «weigh-stations» — شاحنة مرخّصة… تعبر دون توقف
- * Reads from the project JSON: —
+ * Reads from the project JSON: weighFlow, weighLaunch
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
   const { $, $$, flow, ic, still } = deck;
-  /* 9 weigh initiative */
+  const { weighFlow, weighLaunch } = deck.data;
+  /* مبادرة تحفيز الناقلين — the truck's pass, then the v154/v155/v164 ribbon the viewer cuts to launch it */
   return {
     html: `<div class="fill">
  <div class="wimw"><svg id="wim" viewBox="135 0 1083 226" style="width:100%;height:282px;display:block" aria-hidden="true">
@@ -60,17 +61,9 @@ export default defineScene((deck) => {
      return `<g class="wrh ${d > 0 ? "l" : "r"}"><path d="${body}" fill="url(#wrG)"/><path d="${body}" fill="url(#wrSh)"/><path d="${top}" fill="none" stroke="url(#wrGo)" stroke-width="3"/><path d="${bot}" fill="none" stroke="url(#wrGo)" stroke-width="3"/><path d="${top}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" transform="translate(0 6)"/><path d="${bot}" fill="none" stroke="#0d1a16" stroke-opacity=".35" stroke-width="1" transform="translate(0 -6)"/></g>
  <g class="wps ${d > 0 ? "l" : "r"}"><ellipse cx="${X}" cy="270" rx="24" ry="5" fill="#000" opacity=".45"/><rect x="${X - 4.5}" y="112" width="9" height="156" rx="3" fill="url(#wrGo)"/><rect x="${X - 15}" y="262" width="30" height="7" rx="3.500" fill="url(#wrGo)"/><circle cx="${X}" cy="104" r="12" fill="url(#wrGo)" stroke="#8a7308" stroke-width="1"/><circle cx="${X - 3.5}" cy="100" r="3.500" fill="#fff" opacity=".6"/></g>`;
    })
-   .join(
-     "",
-   )}</svg><span class="wlw"><button class="wlb" id="wlb" aria-label="إطلاق المبادرة"><svg class="wsc" viewBox="0 0 64 64" fill="none" stroke="#1a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="wbA"><path d="M32 32L59 27.500V31.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 40.500"/><circle cx="11.500" cy="44" r="6.500"/></g><g id="wbB"><path d="M32 32L59 36.500V32.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 23.500"/><circle cx="11.500" cy="20" r="6.500"/></g><circle cx="32" cy="32" r="2.200" fill="#1a1a12" stroke="none"/></svg></button><span class="wfx"><span class="wsh" id="wsh"></span>${[...Array(16)].map((_, k) => `<i class="wsk" style="--a:${k * 22.5}deg"></i>`).join("")}</span></span><b class="wlt">إطلاق المبادرة</b></div></div>
- ${flow([
-   ["الناقل يرسل بيانات الشحنة", "قبل الرحلة", "1", "send"],
-   ["يصدر الترخيص آليًا", "برقم ورمز تحقق", "2", "doc"],
-   ["يصل بالبريد الإلكتروني", "للناقل", "3", "mail"],
-   ["التحقق من الترخيص", "بقراءة الرمز", "4", "scale"],
-   ["تسجيل الوصول", "بعد الرحلة", "5", "flag"],
- ])}
- <div style="display:flex;gap:12px;justify-content:flex-end;align-items:center"><span class="lead" data-in style="font-size:18px;margin-left:auto">العمليات اللوجستية تُدار من داخل مركز التحكم الرئيسي.</span><span class="wst" id="wstamp" role="button" tabindex="0"><i></i>جاري الإطلاق</span><button class="btn line pop" id="permitC">${ic("doc")}<span>صورة الترخيص</span></button><button class="btn pop" id="goShip">${ic("screen")}<span>افتح النظام</span></button></div></div>`,
+   .join("")}</svg><span class="wlw"><button class="wlb" id="wlb" aria-label="${weighLaunch.button}"><svg class="wsc" viewBox="0 0 64 64" fill="none" stroke="#1a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="wbA"><path d="M32 32L59 27.500V31.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 40.500"/><circle cx="11.500" cy="44" r="6.500"/></g><g id="wbB"><path d="M32 32L59 36.500V32.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 23.500"/><circle cx="11.500" cy="20" r="6.500"/></g><circle cx="32" cy="32" r="2.200" fill="#1a1a12" stroke="none"/></svg></button><span class="wfx"><span class="wsh" id="wsh"></span>${[...Array(16)].map((_, k) => `<i class="wsk" style="--a:${k * 22.5}deg"></i>`).join("")}</span></span><b class="wlt">${weighLaunch.button}</b></div></div>
+ ${flow(weighFlow)}
+ <div style="display:flex;gap:12px;justify-content:flex-end;align-items:center"><span class="lead" data-in style="font-size:18px;margin-left:auto">${weighLaunch.lead}</span><span class="wst" id="wstamp" role="button" tabindex="0"><i></i>${weighLaunch.stamp}</span><button class="btn line pop" id="permitC">${ic("doc")}<span>صورة الترخيص</span></button><button class="btn pop" id="goShip">${ic("screen")}<span>افتح النظام</span></button></div></div>`,
     on: (tl, sc) => {
       if (!sc.dataset.b) {
         sc.dataset.b = 1;
@@ -245,7 +238,6 @@ export default defineScene((deck) => {
           );
         deck.loops.push(m);
       };
-      const spin = () => {};
       const live = () => {
         gsap.set(mute, {
           filter: LIVE_F,
@@ -257,7 +249,6 @@ export default defineScene((deck) => {
           opacity: 1,
           scale: 1,
         });
-        spin();
       };
       /* v164 · the slide plays first; once the truck has made its first pass the ribbon is brought in, and the scene steps back behind it until it is cut */
       const arm = () => {
@@ -431,7 +422,8 @@ export default defineScene((deck) => {
             },
             0,
           )
-          /* the cut ends drop for an instant, then each half whips back to its own post and the posts sink away */ .to(
+          /* the cut ends drop for an instant, then each half whips back to its own post and the posts sink away */
+          .to(
             ".wrh.l",
             {
               rotation: 9,
@@ -588,6 +580,7 @@ export default defineScene((deck) => {
             1.2,
           );
       };
+      /* v176 · `lb` is cleared with the listeners it guards on every entry; `l` is not, so a launched slide stays launched */
       if (!sc.dataset.lb) {
         sc.dataset.lb = 1;
         $("#wlb").addEventListener("click", () => sc._launch());
@@ -624,7 +617,7 @@ export default defineScene((deck) => {
         opacity: 1,
       });
       run();
-      gsap.delayedCall(0.9, cycle);
+      deck.loops.push(gsap.delayedCall(0.9, cycle));
       if (sc.dataset.l) live();
       else {
         gsap.set("#wlch", {

@@ -5,6 +5,7 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «cover»
  * Reads from the project JSON: —
+ * Shared helpers: deck.gisIn('layers') + deck.gisTx draw the platform node at the road's junction (v140).
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
@@ -272,6 +273,7 @@ export default defineScene((deck) => {
         },
         nd,
       );
+      /* v140 · the cover says "GIS" with stacked sources, and the platform's name sits below the glyph */
       nd.insertAdjacentHTML("beforeend", gisIn(N[0], N[1], 71, "layers") + gisTx(N[0], N[1], 71));
       const idea = el(
         "g",

@@ -10,7 +10,8 @@ import { defineScene } from "../engine/defineScene";
 export default defineScene((deck) => {
   const { $, $$, WIN_I, ic, still } = deck;
   const { achievements } = deck.data;
-  /* 6 before / after */
+  /* the capability tabs — a row with no «before» list falls back to the v153/v165 single-panel layout */
+  let win = 0;
   return {
     html: `<div class="ba"><div class="tabs" role="tablist">${achievements.map((w, i) => `<button class="tab pop" role="tab" aria-selected="${i == 0}" data-i="${i}"><span class="n">0${i + 1}</span><span class="ti2">${ic(WIN_I[i])}</span>${w.t}</button>`).join("")}</div>
  <div class="panel"><div class="pc before" id="cb"><small>${ic("xC", "currentColor", 2)}قبل</small><h3></h3><ul></ul><span class="wm" id="cbW"></span></div>
@@ -24,14 +25,14 @@ export default defineScene((deck) => {
           const t = e.target.closest(".tab");
           if (t) showWin(+t.dataset.i);
         });
-        $("#go").addEventListener("click", () => deck.openApp(achievements[deck.win].app, $("#go")));
+        $("#go").addEventListener("click", () => deck.openApp(achievements[win].app, $("#go")));
         $("#permitB").addEventListener("click", deck.openPermit);
       }
-      tl.add(() => showWin(deck.win), 0.5);
+      tl.add(() => showWin(win), 0.5);
     },
   };
   function showWin(i, anim = true) {
-    deck.win = i;
+    win = i;
     const w = achievements[i];
     $$(".ba .tab").forEach((t, k) => t.setAttribute("aria-selected", k == i));
     const fill = (c, arr) => {

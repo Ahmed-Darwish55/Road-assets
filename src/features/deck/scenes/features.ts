@@ -5,12 +5,16 @@ import { defineScene } from "../engine/defineScene";
 /**
  * Scene «features» — مميزات المنصة لمتخذ القرار
  * Reads from the project JSON: features
+ * Shows the platform's real screen (assets/shots/v41 + its light twin v41L) inside the tablet bezel,
+ * and the eight feature rows highlight the part of that screen they talk about.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, AIC, SHOTS, still } = deck;
+  const { $, $$, AIC, SHOTS, SK, still } = deck;
   const { features } = deck.data;
   const FTY = (i) => (i < 5 ? 52 + i * 55 : 356 + (i - 5) * 55);
+  /* v130 · the drawn mock-up is gone: the tablet now carries the real unified screen, in the theme on screen */
+  const [SHOT_D, SHOT_L] = SK("v41");
   return {
     html: `<svg id="fts" viewBox="0 0 1354 520" style="width:100%;height:100%;display:block;overflow:visible">
  <g id="ftscene">
@@ -34,7 +38,7 @@ export default defineScene((deck) => {
   <clipPath id="ftIc"><rect x="419" y="82" width="516" height="290.250" rx="8"/></clipPath>
  </defs>
  <g class="fx" id="fx0"><rect x="407" y="70" width="540" height="314.250" rx="18" fill="url(#ftBez)" filter="url(#ftSh)"/><rect x="407.600" y="70.600" width="538.800" height="313.050" rx="17.500" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.200"/><rect x="413" y="76" width="528" height="302.250" rx="12.500" fill="none" stroke="url(#ftGold)" stroke-width="1.600"/></g>
- <image class="tdk" href="${SHOTS.v41}" x="419" y="82" width="516" height="290.250" preserveAspectRatio="xMidYMid slice" clip-path="url(#ftIc)"/><image class="tlt" href="${SHOTS.v41L}" x="419" y="82" width="516" height="290.250" preserveAspectRatio="xMidYMid slice" clip-path="url(#ftIc)"/><rect x="419" y="82" width="516" height="290.250" rx="8" fill="url(#ftShine)" pointer-events="none"/>
+ <image class="tdk" href="${SHOTS[SHOT_D]}" x="419" y="82" width="516" height="290.250" preserveAspectRatio="xMidYMid slice" clip-path="url(#ftIc)"/><image class="tlt" href="${SHOTS[SHOT_L]}" x="419" y="82" width="516" height="290.250" preserveAspectRatio="xMidYMid slice" clip-path="url(#ftIc)"/><rect x="419" y="82" width="516" height="290.250" rx="8" fill="url(#ftShine)" pointer-events="none"/>
  <g class="fx" id="fx1"></g><g class="fx" id="fx2"></g><g class="fx" id="fx3"></g><g class="fx" id="fx4"></g>
  <g class="fx" id="fx6"><circle cx="424" cy="377" r="27" fill="#e3c64a" fill-opacity=".14"/><circle cx="424" cy="377" r="23" fill="#4D7F71" stroke="url(#ftGold)" stroke-width="3"/>${AIC("shield", 424, 377, "#fff", 1.05)}</g>
  <rect class="fring" id="fr0" x="400" y="63" width="554" height="328" rx="21"/><rect class="fring" id="fr1" x="553" y="111" width="225" height="39" rx="7"/><rect class="fring" id="fr2" x="537" y="109" width="255" height="249" rx="8"/><rect class="fring" id="fr3" x="826" y="86" width="84" height="22" rx="7"/><rect class="fring" id="fr4" x="907" y="85" width="26" height="284" rx="8"/><circle class="fring" id="fr6" cx="424" cy="377" r="29"/>

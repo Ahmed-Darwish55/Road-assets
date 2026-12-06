@@ -4,7 +4,9 @@ import { defineScene } from "../engine/defineScene";
 
 /**
  * Scene «road-lifecycle» — دورة حياة الطريق كاملة… والجزء الخاص بنا
- * Reads from the project JSON: assetLifecycle
+ * Reads from the project JSON: assetLifecycle (the six status names, one per stage)
+ * Everything else here — the gate events, the operating domains, the overview caption —
+ * is lettering inside the engineering plan, so it stays in this file.
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {

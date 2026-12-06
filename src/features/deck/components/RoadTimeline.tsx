@@ -1,6 +1,9 @@
 /**
- * The road along the bottom of every slide. It is drawn longer than any stage; the engine sets the viewBox to the stage width. The engine plants one post per chapter in #posts
+ * The road along the bottom of every slide. The engine plants one post per chapter in #posts
  * and drives #car to the current one.
+ *
+ * The viewBox is replaced by the engine on every fit (it is as wide as the stage, which grows with the
+ * tablet), so the asphalt, kerb and dashes are drawn far past 1600 and are simply cut off.
  */
 export const RoadTimeline = () => (
   <div id="road"><svg viewBox="0 0 1600 118" preserveAspectRatio="none">

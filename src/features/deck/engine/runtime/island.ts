@@ -191,129 +191,28 @@ export default function island(deck: DeckContext) {
       gsap.set(prim, {
         opacity: 0,
       });
-      /* v123 · one unbroken motion: the drop accelerates out of the notch straight to where the bar sits, and the bar starts spreading in the same frame it arrives — nothing waits */
+      /* v123 · one unbroken motion: the drop accelerates out of the notch straight to where the bar sits,
+         and the bar starts spreading in the same frame it arrives — nothing waits */
       const T = 0.34;
-      gsap.set(panel, {
-        y: 0,
-      });
+      gsap.set(panel, { y: 0 });
       deck.islTl = gsap
         .timeline()
-        .to(
-          [dock, gnotch],
-          {
-            scaleY: 1.16,
-            scaleX: 1.03,
-            duration: 0.16,
-            ease: "power2.out",
-          },
-          0,
-        )
-        .to(
-          gdrop,
-          {
-            y: -FALL,
-            duration: T,
-            ease: "power2.in",
-          },
-          0,
-        )
-        .to(
-          gdrop,
-          {
-            scaleX: 0.84,
-            scaleY: 1.3,
-            duration: T,
-            ease: "power1.in",
-          },
-          0,
-        )
-        /* the bridge snaps while the drop is still falling */ .to(
-          [dock, gnotch],
-          {
-            scaleY: 1,
-            scaleX: 1,
-            duration: 0.6,
-            ease: "elastic.out(1.2,.3)",
-          },
-          0.2,
-        )
-        .set(
-          gdrop,
-          {
-            opacity: 0,
-          },
-          T,
-        )
-        .set(
-          panel,
-          {
-            opacity: 1,
-            scaleX: 0.84,
-            scaleY: 1.3,
-          },
-          T,
-        )
-        .set(
-          prim,
-          {
-            opacity: 1,
-          },
-          T,
-        )
-        .to(
-          panel,
-          {
-            scaleX: 1,
-            scaleY: 1,
-            duration: 0.55,
-            ease: "elastic.out(1,.5)",
-          },
-          T,
-        )
-        .to(
-          panel,
-          {
-            width: PAN.w,
-            duration: 0.7,
-            ease: "elastic.out(1,.55)",
-          },
-          T,
-        )
-        .to(
-          panel,
-          {
-            height: PAN.h,
-            borderRadius: PAN.h / 2,
-            duration: 0.6,
-            ease: "elastic.out(1,.6)",
-          },
-          T,
-        )
-        .set(
-          goo,
-          {
-            opacity: 0,
-          },
-          T + 0.2,
-        )
+        .to([dock, gnotch], { scaleY: 1.16, scaleX: 1.03, duration: 0.16, ease: "power2.out" }, 0)
+        .to(gdrop, { y: -FALL, duration: T, ease: "power2.in" }, 0)
+        .to(gdrop, { scaleX: 0.84, scaleY: 1.3, duration: T, ease: "power1.in" }, 0)
+        /* the bridge snaps while the drop is still falling */
+        .to([dock, gnotch], { scaleY: 1, scaleX: 1, duration: 0.6, ease: "elastic.out(1.2,.3)" }, 0.2)
+        .set(gdrop, { opacity: 0 }, T)
+        .set(panel, { opacity: 1, scaleX: 0.84, scaleY: 1.3 }, T)
+        .set(prim, { opacity: 1 }, T)
+        .to(panel, { scaleX: 1, scaleY: 1, duration: 0.55, ease: "elastic.out(1,.5)" }, T)
+        .to(panel, { width: PAN.w, duration: 0.7, ease: "elastic.out(1,.55)" }, T)
+        .to(panel, { height: PAN.h, borderRadius: PAN.h / 2, duration: 0.6, ease: "elastic.out(1,.6)" }, T)
+        .set(goo, { opacity: 0 }, T + 0.2)
         .fromTo(
           dbtns,
-          {
-            opacity: 0,
-            filter: "blur(10px)",
-            scale: 0.3,
-          },
-          {
-            opacity: 1,
-            filter: "blur(0px)",
-            scale: 1,
-            duration: 0.45,
-            stagger: {
-              each: 0.03,
-              from: "center",
-            },
-            ease: "back.out(2.2)",
-          },
+          { opacity: 0, filter: "blur(10px)", scale: 0.3 },
+          { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.45, stagger: { each: 0.03, from: "center" }, ease: "back.out(2.2)" },
           T + 0.08,
         )
         .add(() => {
@@ -661,6 +560,7 @@ export default function island(deck: DeckContext) {
   const posts = $("#posts");
   const first = chapters.map((_, c) => deck.S.findIndex((s) => s.ch === c));
   deck.first = first;
+  /* v126 · the road reaches the tablet's edges: the eight stations share whatever width the stage has */
   const SEG = () => (deck.stageW - 200) / 8;
   const PX = (c) => deck.stageW - 100 - c * SEG();
   const X = (i) => {
@@ -745,13 +645,13 @@ export default function island(deck: DeckContext) {
     y: 96,
   });
   /* the stations spread over whatever width the tablet has, and move when it changes */
-  $("#road svg").setAttribute("viewBox", "0 0 " + deck.stageW + " 118");
-  deck.onFit = () => {
-    $("#road svg").setAttribute("viewBox", "0 0 " + deck.stageW + " 118");
+  const roadSvg = $("#road svg");
+  const layRoad = () => {
+    roadSvg.setAttribute("viewBox", "0 0 " + deck.stageW + " 118");
     $$(".post", posts).forEach((g, c) => g.setAttribute("transform", `translate(${X(first[c])} 0)`));
     $$(".tick", posts).forEach((t) => t.setAttribute("cx", X(+t.dataset.i)));
-    gsap.set("#car", {
-      x: X(deck.cur) + 40,
-    });
+    gsap.set("#car", { x: X(deck.cur || 0) + 40 });
   };
+  layRoad();
+  deck.onFit(layRoad);
 }
