@@ -21,8 +21,8 @@ export const DOCS = [
     icon: "tree",
     title: { ar: "شجرة أصول الطرق", en: "Road Assets Tree" },
     summary: {
-      ar: "تصنيف أصول الطرق من الجذر إلى آخر مكوّن: فئتان، 12 عائلة أصول، و297 نوع أصل ومكوّنًا وفق نموذج البيانات v1.2.19.",
-      en: "The road asset classification from the root to the last component: 2 categories, 12 asset families, 297 asset types and components per data model v1.2.19.",
+      ar: "تصنيف أصول الطرق من الجذر إلى آخر مكوّن: 3 أقسام (رصفية، غير رصفية، منشآت)، 12 عائلة أصول، و297 نوع أصل ومكوّنًا وفق نموذج البيانات v1.2.19.",
+      en: "The road asset classification from the root to the last component: 3 classes (Pavement, Non-Pavement, Structures), 12 asset families, 297 asset types and components per data model v1.2.19.",
     },
     updated: "2026-11-24",
     src: "/pages/road-assets-tree/index.html",
