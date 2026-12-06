@@ -3116,7 +3116,7 @@ $('#permit .x').addEventListener('click',closePermit);mEl.addEventListener('clic
 const EMBED=true;
 const holder=a=>`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;font-family:Cairo,system-ui,sans-serif;background:#f4f5f3;color:#2f5148"><div style="font-size:54px;font-weight:900">${a.n}</div><p style="font-size:24px;color:#76777A;margin-top:14px;line-height:1.8">هنا يُفتح النظام نفسه ويُستخدم مباشرة أمام الحضور.<br>في النسخة الكاملة المرفقة يفتح النموذج الفعلي في هذا المكان.</p></body></html>`;
 let live=null;const appEl=$('#app'),frames=$('#frames');
-function rectOf(b){const s=stage.getBoundingClientRect(),r=b.getBoundingClientRect(),k=1600/s.width;return{t:(r.top-s.top)*k,l:(r.left-s.left)*k,r:(s.right-r.right)*k,b:(s.bottom-r.bottom)*k}}
+function rectOf(b){const s=stage.getBoundingClientRect(),r=b.getBoundingClientRect(),k=stageW/s.width;return{t:(r.top-s.top)*k,l:(r.left-s.left)*k,r:(s.right-r.right)*k,b:(s.bottom-r.bottom)*k}}
 const amode={};
 function showApp(a){const live_=a.u&&(amode[a.id]||'u')==='u',key=a.id+(a.tree?':'+theme:live_?':u':':m');let f=$(`iframe[data-key="${key}"]`,frames);
   if(!f){f=document.createElement('iframe');f.dataset.key=key;f.dataset.id=a.id;f.title=a.n;
@@ -3132,7 +3132,7 @@ function pillFor(a){pill.innerHTML=(a&&a.i?ic(a.i,'currentColor',1.7):GLYPH)+(a?
 const DROP_X=44/1600,DROP_Y=44/900,appS={p:0};
 /* outline: p=0 a round drop (the box is squeezed to a circle by its scale), p=1 the screen's corners */
 const appR=p=>`${(800*(1-p)+34*p).toFixed(1)}px / ${(450*(1-p)+34*p).toFixed(1)}px`;
-const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k-800,y:(r.top+r.height/2-s.top)*k-450}};
+const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=stageW/s.width,r=(btn.classList.contains('app')&&!islOpen?dock:btn).getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k-stageW/2,y:(r.top+r.height/2-s.top)*k-450}};
 /* v75 · the app's own icon leaves the bar, falls to the middle of the screen, lands, and grows into the app as clear glass; closing runs it backwards and puts the icon back in the bar */
 const ag=document.createElement('div');ag.id='appgoo';ag.innerHTML='<i></i><i></i>';stage.appendChild(ag);const agA=ag.firstChild,agB=ag.lastChild;
 const drop=document.createElement('div');drop.id='appdrop';drop.innerHTML='<i></i>';stage.appendChild(drop);const dglyph=drop.firstChild;let appBusy=false;
@@ -3199,7 +3199,7 @@ $('#appnew').addEventListener('click',()=>{const a=APPS.find(x=>x.id===live);if(
  let open=false,pick=0,secs=0,tw=null,tl=null;const PW=330,PH=132,DY=100,f2=n=>String(n).padStart(2,'0');
  const flip=(el,v)=>{if(el.textContent===v)return;if(still){el.textContent=v;return}gsap.timeline().to(el,{rotationX:90,duration:.1,ease:'power2.in',transformPerspective:300}).add(()=>el.textContent=v).fromTo(el,{rotationX:-90},{rotationX:0,duration:.3,ease:'back.out(2.4)'})};
  const show=()=>{flip($('#cpS'),f2(pick+1));flip($('#cpT'),secs?String(secs):'يدوي')};
- const box=()=>{const s=stage.getBoundingClientRect(),k=1600/s.width,r=cnt.getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k,y:(r.top+r.height/2-s.top)*k,w:r.width*k,h:r.height*k}};
+ /* v171 · the stage is stageW wide (not 1600) since the fluid layout: measure in its real units so the drop leaves the counter's own centre on every screen */const box=()=>{const s=stage.getBoundingClientRect(),k=stageW/s.width,r=cnt.getBoundingClientRect();return{x:(r.left+r.width/2-s.left)*k,y:(r.top+r.height/2-s.top)*k,w:r.width*k,h:r.height*k}};
  /* auto-advance */
  const arm=()=>{if(tw)tw.kill();gsap.set(ring,{strokeDashoffset:1});cnt.classList.toggle('auto',secs>0);if(!secs)return;tw=gsap.to(ring,{strokeDashoffset:0,duration:secs,ease:'none',onComplete:()=>{if(live||modal||open){arm();return}if(cur<N-1)go(cur+1);else{secs=0;show();arm()}}})};
  window.__cnt=i=>{pick=i;if(open)show();arm()};
