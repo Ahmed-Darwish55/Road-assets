@@ -1186,6 +1186,10 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .dsv .dpv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .dsv .dpv .dimg{height:100%;width:auto;max-width:100%;min-height:0;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1.6px #e3c64a,0 18px 34px -14px rgba(0,0,0,.85)}
 .dsc:hover .dpv,.dsc:focus-visible .dpv{opacity:1;transform:none}
+
+/* v153 capabilities slide: eight entries; an entry with no "before" shows one wide panel */
+.ba .tabs{gap:7px}.ba .tab{padding:8px 18px;font-size:19px}.ba .tab .ti2{width:34px;height:34px;border-radius:10px}.ba .tab .ti2 svg{width:21px;height:21px}
+.ba .panel.solo #cb,.ba .panel.solo .arrow{display:none}.ba .panel.solo #ca{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -1567,12 +1571,14 @@ const CHALLENGES=[
  ['انتقال الأنظمة','تأخر نقل الأنظمة من البيئة الحالية إلى الخدمة السحابية للهيئة العامة للطرق.','من خلال الاستعانة بأحد مزودي الخدمات السحابية المحلية ضمن نطاق المشروع الحالي.'],
  ['البيانات','تعدد مصادر البيانات واختلاف هيكلتها وعدم مطابقتها لمواصفات الكود السعودي.','تم بناء نموذج بيانات موحد مطابق للكود السعودي للطرق.']];
 const WINS=[
- {t:'البث المباشر للكاميرات',app:'cctv',b:['المراقبة عبر برنامج مكتبي منفصل','الكاميرا «مفصولة»… دون معرفة السبب'],a:['بث مباشر من داخل المنصة نفسها','تحديد سبب الانقطاع: الراوتر أم الكاميرا']},
+ {t:'البث المباشر للكاميرات',app:'cctv',b:['المراقبة عبر برنامج مكتبي منفصل','الكاميرا «غير متصلة»… دون معرفة السبب'],a:['بث مباشر من داخل المنصة نفسها','تحديد سبب الانقطاع: الراوتر أم الكاميرا']},
  {t:'بوابة إنترنت الأشياء',b:['العدادات على الإنترنت العام بعناوين متغيّرة','قراءاتها تمرّ عبر طرف خارجي'],a:['العدادات تتصل بالمنصة مباشرة عبر MQTT','اتصال الأجهزة الميدانية عبر مسار واحد مضبوط ومراقَب']},
- {t:'النموذج الموحّد للبيانات',app:'pavement',b:['لم يكن موجودًا'],a:['يجمع أصول الطريق ودورة حياتها كاملة بهوية واحدة','892 كيانًا · 9,238 خاصية · 398 طبقة مكانية','الأصول والمسح مكتملان · الصيانة والسلامة قيد الاستكمال']},
  {t:'الذكاء الاصطناعي · GURA',b:['لم يكن موجودًا'],a:['سؤال بلغة طبيعية، وإجابة على الخريطة مع رسوم وتقرير','خمسة وكلاء: يحاور، يحلّل، يتنبأ، يلخّص، ينسّق','إثبات المفهوم يعمل على الوكيل الأول «يحاور»']},
- {t:'مبادرة تجاوز الموازين',app:'shipping',permit:1,b:['بيانات الناقلين موزّعة بين المصادر','لا صورة واحدة للشحنات على الطريق'],a:['استقبال بيانات الشحنة قبل الرحلة وبعدها','ترخيص يصدر آليًا ويصل بالبريد الإلكتروني']},
- {t:'إتاحة التطبيق للفروع',b:['التطبيق يُفتح من فرع واحد فقط','التواصل يتم هاتفيًا'],a:['التطبيق متاح من مختلف الفروع']}];
+ {t:'مبادرة تحفيز الناقلين',app:'shipping',permit:1,b:['بيانات الناقلين موزّعة بين المصادر','لا صورة واحدة للشحنات على الطريق'],a:['استقبال بيانات الشحنة قبل الرحلة وبعدها','ترخيص يصدر آليًا ويصل بالبريد الإلكتروني']},
+ {t:'إتاحة التطبيق للفروع',b:['التطبيق يُفتح من فرع واحد فقط','التواصل يتم هاتفيًا'],a:['التطبيق متاح من مختلف الفروع']},
+ {t:'CitX Pulse',b:[],a:['الصورة التشغيلية المشتركة على المستوى الوطني: خريطة لحظية للشبكة ومتابعة الحوادث','سياق الكاميرات والأجهزة، وتحليلات المرور والمسارات','استقبال بيانات الأجهزة الميدانية عبر Apache Kafka المدمج']},
+ {t:'Guardian',b:[],a:['حوكمة وأمن البيانات المكانية فوق بنية GIS في الهيئة','صلاحيات على مستوى الخريطة والطبقة والخاصية والنطاق المكاني','إضافة الطبقات وفهرستها، وروابط OGC آمنة ترث الصلاحيات']},
+ {t:'Keycloak',b:[],a:['إدارة الهوية والصلاحيات (IAM)','الربط مع مزوّد الهوية المؤسسي للهيئة','إدارة الأدوار والمجموعات، والتحكم في الجلسات']}];
 const LIVE='https://itscc.darms.com.sa/ma-app-new/';
 const APPS=[{id:'cop',n:'الصورة التشغيلية المشتركة',i:'cop',u:LIVE},{id:'cctv',n:'الكاميرات',i:'cam',m:1,u:LIVE+'cctvStream/'},{id:'dms',n:'اللوحات الإرشادية',i:'vms',u:LIVE+'dms/'},{id:'traffic',n:'المرور والأحداث',i:'warn',u:LIVE+'traffic/'},{id:'shipping',n:'محطات الوزن والشحن',i:'truck',m:1,u:LIVE+'shipping/'},{id:'pavement',n:'متابعة الأصول',i:'road',m:1,u:LIVE+'assets/'}];
 const HUB=[['الكاميرات',1],['العدادات المرورية',1],['الشاشات المرورية',1],['الأرصاد',1],['الشحن والموازين',1],['سجل الأصول',1],['الصيانة',0],['التطبيق الميداني',0],['منظومة الحج والعمرة',0]];
@@ -1594,7 +1600,7 @@ const ENTITIES=['اللجنة العليا للحج والعمرة','الهيئ�
 const FIELD=['بيانات الجهاز والموقع','متابعة المسار','التحكم بالكاميرات','إسناد المهام للمقاولين','إجراءات التشغيل للفرق الميدانية'];
 
 const CH_I=['shield','antenna','team','link','cloud','db'];
-const WIN_I=['cam','antenna','road','bolt','scale','building'];
+const WIN_I=['cam','antenna','bolt','scale','building','cop','shield','id'];
 const HUB_I=['cam','bars','vms','rain','scale','road','tool','phone','pin'];
 const IG_I=['cam','vms','bars','rain','tasks','chat','mail','scale','building','route','map','pin','phone'];
 const ST_I={next:'clock',done:'checkC',prog:'sync',add:'plusC',hold:'pause',late:'alertC',swap:'swap'};
@@ -1954,7 +1960,7 @@ add(2,'التكاملات','نقاط التكامل… <em>ما تمّ ربطه 
       loop('#igOrb',{strokeDashoffset:-1,duration:60,ease:'none',repeat:-1});loop('#igGlow',{opacity:.7,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'})},3)});
 
 /* 6 before / after */
-add(3,'ما تحقّق','لم يكن موجودًا… <em>وأصبح موجودًا</em>',`<div class="ba"><div class="tabs" role="tablist">${WINS.map((w,i)=>`<button class="tab pop" role="tab" aria-selected="${i==0}" data-i="${i}"><span class="n">0${i+1}</span><span class="ti2">${ic(WIN_I[i])}</span>${w.t}</button>`).join('')}</div>
+add(3,'ما تحقّق','القدرات <em>الحالية</em>',`<div class="ba"><div class="tabs" role="tablist">${WINS.map((w,i)=>`<button class="tab pop" role="tab" aria-selected="${i==0}" data-i="${i}"><span class="n">0${i+1}</span><span class="ti2">${ic(WIN_I[i])}</span>${w.t}</button>`).join('')}</div>
  <div class="panel"><div class="pc before" id="cb"><small>${ic('xC','currentColor',2)}قبل</small><h3></h3><ul></ul><span class="wm" id="cbW"></span></div>
  <div class="arrow"><svg viewBox="0 0 56 56" fill="none" stroke="var(--gold-hi)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 28H12M24 14L10 28l14 14"/></svg></div>
  <div class="pc after" id="ca"><small>${ic('checkC','currentColor',2)}الآن</small><h3></h3><ul></ul><span class="wm" id="caW"></span></div>
@@ -1963,7 +1969,7 @@ add(3,'ما تحقّق','لم يكن موجودًا… <em>وأصبح موجود
   tl.add(()=>showWin(win),.5)});
 let win=0;
 function showWin(i,anim=true){win=i;const w=WINS[i];$$('.ba .tab').forEach((t,k)=>t.setAttribute('aria-selected',k==i));
-  const fill=(c,arr)=>{$('h3',c).textContent=w.t;$('ul',c).innerHTML=arr.map(x=>`<li>${x}</li>`).join('')};fill($('#cb'),w.b);fill($('#ca'),w.a);
+  const fill=(c,arr)=>{$('h3',c).textContent=w.t;$('ul',c).innerHTML=arr.map(x=>`<li>${x}</li>`).join('')};fill($('#cb'),w.b);fill($('#ca'),w.a);$('.ba .panel').classList.toggle('solo',!w.b.length);
   $('#permitB').style.display=w.permit?'':'none';$('#go').style.display=w.app?'':'none';$('#caW').style.display=w.a.length>2?'none':'';$('#caW').innerHTML=ic(WIN_I[i],'currentColor',1.3);$('#cbW').innerHTML=ic(WIN_I[i],'currentColor',1.3);
   if(anim&&!still){gsap.fromTo('#cb',{x:40,opacity:0},{x:0,opacity:1,duration:.45,ease:'power2.out'});gsap.fromTo('.arrow svg',{x:30,opacity:0},{x:0,opacity:1,duration:.4,delay:.25});
     gsap.fromTo('#ca',{scale:.82,opacity:0,transformOrigin:'100% 50%'},{scale:1,opacity:1,duration:.7,delay:.35,ease:'back.out(1.6)'});gsap.fromTo('#ca li',{x:24,opacity:0},{x:0,opacity:1,duration:.4,stagger:.12,delay:.6});gsap.fromTo('#caW svg',{scale:.5,rotate:-15,opacity:0},{scale:1,rotate:0,opacity:.2,duration:.9,delay:.7,ease:'back.out(1.8)'})}}
@@ -2007,7 +2013,7 @@ add(3,'العدادات المرورية','رحلة القراءة: <em>من ا�
   loop('#cjClk',{rotation:360,transformOrigin:'50% 50%',duration:6,ease:'none',repeat:-1});loop('#cjOpen',{scale:1.12,transformOrigin:'50% 50%',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'});});
 
 /* 9 weigh initiative */
-add(3,'مبادرة تجاوز الموازين','شاحنة مرخّصة… <em>تعبر دون توقف</em>',`<div class="fill">
+add(3,'مبادرة تحفيز الناقلين','شاحنة مرخّصة… <em>تعبر دون توقف</em>',`<div class="fill">
  <svg id="wim" viewBox="135 0 1083 226" style="width:100%;height:282px;display:block" aria-hidden="true">
 <defs><linearGradient id="wAsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3532"/><stop offset="1" stop-color="#141b19"/></linearGradient>
 <linearGradient id="wCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63a08e"/><stop offset=".55" stop-color="#4D7F71"/><stop offset="1" stop-color="#2f5148"/></linearGradient>
