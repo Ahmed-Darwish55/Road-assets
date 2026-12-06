@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, PSHOT, ic, shotImg, shotNow, stage, still } = deck;
+  const { $, $$, PSHOT, ic, ill, shotImg, shotNow, stage, still } = deck;
   const { personaViews, personas } = deck.data;
   /* 11 personas */
   return {
@@ -19,8 +19,11 @@ export default defineScene((deck) => {
         $("#pscreen").innerHTML = personas[i][2]
           .map((v) => {
             const m = personaViews[v] || ["screen", "dash"];
-            const k = PSHOT[v];
-            return `<div class="v${k ? " vs" : ""}"${k ? ` data-k="${k}" tabindex="0" role="button"` : ""}><div class="vh">${k ? shotImg(k, "vimg") : ""}<span class="vi">${ic(m[0], "currentColor", 1.7)}</span></div><span class="vt">${v}</span></div>`;
+            const k =
+              PSHOT[
+                v
+              ]; /* the drawn tile as before; where the design file has the real screen, hovering shows it over the drawing and a click enlarges it */
+            return `<div class="v${k ? " vs" : ""}"${k ? ` data-k="${k}" tabindex="0" role="button"` : ""}><div class="vh"><span class="vi">${ic(m[0], "currentColor", 1.7)}</span>${ill(m[1])}</div><span class="vt">${v}</span>${k ? `<span class="vpv">${shotImg(k, "vimg")}</span>` : ""}</div>`;
           })
           .join("");
         a &&
