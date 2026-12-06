@@ -35,7 +35,7 @@ export default defineScene((deck) => {
     })
     .join("")}
   <g id="chCar"><ellipse cx="57" cy="1" rx="62" ry="4.5" fill="#000" opacity=".4"/><g transform="scale(.95)"><path d="M0 -12L3 -24Q5 -29 13 -30L34 -33L48 -47Q52 -51 60 -51H90Q98 -51 102 -46L112 -32Q120 -30 120 -23V-12Z" fill="#e3c64a" stroke="#8a7308" stroke-width="1.5"/><path d="M40 -35L51 -47H70V-35ZM74 -47H90Q95 -47 98 -43L104 -35H74Z" fill="#35594f"/><rect x="1" y="-25" width="6" height="5" rx="1.5" fill="#fff8c9"/><rect x="0" y="-15" width="120" height="4" fill="#4c5553"/>${[26, 96].map((x) => `<g transform="translate(${x} -11)"><circle r="11" fill="#0c1211"/><g class="whl"><circle r="6" fill="#c9d0cd"/><path d="M0 -5V5M-5 0H5" stroke="#59625f" stroke-width="1.3"/></g></g>`).join("")}</g></g></svg>
- <div class="chp"><div class="chq"><small><span id="chN"></span></small><h3 id="chT"></h3><p id="chD"></p></div><button class="chsol" id="chS"><span class="chlock">${ic("barrier", "currentColor", 1.6)}</span><div class="chans"><small>${ic("checkC", "currentColor", 2.2)}كيف تجاوزناه</small><p id="chAns"></p></div></button></div></div>`,
+ <div class="chp"><div class="chq"><small><span id="chN"></span></small><h3 id="chT"></h3><p id="chD"></p></div><button class="chsol" id="chS"><span class="chlock">${ic("barrier", "currentColor", 1.6)}</span><div class="chans"><small>${ic("checkC", "currentColor", 2.2)}كيف تجاوزناه<b class="chlead" id="chLead"></b></small><div id="chAns"></div></div></button></div></div>`,
     on: (tl, sc) => {
       const gs = $$(".chg", sc),
         done = new Set();
@@ -74,8 +74,10 @@ export default defineScene((deck) => {
         $("#chN").textContent = "التحدي " + (i + 1) + " من " + challenges.length;
         $("#chT").textContent = c[0];
         $("#chD").textContent = c[1];
-        $("#chAns").textContent = c[2];
-        $("#chS").style.display = c[2] ? "" : "none";
+        $("#chLead").textContent = c[3] ? "· " + c[3] : "";
+        $("#chAns").innerHTML = c[2]
+          .map((p) => `<span class="chpt"><i>${ic(p[0], "currentColor", 1.8)}</i><span>${p[1]}</span></span>`)
+          .join("");
         $("#chS").classList.toggle("open", done.has(i));
         if (!still)
           gsap.fromTo(
@@ -125,20 +127,36 @@ export default defineScene((deck) => {
         const n = done.size;
         $("#gateT").textContent = n + " / " + challenges.length;
         $("#chS").classList.add("open");
-        if (!still)
+        if (!still) {
           gsap.fromTo(
-            ".chans",
+            ".chans small",
             {
-              y: 14,
+              y: 10,
               opacity: 0,
             },
             {
               y: 0,
               opacity: 1,
-              duration: 0.4,
-              delay: 0.15,
+              duration: 0.35,
+              delay: 0.12,
             },
           );
+          gsap.fromTo(
+            ".chpt",
+            {
+              x: 22,
+              opacity: 0,
+            },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.4,
+              delay: 0.22,
+              stagger: 0.1,
+              ease: "power2.out",
+            },
+          );
+        }
         gsap.delayedCall(0.35 * d(), carTo);
         if (n == challenges.length) {
           gsap.to("#chFlag,#chFk", {
