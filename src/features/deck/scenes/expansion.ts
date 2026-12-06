@@ -35,6 +35,7 @@ export default defineScene((deck) => {
    .join("")}
  <!-- the junction -->
  <g id="exHub"><circle cx="677" cy="270" r="96" fill="#1d2623" stroke="#B99C16" stroke-width="4"/><circle id="exRing" cx="677" cy="270" r="80" fill="none" stroke="#f3f1e8" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="14 12"/><circle cx="677" cy="270" r="62" fill="#4D7F71" stroke="#e3c64a" stroke-width="3.5"/>${gisIn(677, 270, 60, "contour")}${gisTx(677, 270, 60)}</g>
+ <g class="excap"><rect x="487" y="478" width="380" height="44" rx="22" fill="var(--cb)" stroke="var(--gold-hi)" stroke-width="1.6"/><text x="677" y="507" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">رفع قدرات المنصة وفق احتياجات الهيئة</text></g>
  <!-- destinations: one road sign per system -->
  ${expansion
    .map((e, i) => {
