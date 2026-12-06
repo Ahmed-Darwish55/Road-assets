@@ -44,7 +44,7 @@ export default defineScene((deck) => {
  <rect x="90" y="-100" width="170" height="66" rx="3" fill="url(#wBox)" stroke="#8d9694" stroke-width="1.2"/><path d="M118 -100V-34M146 -100V-34M174 -100V-34M202 -100V-34M230 -100V-34" stroke="#aeb7b4" stroke-width="1"/><rect x="90" y="-52" width="170" height="6" fill="#4D7F71"/><rect x="90" y="-46" width="170" height="2.5" fill="#B99C16"/><rect x="90" y="-36" width="170" height="5" fill="#5f696d"/>
  <path d="M150 -30V-7M145 -7H155" stroke="#2c3436" stroke-width="3" stroke-linecap="round"/><rect x="182" y="-30" width="76" height="6" fill="#1b2224"/><rect x="254" y="-30" width="6" height="16" rx="1" fill="#2c3436"/><rect x="258" y="-42" width="3.5" height="6" fill="#e0564a"/>
  <g transform="translate(34 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(100 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(127 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(204 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(234 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g>
- <g id="okb"><g transform="translate(0 -8)"><path d="M134 -108l8 9 8 -9z" fill="#4D7F71"/><rect x="-2" y="-146" width="272" height="38" rx="19" fill="#4D7F71" stroke="#e3c64a" stroke-width="2"/><circle cx="248" cy="-127" r="12" fill="#e3c64a"/><path d="M242.500 -127l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="-121" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">مرخّصة · تعبر دون توقف</text></g></g></g><g id="wstamp" opacity="0"><g transform="rotate(-6 219 44)"><rect x="141" y="18" width="156" height="52" rx="10" fill="none" stroke="var(--gold-hi)" stroke-width="2.5"/><rect x="147" y="24" width="144" height="40" rx="6" fill="none" stroke="var(--gold-hi)" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="273" cy="44" r="11" fill="#e3c64a"/><path d="M267.500 44l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="51" text-anchor="middle" font-size="20" font-weight="900" fill="var(--gold-hi)">تم الإطلاق</text></g></g></svg><div class="wlch" id="wlch"><span class="wlw"><button class="wlb" id="wlb" aria-label="إطلاق المبادرة"><svg class="wring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="rgba(227,198,74,.35)" stroke-width="2" stroke-dasharray="3 7"/><circle id="wprog" cx="60" cy="60" r="56" fill="none" stroke="#e3c64a" stroke-width="4" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352" transform="rotate(-90 60 60)"/></svg><span class="wlc">${ic("rocket", "currentColor", 1.7)}</span></button><span class="wfx"><span class="wsh" id="wsh"></span>${[...Array(16)].map((_, k) => `<i class="wsk" style="--a:${k * 22.5}deg"></i>`).join("")}</span></span><b class="wlt">إطلاق المبادرة</b></div></div>
+ <g id="okb"><g transform="translate(0 -8)"><path d="M134 -108l8 9 8 -9z" fill="#4D7F71"/><rect x="-2" y="-146" width="272" height="38" rx="19" fill="#4D7F71" stroke="#e3c64a" stroke-width="2"/><circle cx="248" cy="-127" r="12" fill="#e3c64a"/><path d="M242.500 -127l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="-121" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">مرخّصة · تعبر دون توقف</text></g></g></g><g id="wstamp" opacity="0"><g transform="rotate(-6 219 44)"><rect x="141" y="18" width="156" height="52" rx="10" fill="none" stroke="var(--gold-hi)" stroke-width="2.5"/><rect x="147" y="24" width="144" height="40" rx="6" fill="none" stroke="var(--gold-hi)" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="273" cy="44" r="11" fill="#e3c64a"/><path d="M267.500 44l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="51" text-anchor="middle" font-size="20" font-weight="900" fill="var(--gold-hi)">تم الإطلاق</text></g></g></svg><div class="wlch" id="wlch"><i class="wrb l"></i><i class="wrb r"></i><span class="wlw"><button class="wlb" id="wlb" aria-label="إطلاق المبادرة"><svg class="wsc" viewBox="0 0 64 64" fill="none" stroke="#1a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="wbA"><path d="M32 32L59 27.500V31.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 40.500"/><circle cx="11.500" cy="44" r="6.500"/></g><g id="wbB"><path d="M32 32L59 36.500V32.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 23.500"/><circle cx="11.500" cy="20" r="6.500"/></g><circle cx="32" cy="32" r="2.200" fill="#1a1a12" stroke="none"/></svg></button><span class="wfx"><span class="wsh" id="wsh"></span>${[...Array(16)].map((_, k) => `<i class="wsk" style="--a:${k * 22.5}deg"></i>`).join("")}</span></span><b class="wlt">إطلاق المبادرة</b></div></div>
  ${flow([
    ["الناقل يرسل بيانات الشحنة", "قبل الرحلة", "1", "send"],
    ["يصدر الترخيص آليًا", "برقم ورمز تحقق", "2", "doc"],
@@ -259,8 +259,19 @@ export default defineScene((deck) => {
           opacity: 1,
           y: 0,
         });
-        gsap.set("#wprog", {
-          strokeDashoffset: 352,
+        gsap.set($$(".wrb", sc), {
+          rotation: 0,
+          y: 0,
+          scaleX: 1,
+          opacity: 1,
+        });
+        gsap.set("#wbA", {
+          rotation: -13,
+          svgOrigin: "32 32",
+        });
+        gsap.set("#wbB", {
+          rotation: 13,
+          svgOrigin: "32 32",
         });
         gsap.set("#wsh", {
           scale: 0,
@@ -276,11 +287,20 @@ export default defineScene((deck) => {
         gsap.set("#trk", {
           x: 720,
         });
-        deck.loop(".wring", {
-          rotation: 360,
-          transformOrigin: "50% 50%",
-          duration: 14,
-          ease: "none",
+        deck.loop("#wbA", {
+          rotation: -5,
+          svgOrigin: "32 32",
+          duration: 0.9,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+        deck.loop("#wbB", {
+          rotation: 5,
+          svgOrigin: "32 32",
+          duration: 0.9,
+          ease: "sine.inOut",
+          yoyo: true,
           repeat: -1,
         });
         deck.loop("#wlb", {
@@ -296,12 +316,14 @@ export default defineScene((deck) => {
         sc.dataset.l = 1;
         const L = gsap.timeline();
         deck.loops.push(L);
+        gsap.killTweensOf("#wbA,#wbB,#wlb");
         L.to(
-          "#wprog",
+          "#wbA,#wbB",
           {
-            strokeDashoffset: 0,
-            duration: 0.55,
-            ease: "power2.inOut",
+            rotation: 0,
+            svgOrigin: "32 32",
+            duration: 0.16,
+            ease: "power2.in",
           },
           0,
         )
@@ -309,20 +331,46 @@ export default defineScene((deck) => {
             "#wlb",
             {
               scale: 0.9,
-              duration: 0.25,
-              ease: "power2.out",
+              duration: 0.16,
+              ease: "power2.in",
             },
             0,
           )
           .to(
-            "#wlb",
+            ".wrb.l",
             {
-              scale: 1.5,
+              rotation: 22,
+              y: 60,
+              scaleX: 0.93,
               opacity: 0,
-              duration: 0.45,
+              transformOrigin: "0% 50%",
+              duration: 1,
               ease: "power2.in",
             },
-            0.5,
+            0.16,
+          )
+          .to(
+            ".wrb.r",
+            {
+              rotation: -22,
+              y: 60,
+              scaleX: 0.93,
+              opacity: 0,
+              transformOrigin: "100% 50%",
+              duration: 1,
+              ease: "power2.in",
+            },
+            0.16,
+          )
+          .to(
+            "#wlb",
+            {
+              scale: 1.35,
+              opacity: 0,
+              duration: 0.5,
+              ease: "power2.out",
+            },
+            0.16,
           )
           .to(
             ".wlt",
@@ -331,7 +379,7 @@ export default defineScene((deck) => {
               y: 10,
               duration: 0.3,
             },
-            0.4,
+            0.16,
           )
           .fromTo(
             "#wsh",
@@ -345,7 +393,7 @@ export default defineScene((deck) => {
               duration: 1.5,
               ease: "power2.out",
             },
-            0.75,
+            0.2,
           )
           .fromTo(
             $$(".wsk", sc),
@@ -363,7 +411,7 @@ export default defineScene((deck) => {
                 from: "random",
               },
             },
-            0.75,
+            0.2,
           )
           .to(
             mute,
@@ -372,7 +420,7 @@ export default defineScene((deck) => {
               duration: 1.2,
               ease: "power2.out",
             },
-            0.8,
+            0.3,
           )
           .set(
             "#wlch",
