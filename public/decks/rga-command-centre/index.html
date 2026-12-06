@@ -1351,6 +1351,7 @@ a.madar{color:inherit;text-decoration:none;transition:transform .3s}a.madar:hove
 .f3sl{stroke:var(--itr);stroke-linecap:round}.f3oc{fill:none;stroke:var(--itr)}.f3fh{stroke:#7fd9bf}:root[data-theme="light"] .f3fh{stroke:#2c6a5c}
 #f3white{position:fixed;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0,#f2fffa 45%,#c9f2e4 100%);opacity:0;pointer-events:none;z-index:9999}
 #fin3{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 79%,transparent 84%);mask-image:linear-gradient(to bottom,#000 0,#000 79%,transparent 84%)}
+#f3warpx{position:fixed;inset:-60%;pointer-events:none;z-index:9998;opacity:0;background:repeating-conic-gradient(from 0deg at var(--fx) var(--fy),rgba(191,245,227,0) 0deg,rgba(191,245,227,.55) .35deg,rgba(255,255,255,.9) .5deg,rgba(191,245,227,0) .9deg,rgba(191,245,227,0) 4.7deg,rgba(227,198,74,.5) 5deg,rgba(227,198,74,0) 5.4deg,rgba(191,245,227,0) 9deg);-webkit-mask-image:radial-gradient(circle at var(--fx) var(--fy),transparent 0,transparent 6%,#000 30%);mask-image:radial-gradient(circle at var(--fx) var(--fy),transparent 0,transparent 6%,#000 30%)}
 </style>
 </head>
 <body>
@@ -3683,7 +3684,7 @@ function finale3(tl,sc){const g=$('#fin3',sc),C=[821,414],K=2.3,YL=146,HB=124,q=
     /* v189 · the whole screen moves, not only the gateway: a ground that runs under us on both sides of the road, rings of the tunnel that pass the gate and reach the edges, and long streaks across the screen */
     const fg=el('g',{id:'f3floor'},m);[150,205,275,365,480,640,860,1200].forEach(x=>[-1,1].forEach(sg=>el('path',{d:`M120 120L${120+sg*x} ${120+YL}`,stroke:'url(#f3gr)','stroke-width':.6,fill:'none'},fg)));for(let k=0;k<10;k++)el('line',{class:'f3fh',x1:-300,x2:540},fg);
     const og=el('g',{id:'f3or'},m);for(let k=0;k<5;k++)el('circle',{cx:120,cy:120,r:110,class:'f3oc'},og);
-    const sg=el('g',{id:'f3sw'},m);for(let k=0;k<80;k++)el('line',{class:'f3sl'},sg);
+    const sg=el('g',{id:'f3sw'},m);for(let k=0;k<54;k++)el('line',{class:'f3sl'},sg);
     const ry=el('g',{id:'f3rays'},m);for(let k=0;k<14;k++){const a=k*360/14+(k%2?7:0),wd=k%3?5:9;el('path',{d:`M120 120L${120-wd} -90H${120+wd}Z`,fill:'url(#f3ry)',transform:`rotate(${a} 120 120)`,opacity:k%2?.5:.9},ry)}
     const du=el('g',{id:'f3dust'},m);for(let k=0;k<30;k++)el('circle',{class:'f3du'},du);
     el('circle',{cx:120,cy:120,r:118,class:'inout'},m);
@@ -3697,26 +3698,34 @@ function finale3(tl,sc){const g=$('#fin3',sc),C=[821,414],K=2.3,YL=146,HB=124,q=
     const pw=el('g',{transform:'translate(120 118) scale(1.35) translate(-144 -66)'},m),pin=el('g',{id:'f3pin'},pw);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z',fill:'#e3c64a',stroke:'#fff3b0','stroke-width':.8},pin);el('circle',{cx:144,cy:45,r:4.6,fill:'#10201c'},pin);
     el('rect',{id:'f3flash',x:-200,y:-200,width:2000,height:1300,fill:'#fff',opacity:0},g);
     /* the mark and the button open the platform; pointing at the gateway wakes it, pressing drives into it */
-    const en=$('#fEnter',sc),go=$('#fGo',sc),wake=on=>{if(still||sc._drv)return;gsap.to('#f3w',{scale:on?1.06:1,svgOrigin:C.join(' '),duration:.7,ease:on?'back.out(1.8)':'power3.out'});gsap.to('#f3rays',{opacity:on?1:.55,duration:.5});if(sc._tn)gsap.to(sc._tn,{timeScale:on?2.6:1,duration:.6});gsap.to(go,{scale:on?1.06:1,duration:.5,ease:'back.out(2)'})},
-     drive=e=>{if(still)return;if(sc._pass){sc._pass=0;return}e.preventDefault();if(sc._drv)return;sc._drv=1;const href=e.currentTarget.href,fit=$('#fit'),r=$('#f3core',sc).getBoundingClientRect(),fx=r.left+r.width/2,fy=r.top+r.height/2;
-       let fl=$('#f3white');if(!fl){fl=document.createElement('div');fl.id='f3white';document.body.appendChild(fl)}
-       if(sc._tn)gsap.to(sc._tn,{timeScale:9,duration:.4});
-       gsap.timeline({onComplete:()=>{sc._drv=0}}).to(fit,{scale:22,transformOrigin:`${fx}px ${fy}px`,duration:1.05,ease:'power3.in'},0).to(fl,{opacity:1,duration:.4,ease:'power2.in'},.68)
-        .call(()=>{let w=null;try{w=window.open(href,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}}else sc._pass=1},null,1.08)
-        .set(fit,{scale:1,clearProps:'transform,transformOrigin'},1.5).call(()=>sc._tn&&gsap.to(sc._tn,{timeScale:1,duration:1}),null,1.5).fromTo('#f3w',{scale:.5},{scale:1,svgOrigin:C.join(' '),duration:1.6,ease:'expo.out'},1.5).to(fl,{opacity:0,duration:1.1,ease:'power2.out'},1.55)};
+    const en=$('#fEnter',sc),go=$('#fGo',sc),wake=on=>{if(still||sc._drv)return;gsap.to('#f3w',{scale:on?1.06:1,svgOrigin:C.join(' '),duration:.7,ease:on?'back.out(1.8)':'power3.out'});gsap.to('#f3rays',{opacity:on?1:.55,duration:.5});if(sc._tn)gsap.to(sc._tn,{timeScale:on?1.7:1,duration:.8});gsap.to(go,{scale:on?1.06:1,duration:.5,ease:'back.out(2)'})},
+     /* v190 · a press flies the whole site into the gateway: a short pull-back, then a steady exponential dive into the centre with speed streaks over the whole window; the light takes over, and the platform is already open inside the deck when it clears — no second window popping up */
+     drive=e=>{if(still)return;e.preventDefault();if(sc._drv)return;sc._drv=1;const fit=$('#fit'),r=$('#f3core',sc).getBoundingClientRect(),fx=r.left+r.width/2,fy=r.top+r.height/2,z={v:0},Z0=Math.log(.93),Z1=Math.log(48),put=()=>{fit.style.transform=`scale(${Math.exp(z.v).toFixed(4)})`};
+       let fl=$('#f3white'),wp=$('#f3warpx');if(!fl){wp=document.createElement('div');wp.id='f3warpx';document.body.appendChild(wp);fl=document.createElement('div');fl.id='f3white';document.body.appendChild(fl)}
+       fit.style.transformOrigin=`${fx}px ${fy}px`;const ox=fx+innerWidth*.6,oy=fy+innerHeight*.6;wp.style.setProperty('--fx',ox+'px');wp.style.setProperty('--fy',oy+'px');gsap.set(wp,{opacity:0,scale:1,rotation:0,transformOrigin:`${ox}px ${oy}px`});
+       if(sc._tn)gsap.to(sc._tn,{timeScale:14,duration:1.2,ease:'power2.in'});
+       gsap.timeline({onComplete:()=>{sc._drv=0}})
+        .to(z,{v:Z0,duration:.38,ease:'power2.out',onUpdate:put},0)
+        .to(z,{v:Z1,duration:1.75,ease:'power1.in',onUpdate:put},.38)
+        .to(wp,{opacity:.85,duration:.9,ease:'power2.in'},.5).to(wp,{scale:2.6,rotation:18,duration:1.7,ease:'power2.in'},.45)
+        .to(fl,{opacity:1,duration:.5,ease:'power2.in'},1.65)
+        .call(()=>{openAppNow('cop',go)},null,2.16)
+        .call(()=>{z.v=Math.log(1.22);put();if(sc._tn)sc._tn.timeScale(1);gsap.set(wp,{opacity:0})},null,2.2)
+        .to(z,{v:0,duration:1.5,ease:'expo.out',onUpdate:put},2.2).to(fl,{opacity:0,duration:1.3,ease:'power2.out'},2.25)
+        .call(()=>{fit.style.transform='';fit.style.transformOrigin=''},null,3.75)};
     [en,go].forEach(e=>{if(!e)return;e.addEventListener('mouseenter',()=>wake(true));e.addEventListener('mouseleave',()=>wake(false));e.addEventListener('focus',()=>wake(true));e.addEventListener('blur',()=>wake(false));e.addEventListener('click',drive)})}
   const rings=$$('.intr',g),wk=$$('.inwk',g),dh=$$('.indh',g),rf=$$('.inrf',g),du=$$('.f3du',g),fh=$$('.f3fh',g),oc=$$('.f3oc',g),sl=$$('.f3sl',g),o={p:.4},fr=x=>x-Math.floor(x),Y=t=>120+YL*Math.pow(t,2.4),HW=y=>HB*(y-120)/YL,
    draw=()=>{const p=o.p;rings.forEach((c,k)=>{const t=fr(p+k/8),e=Math.pow(t,2.3);c.setAttribute('r',(3+97*e).toFixed(2));c.style.opacity=(t<.12?t/.12:1-Math.pow(t,4))*.8;c.style.strokeWidth=.3+2.4*e});
-    wk.forEach((l,k)=>{const a=k*2.399,t=fr(p*(1+(k%3))+k*.137),r0=4+98*t*t,r1=r0+(10+k%5*7)*t,cs=Math.cos(a),sn=Math.sin(a);l.setAttribute('x1',(120+cs*r0).toFixed(1));l.setAttribute('y1',(120+sn*r0).toFixed(1));l.setAttribute('x2',(120+cs*r1).toFixed(1));l.setAttribute('y2',(120+sn*r1).toFixed(1));l.style.opacity=t*.9});
+    wk.forEach((l,k)=>{const a=k*2.399,t=fr(p*(1+(k%2))+k*.137),r0=4+98*t*t,r1=r0+(10+k%5*7)*t,cs=Math.cos(a),sn=Math.sin(a);l.setAttribute('x1',(120+cs*r0).toFixed(1));l.setAttribute('y1',(120+sn*r0).toFixed(1));l.setAttribute('x2',(120+cs*r1).toFixed(1));l.setAttribute('y2',(120+sn*r1).toFixed(1));l.style.opacity=t*.9});
     du.forEach((c,k)=>{const a=k*2.399+.7,t=fr(p*.5+k*.173),r=104+230*t*t;c.setAttribute('cx',(120+Math.cos(a)*r).toFixed(1));c.setAttribute('cy',(120+Math.sin(a)*r*.62).toFixed(1));c.setAttribute('r',(.4+1.5*t).toFixed(2));c.style.opacity=Math.sin(t*Math.PI)*.5});
-    sl.forEach((l,k)=>{const a=k*2.399+.2,t=fr(p*(.6+(k%4)*.25)+k*.091),r0=106+400*t*t,r1=r0+14+80*t,cs=Math.cos(a),sn=Math.sin(a);l.setAttribute('x1',(120+cs*r0).toFixed(1));l.setAttribute('y1',(120+sn*r0).toFixed(1));l.setAttribute('x2',(120+cs*r1).toFixed(1));l.setAttribute('y2',(120+sn*r1).toFixed(1));l.style.opacity=Math.sin(t*Math.PI)*.32;l.style.strokeWidth=.4+1.1*t});
+    sl.forEach((l,k)=>{const a=k*2.399+.2,t=fr(p*(1+(k%2))+k*.091),r0=106+400*t*t,r1=r0+14+80*t,cs=Math.cos(a),sn=Math.sin(a);l.setAttribute('x1',(120+cs*r0).toFixed(1));l.setAttribute('y1',(120+sn*r0).toFixed(1));l.setAttribute('x2',(120+cs*r1).toFixed(1));l.setAttribute('y2',(120+sn*r1).toFixed(1));l.style.opacity=Math.sin(t*Math.PI)*.24;l.style.strokeWidth=.4+1.1*t});
     oc.forEach((c,k)=>{const t=fr(p*.5+k/5);c.setAttribute('r',(102+400*t*t).toFixed(1));c.style.opacity=Math.min(1,t*8)*(1-t)*.32;c.style.strokeWidth=.6+2*t});
     fh.forEach((l,k)=>{const t=fr(p+k/10),y=Y(t).toFixed(2),yb=120+YL;l.setAttribute('y1',y);l.setAttribute('y2',y);l.style.opacity=Math.min(1,t*t*6)*.2*(y>yb-30?Math.max(0,(yb-y)/30):1);l.style.strokeWidth=.3+1*t});
     dh.forEach((e,k)=>{const t=fr(p+k/9),y1=Y(t),y2=Y(Math.min(1,t+.05)),a=HW(y1)*.035,b=HW(y2)*.035,yb=120+YL;e.setAttribute('d',`M${(120-a).toFixed(2)} ${y1.toFixed(2)}H${(120+a).toFixed(2)}L${(120+b).toFixed(2)} ${y2.toFixed(2)}H${(120-b).toFixed(2)}Z`);e.style.opacity=Math.min(1,t*6)*(y2>yb-30?Math.max(0,(yb-y2)/30):1)});
     rf.forEach((c,k)=>{const t=fr(p+(k>>1)/8+.06),y=Y(t),h=HW(y)*1.07,yb=120+YL;c.setAttribute('cx',(120+(k%2?h:-h)).toFixed(2));c.setAttribute('cy',y.toFixed(2));c.setAttribute('r',(.3+2.4*(y-120)/YL).toFixed(2));c.style.opacity=Math.min(1,t*5)*(y>yb-36?Math.max(0,(yb-y)/36):1)})};
   draw();sc._drv=0;gsap.set('#f3w',{scale:1,svgOrigin:C.join(' ')});gsap.set(q('.f3t'),{opacity:1});
-  if(!still){sc._tn=gsap.to(o,{p:'+=1',duration:3.2,ease:'none',repeat:-1,onUpdate:draw});loops.push(sc._tn);sc._tn.timeScale(5);gsap.to(sc._tn,{timeScale:1,duration:3.4,ease:'power2.out'});
-   loops.push(gsap.fromTo('#f3d',{scale:.985},{scale:1.04,svgOrigin:C.join(' '),duration:7,ease:'sine.inOut',yoyo:true,repeat:-1}))}
+  if(!still){sc._tn=gsap.to(o,{p:'+=4000',duration:32000,ease:'none',onUpdate:draw});loops.push(sc._tn);sc._tn.timeScale(2.2);gsap.to(sc._tn,{timeScale:1,duration:3.4,ease:'power2.out'});
+   loops.push(gsap.fromTo('#f3d',{scale:.992},{scale:1.02,svgOrigin:C.join(' '),duration:10,ease:'sine.inOut',yoyo:true,repeat:-1}))}
   /* the camera arrives from far away, the ring closes, the road shoots out towards us, then the words */
   tl.fromTo('#f3w',{scale:.16,opacity:0},{scale:1,opacity:1,svgOrigin:C.join(' '),duration:3,ease:'expo.out'},.2)
     .fromTo('#f3ring',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'},.5)
@@ -3978,6 +3987,8 @@ const centreOf=btn=>{const s=stage.getBoundingClientRect(),k=stageW/s.width,r=(b
 const ag=document.createElement('div');ag.id='appgoo';ag.innerHTML='<i></i><i></i>';stage.appendChild(ag);const agA=ag.firstChild,agB=ag.lastChild;
 const drop=document.createElement('div');drop.id='appdrop';drop.innerHTML='<i></i>';stage.appendChild(drop);const dglyph=drop.firstChild;let appBusy=false;
 const hotOf=btn=>$('.aico',btn);
+/* v190 · open an app at once, with no travel from a button — used when the finale's gateway carries us in */
+function openAppNow(id,origin){if(modal||appBusy||live)return false;const a=APPS.find(x=>x.id===id);if(!a)return false;live=id;liveBtn=origin;showApp(a);appEl.style.display='block';appEl.style.borderRadius='';gsap.set(scr,{'--sheen':0,opacity:1});gsap.set(appEl,{x:0,y:0,scale:1,scaleX:1,scaleY:1,opacity:1});gsap.set(world,{opacity:0});pillFor(a);island(false);return true}
 function openApp(id,origin){if(busy||modal||appBusy)return;const a=APPS.find(x=>x.id===id);
   if(live){if(live===id)return;live=id;showApp(a);pillFor(a);island(false);if(!still){gsap.fromTo(scr,{opacity:0},{opacity:1,duration:.45,ease:'power2.out'});gsap.fromTo(appEl,{scale:.97},{scale:1,duration:.6,ease:'elastic.out(1,.55)',overwrite:true})}return}
   const btn=origin||$(`.app[data-id="${id}"]`);live=id;liveBtn=btn;showApp(a);appEl.style.display='block';appEl.style.borderRadius='';gsap.set(scr,{'--sheen':0,opacity:1});
