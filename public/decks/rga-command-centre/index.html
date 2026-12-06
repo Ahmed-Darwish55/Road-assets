@@ -1143,6 +1143,9 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 :root[data-theme="light"] .tlt{display:block!important}
 .v .vh{transition:opacity .28s ease}
 .v.vs:hover .vh,.v.vs:focus-visible .vh{opacity:0}
+/* v139 · enlarged screen: whole image, centred, sized from the stage (900 units tall) so it fits any screen shape */
+.shotbox{inset:calc(-1 * var(--rdy,0px)) 0;background:rgba(6,11,9,.86);backdrop-filter:blur(6px)}
+.shotbox img{width:min(90%,1400px);max-height:none;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1.5px rgba(227,198,74,.9),0 40px 90px -20px #000}
 </style>
 </head>
 <body>
