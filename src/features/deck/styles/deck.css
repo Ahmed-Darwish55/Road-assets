@@ -1226,3 +1226,13 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 /* v163 finale mark = the mark of the first slide */
 #f2arc{visibility:hidden}
 .f2nc{stroke:var(--ink);stroke-width:2.2}
+
+/* v164 premium ribbon between two gold posts */
+.wrbs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wrh{filter:drop-shadow(0 12px 9px rgba(0,0,0,.55))}
+.wlch{padding-top:0;justify-content:center}.wlw{margin-top:86px}
+.wlb{background:radial-gradient(circle at 34% 28%,#fff3b0,#e3c64a 38%,#a98a12 78%);box-shadow:0 0 0 2px #8a7308,0 0 0 6px rgba(227,198,74,.22),0 10px 24px -6px #000}
+.wst{display:inline-flex;align-items:center;gap:10px;padding:9px 20px 10px;border-radius:99px;border:2px solid var(--gold-hi);background:var(--cb);font-size:19px;font-weight:900;color:var(--ink);cursor:pointer;opacity:0;white-space:nowrap}
+.wst i{width:18px;height:18px;border-radius:50%;border:3px solid rgba(227,198,74,.3);border-top-color:var(--gold-hi);animation:wspin 1s linear infinite}
+@keyframes wspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wst i{animation:none}}

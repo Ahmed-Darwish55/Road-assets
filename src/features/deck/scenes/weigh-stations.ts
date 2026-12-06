@@ -44,7 +44,25 @@ export default defineScene((deck) => {
  <rect x="90" y="-100" width="170" height="66" rx="3" fill="url(#wBox)" stroke="#8d9694" stroke-width="1.2"/><path d="M118 -100V-34M146 -100V-34M174 -100V-34M202 -100V-34M230 -100V-34" stroke="#aeb7b4" stroke-width="1"/><rect x="90" y="-52" width="170" height="6" fill="#4D7F71"/><rect x="90" y="-46" width="170" height="2.5" fill="#B99C16"/><rect x="90" y="-36" width="170" height="5" fill="#5f696d"/>
  <path d="M150 -30V-7M145 -7H155" stroke="#2c3436" stroke-width="3" stroke-linecap="round"/><rect x="182" y="-30" width="76" height="6" fill="#1b2224"/><rect x="254" y="-30" width="6" height="16" rx="1" fill="#2c3436"/><rect x="258" y="-42" width="3.5" height="6" fill="#e0564a"/>
  <g transform="translate(34 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(100 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(127 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(204 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g><g transform="translate(234 -13)"><circle r="13" fill="#0c1211"/><circle r="12" fill="none" stroke="#2c3533" stroke-width="2"/><g class="whl"><circle r="7" fill="url(#wRim)"/><path d="M0 -6V6M-6 0H6M-4.2 -4.2L4.2 4.2M-4.2 4.2L4.2 -4.2" stroke="#59625f" stroke-width="1.3"/><circle r="2.4" fill="#3d4543"/></g></g>
- <g id="okb"><g transform="translate(0 -8)"><path d="M134 -108l8 9 8 -9z" fill="#4D7F71"/><rect x="-2" y="-146" width="272" height="38" rx="19" fill="#4D7F71" stroke="#e3c64a" stroke-width="2"/><circle cx="248" cy="-127" r="12" fill="#e3c64a"/><path d="M242.500 -127l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="-121" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">مرخّصة · تعبر دون توقف</text></g></g></g><g id="wstamp" opacity="0"><g transform="rotate(-6 219 44)"><rect x="141" y="18" width="156" height="52" rx="10" fill="none" stroke="var(--gold-hi)" stroke-width="2.5"/><rect x="147" y="24" width="144" height="40" rx="6" fill="none" stroke="var(--gold-hi)" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="273" cy="44" r="11" fill="#e3c64a"/><path d="M267.500 44l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="51" text-anchor="middle" font-size="20" font-weight="900" fill="var(--gold-hi)">تم الإطلاق</text></g></g></svg><div class="wlch" id="wlch"><i class="wrb l"></i><i class="wrb r"></i><span class="wlw"><button class="wlb" id="wlb" aria-label="إطلاق المبادرة"><svg class="wsc" viewBox="0 0 64 64" fill="none" stroke="#1a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="wbA"><path d="M32 32L59 27.500V31.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 40.500"/><circle cx="11.500" cy="44" r="6.500"/></g><g id="wbB"><path d="M32 32L59 36.500V32.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 23.500"/><circle cx="11.500" cy="20" r="6.500"/></g><circle cx="32" cy="32" r="2.200" fill="#1a1a12" stroke="none"/></svg></button><span class="wfx"><span class="wsh" id="wsh"></span>${[...Array(16)].map((_, k) => `<i class="wsk" style="--a:${k * 22.5}deg"></i>`).join("")}</span></span><b class="wlt">إطلاق المبادرة</b></div></div>
+ <g id="okb"><g transform="translate(0 -8)"><path d="M134 -108l8 9 8 -9z" fill="#4D7F71"/><rect x="-2" y="-146" width="272" height="38" rx="19" fill="#4D7F71" stroke="#e3c64a" stroke-width="2"/><circle cx="248" cy="-127" r="12" fill="#e3c64a"/><path d="M242.500 -127l4 4 7 -8" fill="none" stroke="#1a1a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="-121" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">مرخّصة · تعبر دون توقف</text></g></g></g></svg><div class="wlch" id="wlch"><svg class="wrbs" viewBox="0 0 1288 282" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dccb"/><stop offset=".16" stop-color="#6aa896"/><stop offset=".5" stop-color="#4D7F71"/><stop offset=".84" stop-color="#2c5348"/><stop offset="1" stop-color="#3d6f61"/></linearGradient><linearGradient id="wrGo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7308"/><stop offset=".35" stop-color="#f6e58a"/><stop offset=".6" stop-color="#e3c64a"/><stop offset="1" stop-color="#8a7308"/></linearGradient><linearGradient id="wrSh" x1="-.4" y1="0" x2="-.1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ ${[
+   [1, 70],
+   [-1, 1218],
+ ]
+   .map((q) => {
+     const X = q[1],
+       d = q[0],
+       c1 = X + d * 230,
+       c2 = X + d * 430,
+       top = `M${X} 104C${c1} 124 ${c2} 131 644 132`,
+       bot = `M${X} 134C${c1} 154 ${c2} 161 644 162`,
+       body = `${top}V162C${c2} 161 ${c1} 154 ${X} 134Z`;
+     return `<g class="wrh ${d > 0 ? "l" : "r"}"><path d="${body}" fill="url(#wrG)"/><path d="${body}" fill="url(#wrSh)"/><path d="${top}" fill="none" stroke="url(#wrGo)" stroke-width="3"/><path d="${bot}" fill="none" stroke="url(#wrGo)" stroke-width="3"/><path d="${top}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1" transform="translate(0 6)"/><path d="${bot}" fill="none" stroke="#0d1a16" stroke-opacity=".35" stroke-width="1" transform="translate(0 -6)"/></g>
+ <g class="wps ${d > 0 ? "l" : "r"}"><ellipse cx="${X}" cy="270" rx="24" ry="5" fill="#000" opacity=".45"/><rect x="${X - 4.5}" y="112" width="9" height="156" rx="3" fill="url(#wrGo)"/><rect x="${X - 15}" y="262" width="30" height="7" rx="3.500" fill="url(#wrGo)"/><circle cx="${X}" cy="104" r="12" fill="url(#wrGo)" stroke="#8a7308" stroke-width="1"/><circle cx="${X - 3.5}" cy="100" r="3.500" fill="#fff" opacity=".6"/></g>`;
+   })
+   .join(
+     "",
+   )}</svg><span class="wlw"><button class="wlb" id="wlb" aria-label="إطلاق المبادرة"><svg class="wsc" viewBox="0 0 64 64" fill="none" stroke="#1a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="wbA"><path d="M32 32L59 27.500V31.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 40.500"/><circle cx="11.500" cy="44" r="6.500"/></g><g id="wbB"><path d="M32 32L59 36.500V32.500Z" fill="#1a1a12" stroke-width="1.5"/><path d="M32 32L17 23.500"/><circle cx="11.500" cy="20" r="6.500"/></g><circle cx="32" cy="32" r="2.200" fill="#1a1a12" stroke="none"/></svg></button><span class="wfx"><span class="wsh" id="wsh"></span>${[...Array(16)].map((_, k) => `<i class="wsk" style="--a:${k * 22.5}deg"></i>`).join("")}</span></span><b class="wlt">إطلاق المبادرة</b></div></div>
  ${flow([
    ["الناقل يرسل بيانات الشحنة", "قبل الرحلة", "1", "send"],
    ["يصدر الترخيص آليًا", "برقم ورمز تحقق", "2", "doc"],
@@ -52,7 +70,7 @@ export default defineScene((deck) => {
    ["التحقق من الترخيص", "بقراءة الرمز", "4", "scale"],
    ["تسجيل الوصول", "بعد الرحلة", "5", "flag"],
  ])}
- <div style="display:flex;gap:12px;justify-content:flex-end;align-items:center"><span class="lead" data-in style="font-size:18px;margin-left:auto">العمليات اللوجستية تُدار من داخل مركز التحكم الرئيسي.</span><button class="btn line pop" id="permitC">${ic("doc")}<span>صورة الترخيص</span></button><button class="btn pop" id="goShip">${ic("screen")}<span>افتح النظام</span></button></div></div>`,
+ <div style="display:flex;gap:12px;justify-content:flex-end;align-items:center"><span class="lead" data-in style="font-size:18px;margin-left:auto">العمليات اللوجستية تُدار من داخل مركز التحكم الرئيسي.</span><span class="wst" id="wstamp" role="button" tabindex="0"><i></i>جاري الإطلاق</span><button class="btn line pop" id="permitC">${ic("doc")}<span>صورة الترخيص</span></button><button class="btn pop" id="goShip">${ic("screen")}<span>افتح النظام</span></button></div></div>`,
     on: (tl, sc) => {
       if (!sc.dataset.b) {
         sc.dataset.b = 1;
@@ -85,10 +103,12 @@ export default defineScene((deck) => {
       gsap.set("#wscan", {
         y: 0,
       });
-      const mute = [$("#wim"), $(".flow2", sc)],
+      const mute = [$("#wim")],
         steps = $$(".fs", sc),
         LIVE_F = "grayscale(0) brightness(1)",
-        MUTE_F = "grayscale(1) brightness(.62)";
+        MUTE_F = "grayscale(.6) brightness(.45)",
+        rh = $$(".wrh", sc),
+        ps = $$(".wps", sc);
       const run = () => {
         deck.loop($$(".whl", sc), {
           rotation: -360,
@@ -225,12 +245,10 @@ export default defineScene((deck) => {
           );
         deck.loops.push(m);
       };
+      const spin = () => {};
       const live = () => {
         gsap.set(mute, {
           filter: LIVE_F,
-        });
-        gsap.set(steps, {
-          opacity: 1,
         });
         gsap.set("#wlch", {
           display: "none",
@@ -238,30 +256,21 @@ export default defineScene((deck) => {
         gsap.set("#wstamp", {
           opacity: 1,
           scale: 1,
-          rotation: 0,
         });
+        spin();
       };
-      /* the initiative waits for its launch: the scene is muted and the truck is parked under the camera until the button is pressed */
-      const idle = () => {
-        sc.dataset.l = "";
-        gsap.set(mute, {
-          filter: MUTE_F,
-        });
+      /* v164 · the slide plays first; once the truck has made its first pass the ribbon is brought in, and the scene steps back behind it until it is cut */
+      const arm = () => {
+        if (sc.dataset.l) return;
         gsap.set("#wlch", {
           display: "",
           opacity: 1,
         });
-        gsap.set("#wlb", {
-          scale: 1,
-          opacity: 1,
+        gsap.set("#wstamp", {
+          opacity: 0,
         });
-        gsap.set(".wlt", {
-          opacity: 1,
-          y: 0,
-        });
-        gsap.set($$(".wrb", sc), {
+        gsap.set(rh, {
           rotation: 0,
-          y: 0,
           scaleX: 1,
           opacity: 1,
         });
@@ -281,35 +290,121 @@ export default defineScene((deck) => {
           opacity: 0,
           "--d": "0px",
         });
-        gsap.set("#wstamp", {
-          opacity: 0,
-        });
-        gsap.set("#trk", {
-          x: 720,
-        });
-        deck.loop("#wbA", {
-          rotation: -5,
-          svgOrigin: "32 32",
-          duration: 0.9,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-        });
-        deck.loop("#wbB", {
-          rotation: 5,
-          svgOrigin: "32 32",
-          duration: 0.9,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-        });
-        deck.loop("#wlb", {
-          boxShadow: "0 0 0 18px rgba(227,198,74,0), 0 0 60px 6px rgba(227,198,74,.45)",
-          duration: 1.5,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-        });
+        const A = gsap.timeline();
+        deck.loops.push(A);
+        A.to(
+          mute,
+          {
+            filter: MUTE_F,
+            duration: 1.1,
+            ease: "power2.inOut",
+          },
+          0,
+        )
+          .fromTo(
+            ps,
+            {
+              scaleY: 0,
+              opacity: 0,
+              transformOrigin: "50% 100%",
+            },
+            {
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: "back.out(1.6)",
+              stagger: 0.08,
+            },
+            0.2,
+          )
+          .fromTo(
+            ".wrh.l",
+            {
+              scaleX: 0,
+              svgOrigin: "70 119",
+            },
+            {
+              scaleX: 1,
+              duration: 0.9,
+              ease: "power3.out",
+            },
+            0.6,
+          )
+          .fromTo(
+            ".wrh.r",
+            {
+              scaleX: 0,
+              svgOrigin: "1218 119",
+            },
+            {
+              scaleX: 1,
+              duration: 0.9,
+              ease: "power3.out",
+            },
+            0.6,
+          )
+          .fromTo(
+            "#wlb",
+            {
+              scale: 0,
+              opacity: 0,
+            },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: "elastic.out(1,.55)",
+            },
+            1.25,
+          )
+          .fromTo(
+            ".wlt",
+            {
+              opacity: 0,
+              y: 10,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+            },
+            1.5,
+          )
+          .add(() => {
+            deck.loop("#wbA", {
+              rotation: -5,
+              svgOrigin: "32 32",
+              duration: 0.9,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+            });
+            deck.loop("#wbB", {
+              rotation: 5,
+              svgOrigin: "32 32",
+              duration: 0.9,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+            });
+            deck.loop("#wlb", {
+              boxShadow: "0 0 0 18px rgba(227,198,74,0), 0 0 60px 6px rgba(227,198,74,.45)",
+              duration: 1.5,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+            });
+            deck.loop("#wrSh", {
+              attr: {
+                x1: 1.1,
+                x2: 1.4,
+              },
+              duration: 2.6,
+              ease: "power1.inOut",
+              repeat: -1,
+              repeatDelay: 1.2,
+            });
+          }, 1.9);
       };
       const launch = () => {
         if (sc.dataset.l) return;
@@ -336,31 +431,66 @@ export default defineScene((deck) => {
             },
             0,
           )
-          .to(
-            ".wrb.l",
+          /* the cut ends drop for an instant, then each half whips back to its own post and the posts sink away */ .to(
+            ".wrh.l",
             {
-              rotation: 22,
-              y: 60,
-              scaleX: 0.93,
-              opacity: 0,
-              transformOrigin: "0% 50%",
-              duration: 1,
-              ease: "power2.in",
+              rotation: 9,
+              svgOrigin: "70 119",
+              duration: 0.22,
+              ease: "power2.out",
             },
             0.16,
           )
           .to(
-            ".wrb.r",
+            ".wrh.r",
             {
-              rotation: -22,
-              y: 60,
-              scaleX: 0.93,
-              opacity: 0,
-              transformOrigin: "100% 50%",
-              duration: 1,
-              ease: "power2.in",
+              rotation: -9,
+              svgOrigin: "1218 119",
+              duration: 0.22,
+              ease: "power2.out",
             },
             0.16,
+          )
+          .to(
+            ".wrh.l",
+            {
+              scaleX: 0.04,
+              rotation: 16,
+              svgOrigin: "70 119",
+              duration: 0.7,
+              ease: "power3.in",
+            },
+            0.3,
+          )
+          .to(
+            ".wrh.r",
+            {
+              scaleX: 0.04,
+              rotation: -16,
+              svgOrigin: "1218 119",
+              duration: 0.7,
+              ease: "power3.in",
+            },
+            0.3,
+          )
+          .to(
+            rh,
+            {
+              opacity: 0,
+              duration: 0.2,
+            },
+            0.9,
+          )
+          .to(
+            ps,
+            {
+              opacity: 0,
+              scaleY: 0.2,
+              transformOrigin: "50% 100%",
+              duration: 0.5,
+              ease: "back.in(1.6)",
+            },
+            1,
           )
           .to(
             "#wlb",
@@ -427,155 +557,36 @@ export default defineScene((deck) => {
             {
               display: "none",
             },
-            2.3,
+            2.1,
+          )
+          .fromTo(
+            steps,
+            {
+              scale: 0.9,
+            },
+            {
+              scale: 1,
+              duration: 0.5,
+              stagger: 0.14,
+              ease: "back.out(2.4)",
+              transformOrigin: "50% 30%",
+            },
+            0.7,
           )
           .fromTo(
             "#wstamp",
             {
               opacity: 0,
-              scale: 2.4,
-              rotation: -14,
-              svgOrigin: "219 44",
+              scale: 0.6,
             },
             {
               opacity: 1,
               scale: 1,
-              rotation: 0,
-              duration: 0.5,
-              ease: "back.out(1.7)",
-            },
-            1.25,
-          )
-          .fromTo(
-            steps,
-            {
-              opacity: 0.35,
-              y: 8,
-            },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              stagger: 0.22,
+              duration: 0.6,
               ease: "back.out(1.8)",
             },
-            1,
-          )
-          .to(
-            "#wbeam",
-            {
-              opacity: 0.55,
-              duration: 0.2,
-            },
-            1,
-          )
-          .to(
-            "#wbeam",
-            {
-              opacity: 0.2,
-              duration: 0.14,
-              yoyo: true,
-              repeat: 7,
-            },
             1.2,
-          )
-          .to(
-            "#wbeam",
-            {
-              opacity: 0,
-              duration: 0.3,
-            },
-            2.55,
-          )
-          .to(
-            "#wperm",
-            {
-              opacity: 1,
-              scale: 1,
-              duration: 0.45,
-              ease: "back.out(1.6)",
-            },
-            1.1,
-          )
-          .fromTo(
-            "#wscan",
-            {
-              y: 0,
-            },
-            {
-              y: 209,
-              duration: 1,
-              ease: "sine.inOut",
-            },
-            1.55,
-          )
-          .to(
-            "#wperm",
-            {
-              opacity: 0,
-              scale: 0.2,
-              duration: 0.3,
-              ease: "power2.in",
-            },
-            2.7,
-          )
-          .set(
-            "#wred",
-            {
-              opacity: 0.2,
-            },
-            2.8,
-          )
-          .set(
-            "#wgrn",
-            {
-              opacity: 1,
-            },
-            2.8,
-          )
-          .to(
-            "#okb",
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              ease: "back.out(2.2)",
-            },
-            2.85,
-          )
-          .add(run, 2.8)
-          .to(
-            "#trk",
-            {
-              x: -300,
-              duration: 5.6,
-              ease: "power1.in",
-            },
-            2.8,
-          )
-          .to(
-            "#okb",
-            {
-              opacity: 0,
-              duration: 0.3,
-            },
-            7.9,
-          )
-          .set(
-            "#wred",
-            {
-              opacity: 1,
-            },
-            8.2,
-          )
-          .set(
-            "#wgrn",
-            {
-              opacity: 0.2,
-            },
-            8.2,
-          )
-          .add(cycle, 8.5);
+          );
       };
       if (!sc.dataset.lb) {
         sc.dataset.lb = 1;
@@ -584,32 +595,19 @@ export default defineScene((deck) => {
       }
       sc._launch = launch;
       sc._reset = () => {
-        deck.loops.forEach((t) => t.kill && t.kill());
-        gsap.set("#okb", {
-          opacity: 0,
-          y: 10,
-        });
-        gsap.set("#wbeam", {
-          opacity: 0,
-        });
-        gsap.set("#wperm", {
-          opacity: 0,
-          scale: 0.2,
-        });
-        gsap.set("#wred", {
-          opacity: 1,
-        });
-        gsap.set("#wgrn", {
-          opacity: 0.2,
-        });
-        gsap.set(steps, {
-          opacity: 1,
-          y: 0,
-        });
-        idle();
+        sc.dataset.l = "";
+        arm();
       };
       if (still) {
-        live();
+        gsap.set(mute, {
+          filter: LIVE_F,
+        });
+        gsap.set("#wlch", {
+          display: "none",
+        });
+        gsap.set("#wstamp", {
+          opacity: 0,
+        });
         gsap.set("#trk", {
           x: 700,
         });
@@ -619,11 +617,24 @@ export default defineScene((deck) => {
         });
         return;
       }
-      if (sc.dataset.l) {
-        live();
-        run();
-        gsap.delayedCall(0.9, cycle);
-      } else idle();
+      gsap.set(mute, {
+        filter: LIVE_F,
+      });
+      gsap.set(steps, {
+        opacity: 1,
+      });
+      run();
+      gsap.delayedCall(0.9, cycle);
+      if (sc.dataset.l) live();
+      else {
+        gsap.set("#wlch", {
+          display: "none",
+        });
+        gsap.set("#wstamp", {
+          opacity: 0,
+        });
+        deck.loops.push(gsap.delayedCall(8.6, arm));
+      }
     },
   };
 });
