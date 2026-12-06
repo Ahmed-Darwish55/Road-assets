@@ -2852,7 +2852,7 @@ function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
     .to('#fGo',{opacity:1,scale:1,duration:.6,ease:'back.out(2.4)'},T+4.6);
   const d0={t:0};loop(d0,{t:1,duration:1.5,ease:'none',repeat:-1,onUpdate:()=>dash(1-d0.t)});
   loop('#fRays',{rotation:6,duration:7,ease:'sine.inOut',yoyo:true,repeat:-1});loop('#fSun',{opacity:.86,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:T+3.2});}
-S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" style="direction:ltr">${ic('link')}itscc.darms.com.sa</a></div>`});
+S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" >${ic('link')}مدار بلس</a></div>`});
 
 /* chapter order: challenges and infrastructure before achievements */
 {const M=[0,1,2,6,3,4,5,7];S.forEach(s=>s.ch=M[s.ch]);S.sort((a,b)=>a.ch-b.ch)}
