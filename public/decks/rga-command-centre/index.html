@@ -1336,6 +1336,15 @@ a.madar{color:inherit;text-decoration:none;transition:transform .3s}a.madar:hove
 @media (max-width:900px){.kf{grid-template-columns:1fr}.kfl{flex-direction:row;flex-wrap:wrap}.kfp{grid-template-columns:1fr}}
 :root[data-theme="light"] .kft .chpt.on i,:root[data-theme="light"] .kft .chpt.hot i{background:var(--gold-hi);color:#fff}
 .kfs{--kpp:#1d2b27;--kpp2:#141f1c;--kpl:rgba(243,241,232,.22);--kpt:#27382f}:root[data-theme="light"] .kfs{--kpp:#f8f6ef;--kpp2:#e4e0d2;--kpl:#d9d4c0;--kpt:#ffffff}
+/* v187 · intro as a gateway: the mark in the middle, the name on its right, the description on its left */
+#intro{--ip0:#ffffff;--ip1:#9be3cc;--ip2:#2c6a5c;--ip3:#0d2420;--ip4:#050c0b;--itr:#bff5e3}
+:root[data-theme="light"] #intro{--ip1:#eefaf5;--ip2:#c4e6da;--ip3:#93c3b4;--ip4:#6ea493;--itr:#2c6a5c}
+.intr{fill:none;stroke:var(--itr)}.inwk{stroke:var(--ip0);stroke-width:.7;stroke-linecap:round}.inwo{stroke:var(--ink);stroke-width:.8;stroke-linecap:round}
+.indh{fill:#f3f1e8}.inrf{fill:#f6e58a}.inpl{fill:var(--night);stroke:var(--ink);stroke-opacity:.35;stroke-width:.8}:root[data-theme="light"] .inpl{fill:#fff}
+.intx.intR,.intx.intL{top:96px;height:470px;width:410px}.intx.intR{left:auto;right:-30px}.intx.intL{left:-30px}
+.intx.intR .mwm{font-size:128px}.intR .mwrow{height:150px}.intR .mlat{font-size:21px;letter-spacing:12px;margin:12px -12px 0 0}.intR .mrule{width:300px;margin:26px 0 0}
+.intL .mdesc{font-size:38px;line-height:1.35}.intL .mdesc-en{font-size:18.5px;margin-top:12px}.intL .mtag{font-size:18px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+#exit{text-decoration:none}#exit[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1343,7 +1352,7 @@ a.madar{color:inherit;text-decoration:none;transition:transform .3s}a.madar:hove
 <div id="world">
   <div class="top">
     <div class="mark"><div class="rga"><i class="rgalogo" role="img" aria-label="الهيئة العامة للطرق · Roads General Authority"></i><span>المنصة الموحدة لإدارة وتشغيل الطرق</span></div><a class="madar" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" aria-label="مدار بلس" title="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></a></div>
-    <div class="tools"><div class="nav"><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="ico" id="th" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن (T)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button><button class="ico" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ico" id="rp" aria-label="إعادة حركة الشريحة" title="إعادة الحركة (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7"/><path d="M10.5 1L7 4l3.500 3"/></svg></button><div class="count" id="cnt" role="button" tabindex="0" aria-expanded="false" aria-label="الانتقال إلى شريحة ومدة العرض التلقائي"><svg class="cring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle id="cringv" cx="18" cy="18" r="16" pathLength="1"/></svg><b id="cur">01</b> / <span id="tot"></span></div><div class="chap" id="chap"></div></div>
+    <div class="tools"><div class="nav"><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><a class="ico" id="exit" href="/" target="_top" hidden aria-label="العودة إلى الرئيسية" title="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></a><button class="ico" id="th" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن (T)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button><button class="ico" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ico" id="rp" aria-label="إعادة حركة الشريحة" title="إعادة الحركة (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7"/><path d="M10.5 1L7 4l3.500 3"/></svg></button><div class="count" id="cnt" role="button" tabindex="0" aria-expanded="false" aria-label="الانتقال إلى شريحة ومدة العرض التلقائي"><svg class="cring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle id="cringv" cx="18" cy="18" r="16" pathLength="1"/></svg><b id="cur">01</b> / <span id="tot"></span></div><div class="chap" id="chap"></div></div>
   </div>
   <div id="road"><svg viewBox="0 0 1600 118" preserveAspectRatio="none">
     <rect x="0" y="44" width="4000" height="74" fill="#1b2522"/>
@@ -1827,30 +1836,32 @@ const add=(ch,eyebrow,h,html,on)=>S.push({ch,eyebrow,h,html,on});
 /* intro · مدار بلس: the mark, the name and what the platform is, in the words of the logo file */
 const MUI=['cop','gear','road','helmet','shield','eye','bell','chart'],MUNITS=['القيادة','العمليات','الأصول','الميدان','السلامة','المراقبة','البلاغات','التحليل'];
 S.push({ch:0,on:intro,raw:`<svg id="intro" viewBox="0 0 1600 900" aria-hidden="true"></svg>
-<div class="intx"><div class="mwrow"><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div><div class="mlat">MADAR <b>PLUS</b></div><i class="mrule"></i>
+<div class="intx intR"><div class="mwrow"><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div><div class="mlat">MADAR <b>PLUS</b></div><i class="mrule"></i></div><div class="intx intL">
 <p class="mdesc">المنصة الموحدة لإدارة وتشغيل الطرق</p><p class="mdesc-en">Unified Road Management &amp; Operations Platform</p>
 <p class="mtag"><span>من الميدان إلى القرار</span><i></i><span dir="ltr">From Field to Decision</span></p></div>`});
-function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
+function intro(tl,sc){const g=$('#intro',sc),C=[821,424],K=1.8,q=x=>$$(x,sc);
   if(!g.dataset.b){g.dataset.b=1;
     const df=el('defs',{},g),rg=el('radialGradient',{id:'inglow'},df);el('stop',{offset:'0','stop-color':'#4D7F71','stop-opacity':'.55'},rg);el('stop',{offset:'1','stop-color':'#4D7F71','stop-opacity':'0'},rg);
     const cp=el('clipPath',{id:'inclip'},df);el('rect',{id:'inclipr',x:40,y:60,width:150,height:150},cp);
     el('circle',{id:'inglo',cx:C[0],cy:C[1],r:430,fill:'url(#inglow)'},g);
     const pg=el('g',{id:'inpts'},g);let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
     for(let i=0;i<56;i++){const a=i/56*Math.PI*2,c=el('circle',{cx:C[0]+Math.cos(a)*100*K,cy:C[1]+Math.sin(a)*100*K,r:2.2+rnd()*2.6,class:i%5?'inp':'inp gold'},pg);c._from={x:(rnd()-.5)*1700-(C[0]-800)*.6,y:(rnd()-.5)*900}}
-    const m=el('g',{id:'inmk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},g);
+    const mw=el('g',{id:'inmkw'},g),m=el('g',{id:'inmk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},mw);
     const orb=el('g',{id:'inorb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
     const cr=el('clipPath',{id:'inrclip'},df);el('circle',{cx:120,cy:120,r:98.5},cr);
-    const rw=el('g',{'clip-path':'url(#inrclip)'},m),rad=el('g',{id:'inradar'},rw);
-    for(let k=0;k<26;k++){const a0=(-k*3.2-3.3)*Math.PI/180,a1=(-k*3.2)*Math.PI/180;el('path',{d:`M120 120L${120+Math.cos(a0)*100} ${120+Math.sin(a0)*100}A100 100 0 0 1 ${120+Math.cos(a1)*100} ${120+Math.sin(a1)*100}Z`,class:'insw','fill-opacity':(.3*Math.pow(1-k/26,1.6)).toFixed(3)},rad)}
-    el('path',{d:'M120 120L220 120',class:'inswl'},rad);
-    [42,71].forEach(r=>el('circle',{cx:120,cy:120,r,class:'ingrid'},rw));
+    /* v187 · the mark is a gateway: a tunnel of light inside the ring, and the road runs straight ahead into it */
+    df.insertAdjacentHTML('beforeend','<radialGradient id="inspace"><stop offset="0" style="stop-color:var(--ip0)"/><stop offset=".1" style="stop-color:var(--ip1)"/><stop offset=".32" style="stop-color:var(--ip2)"/><stop offset=".68" style="stop-color:var(--ip3)"/><stop offset="1" style="stop-color:var(--ip4)"/></radialGradient><radialGradient id="incore"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#f6e58a" stop-opacity=".55"/><stop offset="1" stop-color="#e3c64a" stop-opacity="0"/></radialGradient><linearGradient id="inasph" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="300"><stop offset="0" stop-color="#141c19"/><stop offset=".7" stop-color="#2f3a36"/><stop offset=".86" stop-color="#2f3a36" stop-opacity=".9"/><stop offset="1" stop-color="#2f3a36" stop-opacity="0"/></linearGradient><linearGradient id="inedg" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="300"><stop offset="0" stop-color="#f3df7c"/><stop offset=".8" stop-color="#B99C16"/><stop offset="1" stop-color="#B99C16" stop-opacity="0"/></linearGradient>');
+    const wo=el('g',{id:'inwarp'},m);for(let k=0;k<26;k++)el('line',{class:'inwo'},wo);
+    const sp=el('g',{id:'inport','clip-path':'url(#inrclip)'},m);el('circle',{cx:120,cy:120,r:100,fill:'url(#inspace)'},sp);for(let k=0;k<7;k++)el('circle',{cx:120,cy:120,r:10,class:'intr'},sp);for(let k=0;k<54;k++)el('line',{class:'inwk'},sp);
+    const rd=el('g',{id:'inrd'},m);el('path',{d:'M118.8 120H121.2L270 300H-30Z',fill:'url(#inasph)'},rd);el('path',{d:'M118.8 120L-30 300H-20Z',fill:'url(#inedg)'},rd);el('path',{d:'M121.2 120L270 300H260Z',fill:'url(#inedg)'},rd);
+    for(let k=0;k<9;k++)el('path',{class:'indh'},rd);for(let k=0;k<16;k++)el('circle',{class:'inrf'},rd);
+    el('circle',{cx:120,cy:120,r:26,fill:'url(#incore)',id:'incr'},m);
     el('circle',{id:'inring',cx:120,cy:120,r:100,pathLength:1},m);
     const run=el('g',{id:'inrun'},m);[0,180].forEach(a=>{const q=el('g',{transform:`rotate(${a} 120 120)`},run);el('path',{d:'M120 20A100 100 0 0 1 151 25',class:'inrn'},q)});
     el('path',{id:'inarc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);el('circle',{id:'inarch',r:6.5,cx:29.4,cy:77.7},m);
-    const rd=el('g',{'clip-path':'url(#inclip)'},m);el('path',{id:'inroad',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{class:'inedge',d:'M60 196C78 150 130 130 138 70'},rd);el('path',{class:'inedge',d:'M150 70C150 128 122 154 166 196'},rd);el('path',{id:'inlane',d:'M112 196C106 156 134 134 144 74'},rd);
-    const pin=el('g',{id:'inpin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
+    const pw=el('g',{transform:'translate(-24 50)'},m),pin=el('g',{id:'inpin'},pw);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
     MUNITS.forEach((n,i)=>{const a=(-90+i*45)*Math.PI/180,cx=120+Math.cos(a)*100,cy=120+Math.sin(a)*100,r=131+19*Math.abs(Math.cos(a)),u=el('g',{class:'inu'},m),bd=el('g',{class:'inub'},u);
-      el('circle',{cx,cy,r:12.5,class:'inud'},bd);bd.insertAdjacentHTML('beforeend',AIC(MUI[i],cx,cy,'currentColor',.62,2.3));const t=el('text',{x:120+Math.cos(a)*r,y:120+Math.sin(a)*(r-3)+4,'text-anchor':'middle',class:'inut'},u);t.textContent=n})}
+      el('circle',{cx,cy,r:12.5,class:'inud'},bd);bd.insertAdjacentHTML('beforeend',AIC(MUI[i],cx,cy,'currentColor',.62,2.3));if(i==4)el('rect',{x:97,y:240,width:46,height:17,rx:8.5,class:'inpl'},u);const t=el('text',{x:120+Math.cos(a)*r+(i==3?9:i==5?-9:0),y:120+Math.sin(a)*(r-3)+4,'text-anchor':'middle',class:'inut'},u);t.textContent=n})}
   const pts=$$('.inp',g),units=$$('.inub',g),arcP=$('#inarc',g),arcL=arcP.getTotalLength(),arcH=$('#inarch',g),arcO={t:0},arcPut=()=>{const p=arcP.getPointAtLength(arcO.t*arcL);arcH.setAttribute('cx',p.x);arcH.setAttribute('cy',p.y)};
   tl.from('#inglo',{opacity:0,scale:.5,transformOrigin:'50% 50%',duration:1.6,ease:'power2.out'},0)
     /* scattered points gather onto one orbit */
@@ -1860,12 +1871,12 @@ function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
     .to(pts,{opacity:0,scale:0,transformOrigin:'50% 50%',duration:.5,stagger:{each:.006,from:'random'}},1.75)
     .from('#inorb',{opacity:0,scale:.7,svgOrigin:'120 120',duration:1,ease:'power2.out'},1.7)
     /* the eight units take their places on it */
-    .from('#inradar,.ingrid',{opacity:0,duration:1},1.9)
+    .from('#inport,#incr',{opacity:0,scale:.12,svgOrigin:'120 120',duration:1.4,ease:'expo.out'},1.55).from('#inwarp',{opacity:0,duration:1.2},2.2)
     .from($$('.inub',g),{scale:0,transformOrigin:'50% 50%',duration:.75,ease:'elastic.out(1.1,.42)',stagger:.2},2.1)
     .from($$('.inut',g),{opacity:0,y:6,duration:.4,stagger:.2},2.3)
     .from('#inrun',{opacity:0,duration:.8},3.8)
     /* the road rises from the field to the decision */
-    .fromTo('#inclipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.5)
+    .from('#inrd',{opacity:0,scaleY:0,scaleX:.15,svgOrigin:'120 120',duration:1.2,ease:'power3.out'},2.2)
     .from('#inpin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.2)
     /* the gold arc starts from a point and unrolls to its end, led by a bright head */
     .fromTo('#inarc',{strokeDashoffset:1},{strokeDashoffset:0,duration:2.2,ease:'power1.inOut'},3.6)
@@ -1881,10 +1892,18 @@ function intro(tl,sc){const g=$('#intro',sc),C=[1140,452],K=1.9,q=x=>$$(x,sc);
     .from(q('.mdesc,.mdesc-en,.mtag'),{opacity:0,y:22,duration:.7,ease:'power2.out',stagger:.16},3.9);
   loop('#inorb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});
   /* the radar turns; each unit answers as the beam passes it; two lights keep running round the ring */
-  const SW=7;gsap.set('#inradar',{rotation:-90,svgOrigin:'120 120'});loop('#inradar',{rotation:270,svgOrigin:'120 120',duration:SW,ease:'none',repeat:-1});
+  const SW=7,rings=$$('.intr',g),wk=$$('.inwk',g),wo=$$('.inwo',g),dh=$$('.indh',g),rf=$$('.inrf',g),o={p:0},fr=x=>x-Math.floor(x),
+   draw=()=>{const p=o.p;rings.forEach((c,k)=>{const t=fr(p+k/7),e=Math.pow(t,2.3);c.setAttribute('r',(3+97*e).toFixed(2));c.style.opacity=(t<.12?t/.12:1-Math.pow(t,4))*.75;c.style.strokeWidth=.3+2.2*e});
+    wk.forEach((l,k)=>{const a=k*2.399,t=fr(p*(1+(k%3))+k*.137),r0=4+98*t*t,r1=r0+(9+k%5*6)*t,cs=Math.cos(a),sn=Math.sin(a);l.setAttribute('x1',(120+cs*r0).toFixed(1));l.setAttribute('y1',(120+sn*r0).toFixed(1));l.setAttribute('x2',(120+cs*r1).toFixed(1));l.setAttribute('y2',(120+sn*r1).toFixed(1));l.style.opacity=t*.9});
+    wo.forEach((l,k)=>{const a=k*2.399+.4,t=fr(p+k*.21),r0=150+330*t*t,r1=r0+70*t+10,cs=Math.cos(a),sn=Math.sin(a);l.setAttribute('x1',(120+cs*r0).toFixed(1));l.setAttribute('y1',(120+sn*r0).toFixed(1));l.setAttribute('x2',(120+cs*r1).toFixed(1));l.setAttribute('y2',(120+sn*r1).toFixed(1));l.style.opacity=Math.sin(t*Math.PI)*.08});
+    const Y=t=>120+180*Math.pow(t,2.4),HW=y=>150*(y-120)/180;
+    dh.forEach((d,k)=>{const t=fr(p+k/9),y1=Y(t),y2=Y(Math.min(1,t+.05)),a=HW(y1)*.035,b=HW(y2)*.035;d.setAttribute('d',`M${(120-a).toFixed(2)} ${y1.toFixed(2)}H${(120+a).toFixed(2)}L${(120+b).toFixed(2)} ${y2.toFixed(2)}H${(120-b).toFixed(2)}Z`);d.style.opacity=Math.min(1,t*6)*(y2>268?Math.max(0,(300-y2)/32):1)});
+    rf.forEach((c,k)=>{const t=fr(p+(k>>1)/8+.06),y=Y(t),h=HW(y)*1.07;c.setAttribute('cx',(120+(k%2?h:-h)).toFixed(2));c.setAttribute('cy',y.toFixed(2));c.setAttribute('r',(.3+2.6*(y-120)/180).toFixed(2));c.style.opacity=Math.min(1,t*5)*(y>262?Math.max(0,(300-y)/38):1)})};
+  o.p=.4;draw();if(!still){loops.push(gsap.to(o,{p:'+=1',duration:3.4,ease:'none',repeat:-1,onUpdate:draw}));loops.push(gsap.fromTo('#inmkw',{scale:.985},{scale:1.035,svgOrigin:C.join(' '),duration:6,ease:'sine.inOut',yoyo:true,repeat:-1}))}
+  loop('#incr',{opacity:.6,duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
   loop('#inrun',{rotation:-360,svgOrigin:'120 120',duration:9,ease:'none',repeat:-1});
   if(!still)units.forEach((u,i)=>{loops.push(gsap.timeline({repeat:-1,delay:SW+i*SW/8}).to(u,{scale:1.28,transformOrigin:'50% 50%',duration:.18,ease:'power2.out'}).to(u,{scale:1,duration:.6,ease:'elastic.out(1,.4)'}).to({},{duration:SW-.78}))});
-  loop('#inlane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop(q('.mwa-l'),{strokeDashoffset:-56,duration:1.6,ease:'none',repeat:-1});
+  loop(q('.mwa-l'),{strokeDashoffset:-56,duration:1.6,ease:'none',repeat:-1});
   loop('#inglo',{opacity:.7,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'})}
 
 /* 0 cover */
@@ -4009,6 +4028,9 @@ window.__go=go;window.__n=N;
 mark(0);enter(0);
 })();
 
+
+/* v187 · a way back to the hub's home, shown only when the deck is served from the hub (/decks/…) */
+(()=>{const x=document.getElementById('exit');if(x&&/\/decks\//.test(location.pathname))x.hidden=false})();
 </script>
 <div id="rot" role="dialog" aria-label="اقلب الجوال"><div class="rotw"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="rarc" d="M28 36A42 42 0 0 1 92 30" /><path class="rarh" d="M86 20l7 10-12 3"/><g class="rph"><rect x="42" y="30" width="36" height="62" rx="8"/><path d="M54 37h12"/><circle cx="60" cy="84" r="2.5"/></g></svg>
 <b>اقلب الجوال بالعرض</b><span>العرض مصمَّم للشاشة الأفقية</span></div></div>
