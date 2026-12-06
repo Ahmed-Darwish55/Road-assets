@@ -1230,6 +1230,10 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .chpt{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.4;font-weight:600;color:#fff}
 .chpt i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(227,198,74,.16);color:#e3c64a}
 .chpt i svg{width:19px;height:19px}
+
+/* v163 finale mark = the mark of the first slide */
+#f2arc{visibility:hidden}
+.f2nc{stroke:var(--ink);stroke-width:2.2}
 </style>
 </head>
 <body>
@@ -2798,7 +2802,7 @@ function finale2(tl,sc){const g=$('#fin',sc),C=[1215,432],K=1.8,q=x=>$$(x,sc),PX
     const rw=el('g',{'clip-path':'url(#f2rc)'},m),rad=el('g',{id:'f2radar'},rw);
     for(let k=0;k<26;k++){const a0=(-k*3.2-3.3)*Math.PI/180,a1=(-k*3.2)*Math.PI/180;el('path',{d:`M120 120L${120+Math.cos(a0)*100} ${120+Math.sin(a0)*100}A100 100 0 0 1 ${120+Math.cos(a1)*100} ${120+Math.sin(a1)*100}Z`,class:'insw','fill-opacity':(.26*Math.pow(1-k/26,1.6)).toFixed(3)},rad)}
     const orb=el('g',{id:'f2orb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
-    el('circle',{id:'f2ring',cx:120,cy:120,r:100,pathLength:1},m);el('path',{id:'f2arc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
+    el('path',{d:'M120 120L220 120',class:'inswl'},rad);[42,71].forEach(r=>el('circle',{cx:120,cy:120,r,class:'ingrid'},rw));el('circle',{id:'f2ring',cx:120,cy:120,r:100,pathLength:1},m);/* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */const run=el('g',{id:'f2run'},m);[0,180].forEach(a=>{const q=el('g',{transform:`rotate(${a} 120 120)`},run);el('path',{d:'M120 20A100 100 0 0 1 151 25',class:'inrn'},q)});el('path',{id:'f2arc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
     const rd=el('g',{'clip-path':'url(#f2clip)'},m);el('path',{class:'f2mr',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{class:'inedge',d:'M60 196C78 150 130 130 138 70'},rd);el('path',{class:'inedge',d:'M150 70C150 128 122 154 166 196'},rd);el('path',{id:'f2lane',d:'M112 196C106 156 134 134 144 74'},rd);
     const pin=el('g',{id:'f2pin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
     /* the eight stations, as numbered nodes */
@@ -2811,7 +2815,7 @@ function finale2(tl,sc){const g=$('#fin',sc),C=[1215,432],K=1.8,q=x=>$$(x,sc),PX
     .from(ns,{opacity:0,duration:.3,stagger:.11},.3)
     .from(ls,{opacity:0,duration:.5,stagger:.11},1.5)
     .fromTo('#f2ring',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},1.5)
-    .from('#f2orb,#f2radar',{opacity:0,duration:1},2.3)
+    .from('#f2orb,#f2radar,#f2run',{opacity:0,duration:1},2.3)
     .fromTo('#f2clipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.5)
     .from('#f2pin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.1)
     .fromTo('#f2arc',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.8,ease:'power1.inOut'},3.1)
@@ -2823,7 +2827,7 @@ function finale2(tl,sc){const g=$('#fin',sc),C=[1215,432],K=1.8,q=x=>$$(x,sc),PX
     .fromTo(q('.f2re,.f2rc'),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1.6,ease:'power2.inOut'},4)
     .from('#f2rl',{opacity:0,duration:.6},5.2)
     .from('#fGo',{scale:0,opacity:0,duration:.7,ease:'elastic.out(1,.5)'},4.6).from('#fLink',{y:12,opacity:0,duration:.5,ease:'power2.out'},5);
-  loop('#f2orb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});
+  loop('#f2orb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});loop('#f2run',{rotation:-360,svgOrigin:'120 120',duration:9,ease:'none',repeat:-1});
   gsap.set('#f2radar',{rotation:-90,svgOrigin:'120 120'});loop('#f2radar',{rotation:270,svgOrigin:'120 120',duration:7,ease:'none',repeat:-1});
   loop('#f2lane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop('#f2rl',{strokeDashoffset:76,duration:1.5,ease:'none',repeat:-1});
   if(!still)ns.forEach((u,i)=>loops.push(gsap.timeline({repeat:-1,delay:7+i*7/8}).to(u,{scale:1.2,transformOrigin:'50% 50%',duration:.18,ease:'power2.out'}).to(u,{scale:1,duration:.6,ease:'elastic.out(1,.4)'}).to({},{duration:7-.78})));
