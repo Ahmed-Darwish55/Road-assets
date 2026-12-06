@@ -1236,3 +1236,6 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .wst i{width:18px;height:18px;border-radius:50%;border:3px solid rgba(227,198,74,.3);border-top-color:var(--gold-hi);animation:wspin 1s linear infinite}
 @keyframes wspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.wst i{animation:none}}
+
+/* v165 nine capabilities */
+.ba .tabs{gap:6px}.ba .tab{padding:6px 18px;font-size:19px}
