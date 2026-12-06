@@ -75,13 +75,12 @@ export default defineScene((deck) => {
             0.16,
           );
       };
+      /* v175 · the screen turns like a page, the same page turn the docs hub uses for its language switch: it folds away on one edge, the other language is swapped in, and it unfolds from the opposite edge */
       const show = (anim) => {
-        us.forEach((u) => {
-          const on = u.dataset.l == lang,
-            dir = lang == "en" ? -1 : 1;
-          u.classList.toggle("on", on);
-          gsap.killTweensOf(u);
-          if (!anim || still) {
+        const set = () =>
+          us.forEach((u) => {
+            const on = u.dataset.l == lang;
+            u.classList.toggle("on", on);
             gsap.set(u, {
               opacity: on ? 1 : 0,
               x: 0,
@@ -89,62 +88,49 @@ export default defineScene((deck) => {
               scaleY: 1,
               filter: "none",
             });
-            return;
-          }
-          if (on)
-            gsap
-              .timeline()
-              .fromTo(
-                u,
-                {
-                  opacity: 0,
-                  x: -dir * 90,
-                  filter: "blur(10px)",
-                },
-                {
-                  opacity: 1,
-                  x: 0,
-                  filter: "blur(0px)",
-                  duration: 0.5,
-                  ease: "power3.out",
-                },
-                0.08,
-              )
-              .fromTo(
-                u,
-                {
-                  scaleX: 0.86,
-                },
-                {
-                  scaleX: 1,
-                  duration: 0.95,
-                  ease: "elastic.out(1.05,.6)",
-                },
-                0.08,
-              )
-              .fromTo(
-                u,
-                {
-                  scaleY: 0.9,
-                },
-                {
-                  scaleY: 1,
-                  duration: 1.05,
-                  ease: "elastic.out(1.1,.52)",
-                },
-                0.11,
-              );
-          else
-            gsap.to(u, {
-              opacity: 0,
-              x: dir * 70,
-              scaleX: 0.94,
-              scaleY: 0.94,
-              filter: "blur(8px)",
-              duration: 0.32,
-              ease: "power2.in",
-            });
+          });
+        if (!anim || still) {
+          set();
+          return;
+        }
+        const box = $("#uxshot"),
+          s = lang == "ar" ? 1 : -1;
+        gsap.killTweensOf(box);
+        gsap.set(box, {
+          transformPerspective: 2200,
         });
+        gsap
+          .timeline()
+          .set(box, {
+            transformOrigin: s > 0 ? "0% 50%" : "100% 50%",
+          })
+          .fromTo(
+            box,
+            {
+              rotationY: 0,
+              opacity: 1,
+            },
+            {
+              rotationY: -88 * s,
+              opacity: 0.25,
+              duration: 0.43,
+              ease: "power2.in",
+            },
+          )
+          .add(set)
+          .set(box, {
+            transformOrigin: s > 0 ? "100% 50%" : "0% 50%",
+            rotationY: 88 * s,
+          })
+          .to(box, {
+            rotationY: 0,
+            opacity: 1,
+            duration: 0.56,
+            ease: "power3.out",
+          })
+          .set(box, {
+            clearProps: "transform,transformOrigin",
+          });
       };
       const shut = glassShut;
       const open = () => glassOpen(lang, $("#uxshot .uxs.on"));
