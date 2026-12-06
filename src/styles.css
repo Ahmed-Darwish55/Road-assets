@@ -365,8 +365,7 @@ html[data-mode="dark"] .vbar .ext{color:var(--b-net)}
 .show .go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold,#B99C16);color:#1a1a12;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.show:hover .go{transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.show,.show .shot img,.show .play,.show .go{transition:none}}
 
-/* Phones held sideways: the presentation takes the whole screen — the site bar and the title bar step aside so the deck is not squeezed into a thin strip. The deck's own home button leads back. */
-@media (orientation:landscape) and (max-height:520px){
-  .viewer.cards{position:fixed;inset:0;height:100dvh;z-index:9999;background:var(--page)}
-  .viewer.cards .vbar{display:none}
-}
+/* Presentations on phones: held sideways, or when the deck's full-screen button asks, the site bar and the title bar step aside and the deck takes the whole screen. The deck's own home button leads back. */
+html.deck-full .nav,html.deck-full .viewer.cards .vbar{display:none}
+html.deck-full .viewer.cards{height:100dvh}
+html.deck-full,html.deck-full body{overflow:hidden}

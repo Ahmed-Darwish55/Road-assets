@@ -325,6 +325,15 @@ function DeckViewer({ lang }) {
   const { slug } = useParams();
   const deck = DECKS.find((d) => d.slug === slug);
   useEffect(() => { if (deck) document.title = deck.title[lang] + " · " + t.brand; }, [deck, lang, t]);
+  // Phones: held sideways the deck takes the whole screen; the deck's own full-screen button asks for the same in any position (an iPhone has no real full screen for pages).
+  useEffect(() => {
+    const root = document.documentElement, mq = window.matchMedia("(orientation:landscape) and (max-height:520px)");
+    let asked = false;
+    const apply = () => root.classList.toggle("deck-full", asked || mq.matches);
+    const onMsg = (e) => { if (e.data && e.data.type === "deck-fs") { asked = !!e.data.on; apply(); } };
+    apply(); mq.addEventListener("change", apply); window.addEventListener("message", onMsg);
+    return () => { mq.removeEventListener("change", apply); window.removeEventListener("message", onMsg); root.classList.remove("deck-full"); };
+  }, []);
   if (!deck) return (<div className="docs missing"><h1>{t.missing}</h1><p className="mono">/presentations/{slug}</p><Link className="btn solid" to="/presentations">{t.decks}</Link></div>);
   return (
     <div className="viewer cards">
