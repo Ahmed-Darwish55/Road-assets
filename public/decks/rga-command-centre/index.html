@@ -932,7 +932,7 @@ body{background:radial-gradient(120% 90% at 50% 0,#1b2220,#050606 70%)}
 #f2ring{fill:none;stroke:var(--ink);stroke-opacity:.34;stroke-width:3;stroke-dasharray:1}#f2arc{fill:none;stroke:var(--gold-hi);stroke-width:7;stroke-linecap:round;stroke-dasharray:1}
 .f2mr{fill:#2b3531}#f2lane{fill:none;stroke:#f3f1e8;stroke-width:3.2;stroke-dasharray:11 9}#f2pin path{fill:var(--gold-hi)}#f2pin circle{fill:var(--night)}:root[data-theme="light"] #f2pin circle{fill:#fff}
 .f2nc{fill:var(--night);stroke:var(--gold-hi);stroke-width:2.6}:root[data-theme="light"] .f2nc{fill:#fff}.f2nt{font:900 17px Cairo,sans-serif;fill:var(--gold-hi)}.f2nl{font:700 18px Cairo,sans-serif;fill:var(--ink);fill-opacity:.85}
-.f2re{fill:none;stroke:url(#f2road);stroke-width:40}.f2rc{fill:none;stroke:#1b2522;stroke-width:34}.f2rl{fill:none;stroke:#f3f1e8;stroke-opacity:.6;stroke-width:2.6;stroke-dasharray:22 16}
+.f2re{fill:none;stroke:#B99C16;stroke-width:47}.f2rc{fill:none;stroke:#2b3531;stroke-width:38.4}.f2rl{fill:none;stroke:#f3f1e8;stroke-width:5.76;stroke-dasharray:19.8 16.2}
 .finale.f2{width:780px;margin-left:50px;padding-bottom:90px}.finale.f2 h1{font-size:78px}
 
 /* v96 · Hajj and Umrah in 3D: the scene takes one side, the words the other, nothing overlaps */
@@ -1283,13 +1283,66 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
  @keyframes rotarc{0%,18%{opacity:0}35%,70%{opacity:1}90%,100%{opacity:0}}
  @media (prefers-reduced-motion:reduce){.rotw .rph,.rotw .rarc,.rotw .rarh{animation:none}}
 }
+
+/* v182 · the finale mark is the link into the platform: an invisible disc over the mark (scenes/finale.ts); the words keep their pill, now a link too, with a quiet hint under it */
+.fenter{position:absolute;left:875px;top:144px;width:380px;height:380px;border-radius:50%;z-index:3;cursor:pointer;outline:none}
+.fenter .fdisc{display:block;width:100%;height:100%;border-radius:50%}
+.fenter:focus-visible .fdisc{box-shadow:0 0 0 3px rgba(227,198,74,.7)}
+a.fgo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transform-origin:50% 50%;transition:box-shadow .3s}
+a.fgo svg{width:20px;height:20px;stroke:#1a1a12}
+a.fgo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);animation:fgoshine 4.2s ease-in-out 7s infinite}
+a.fgo:hover,a.fgo:focus-visible{box-shadow:0 10px 30px -10px rgba(227,198,74,.8)}
+@keyframes fgoshine{0%{transform:translateX(-130%)}28%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+.finale.f2 .fhint{display:block;margin-top:12px;font-size:16.5px;font-weight:700;color:var(--mute)}
+.f2rip{fill:none;stroke:var(--gold-hi);stroke-width:2.2;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){a.fgo::after{animation:none}}
+a.madar{color:inherit;text-decoration:none;transition:transform .3s}a.madar:hover,a.madar:focus-visible{transform:translateY(-1px)}a.madar:hover .mdr-a,a.madar:focus-visible .mdr-a{animation:mdrdraw 1.2s cubic-bezier(.3,.7,.2,1) forwards}
+/* v185 · key functions on one real map */
+.kf{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr;gap:24px;margin-top:10px}
+.kfl{display:flex;flex-direction:column;gap:8px}
+.kfb{position:relative;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1.5px solid rgba(var(--ink-rgb),.2);background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-align:start;overflow:hidden;transition:border-color .3s,background .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.kfb i{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(227,198,74,.14);color:var(--gold-hi);transition:background .3s,color .3s}.kfb i svg{width:21px;height:21px}
+.kfb:hover{transform:translateX(-4px);border-color:rgba(227,198,74,.6)}.kfb:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.kfb.on{border-color:var(--gold-hi);background:var(--panel);transform:translateX(-8px)}.kfb.on i{background:var(--gold-hi);color:#10201c}
+.kpr{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--gold-hi);transform:scaleX(0);transform-origin:right}
+.kfp{display:grid;grid-template-columns:minmax(0,590px) 1fr;gap:26px;align-items:center;border-radius:24px;border:1.5px solid rgba(var(--ink-rgb),.28);background:var(--card);padding:16px 24px 16px 16px}
+.kfs{width:100%;height:auto;display:block;--ksea:#0a1416;--ksea2:#12262b;--kl1:#2a3d37;--kl2:#1b2a26;--kbr:rgba(243,241,232,.2);--kroad:#a9b9b3;--kcase:#0d1714;--kcard:rgba(24,36,32,.95)}
+:root[data-theme="light"] .kfs{--ksea:#bfd6dd;--ksea2:#d7e7eb;--kl1:#faf7ee;--kl2:#ebeee2;--kbr:rgba(28,42,38,.22);--kroad:#ffffff;--kcase:#93a39d;--kcard:rgba(255,255,255,.97)}
+#kmapG path{vector-effect:non-scaling-stroke}#kmapG{transition:opacity .6s}
+.kgrat path{fill:none;stroke:rgba(var(--ink-rgb),.07);stroke-width:1}
+.kcoast{fill:none;stroke:#7fb5a5;stroke-opacity:.14;stroke-width:12;stroke-linejoin:round}.kcoast.c2{stroke-opacity:.3;stroke-width:4}
+.kreg{fill:url(#kgL);stroke:var(--kbr);stroke-width:1;stroke-linejoin:round}
+.ktint{opacity:0;transition:opacity .8s}.ktint path{fill-opacity:.3;stroke:none}.kfs[data-s="2"] .ktint{opacity:1}.kfs[data-s="5"] #kmapG{opacity:.45}
+.krc{fill:none;stroke:var(--kcase);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.krd{fill:none;stroke:var(--kroad);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kcity{font-size:12.5px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--ksea);stroke-width:3.5px;stroke-linejoin:round}
+.kx{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.kx.on{opacity:1;visibility:visible;transition:opacity .6s .55s}
+.kb{cursor:pointer}.kfs.hov .kb{transition:opacity .25s}.kfs.hov .kb:not(.hot){opacity:.25!important}
+.krip{transform-box:fill-box;transform-origin:center;animation:kfrip 2.4s ease-out infinite}.krip.k2{animation-delay:-1.2s}@keyframes kfrip{from{transform:scale(1);opacity:.9}to{transform:scale(3);opacity:0}}
+.kblink{animation:kfbl 1.1s steps(2,jump-none) infinite}@keyframes kfbl{from{opacity:1}to{opacity:.15}}
+.kflow{stroke-dasharray:3 12;animation:kffl 1.1s linear infinite;opacity:.9}@keyframes kffl{to{stroke-dashoffset:-30}}
+.krain path{animation:kfrn .9s linear infinite}@keyframes kfrn{from{transform:translate(4px,-12px);opacity:0}25%{opacity:.9}to{transform:translate(-8px,24px);opacity:0}}
+.kflash{animation:kffs 3.4s infinite;opacity:0}@keyframes kffs{0%,44%,52%,60%,100%{opacity:0}46%,56%{opacity:1}}
+.kscan{animation:kfsc 2.6s linear infinite}@keyframes kfsc{from{transform:translateY(0)}to{transform:translateY(94px)}}
+.kvig{animation:kfvg 1.6s ease-in-out infinite alternate}@keyframes kfvg{from{opacity:.15}to{opacity:.7}}
+.kcell{animation:kfcl 7s ease-in-out infinite alternate}@keyframes kfcl{from{transform:translate(-10px,6px)}to{transform:translate(12px,-6px)}}
+.kft h3{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:32px;font-weight:900;color:var(--ink)}
+.kft h3 i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--gold-hi);color:#10201c}.kft h3 i svg{width:26px;height:26px}
+.kft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kft .chpt{color:var(--ink);font-size:18.5px;line-height:1.45;padding:8px 10px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;outline:none;transition:background .3s,border-color .3s}
+.kft .chpt i{color:var(--gold-hi);background:rgba(227,198,74,.18);transition:background .3s,color .3s}
+.kft .chpt.on,.kft .chpt.hot,.kft .chpt:focus-visible{background:rgba(227,198,74,.1);border-color:rgba(227,198,74,.7)}.kft .chpt.on i,.kft .chpt.hot i{background:var(--gold-hi);color:#10201c}
+.kgo{margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;border:1.5px solid var(--gold-hi);background:transparent;color:var(--gold-hi);font:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:background .25s,color .25s}.kgo svg{width:18px;height:18px}.kgo:hover{background:var(--gold-hi);color:#10201c}
+:root[data-theme="light"] .kft h3 i,:root[data-theme="light"] .kfb.on i,:root[data-theme="light"] .kft .chpt.on i,:root[data-theme="light"] .kft .chpt.hot i{color:#fff}:root[data-theme="light"] .kft .chpt i{background:rgba(138,115,8,.12)}
+@media (max-width:900px){.kf{grid-template-columns:1fr}.kfl{flex-direction:row;flex-wrap:wrap}.kfp{grid-template-columns:1fr}}
+:root[data-theme="light"] .kft .chpt.on i,:root[data-theme="light"] .kft .chpt.hot i{background:var(--gold-hi);color:#fff}
+.kfs{--kpp:#1d2b27;--kpp2:#141f1c;--kpl:rgba(243,241,232,.22);--kpt:#27382f}:root[data-theme="light"] .kfs{--kpp:#f8f6ef;--kpp2:#e4e0d2;--kpl:#d9d4c0;--kpt:#ffffff}
 </style>
 </head>
 <body>
 <div id="fit"><div id="dev"><i id="devroad"></i><div id="stage">
 <div id="world">
   <div class="top">
-    <div class="mark"><div class="rga"><i class="rgalogo" role="img" aria-label="الهيئة العامة للطرق · Roads General Authority"></i><span>المنصة الموحدة لإدارة وتشغيل الطرق</span></div><div class="madar" aria-label="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></div></div>
+    <div class="mark"><div class="rga"><i class="rgalogo" role="img" aria-label="الهيئة العامة للطرق · Roads General Authority"></i><span>المنصة الموحدة لإدارة وتشغيل الطرق</span></div><a class="madar" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" aria-label="مدار بلس" title="مدار بلس"><svg class="mdr" viewBox="0 0 240 240" aria-hidden="true"><g class="mdr-o"><circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><g class="mdr-d"><circle cx="220" cy="120" r="7"/><circle cx="190.7" cy="190.7" r="7"/><circle cx="120" cy="220" r="7"/><circle cx="49.3" cy="190.7" r="7"/><circle cx="20" cy="120" r="7"/><circle cx="49.3" cy="49.3" r="7"/><circle cx="120" cy="20" r="7"/><circle cx="190.7" cy="49.3" r="7"/></g></g><path class="mdr-a" pathLength="1" d="M29.4 77.7A100 100 0 0 1 214 154.2" fill="none" stroke-width="9" stroke-linecap="round"/><path class="mdr-r" d="M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z"/><path class="mdr-l" d="M112 196C106 156 134 134 144 74" fill="none" stroke-width="3.6" stroke-dasharray="11 9"/><path class="mdr-p" d="M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z"/><circle class="mdr-pd" cx="144" cy="45" r="4.6"/></svg><span class="mwm" role="img" aria-label="مدار بلس"><span class="mw1">مد</span><svg class="mwa" viewBox="0 0 70 232" aria-hidden="true"><circle class="mwa-d" cx="35" cy="17" r="15"/><g class="mwa-r"><path d="M27 48h16l19 184H8z"/><path class="mwa-l" d="M35 60V224"/></g></svg><span class="mw2">ر</span><em class="mwp">بلس</em></span></a></div>
     <div class="tools"><div class="nav"><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="ico" id="th" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن (T)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button><button class="ico" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ico" id="rp" aria-label="إعادة حركة الشريحة" title="إعادة الحركة (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7"/><path d="M10.5 1L7 4l3.500 3"/></svg></button><div class="count" id="cnt" role="button" tabindex="0" aria-expanded="false" aria-label="الانتقال إلى شريحة ومدة العرض التلقائي"><svg class="cring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle id="cringv" cx="18" cy="18" r="16" pathLength="1"/></svg><b id="cur">01</b> / <span id="tot"></span></div><div class="chap" id="chap"></div></div>
   </div>
   <div id="road"><svg viewBox="0 0 1600 118" preserveAspectRatio="none">
@@ -1738,24 +1791,20 @@ function glassRect(z,from){const k=parseFloat(getComputedStyle(document.document
   return o&&o.width&&a.width?{x:(o.left+o.width/2-a.left-a.width/2)/k,y:(o.top+o.height/2-a.top-a.height/2)/k,sx:o.width/a.width,sy:o.height/a.height}:null}
 function glassOpen(key,from){if(gz&&!gz.box.isConnected)gz=null;if(gz||!SHOTS[SK(key)[0]])return;const box=document.createElement('div');box.className='shotbox';box.innerHTML=`<i class="shb"></i><div class="shz"><img src="${shotNow(key)}" alt=""><i class="shs"></i></div>`;stage.appendChild(box);
   const z=box.children[1],b=box.firstChild;gz={box,z,b,from};box.addEventListener('click',glassShut);if(still)return;const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5};
-  /* v180 · Safari's menu motion: it leaves the pressed tile as a blurred glass pill, stretches toward full size along its height a beat before its width, overshoots a little and comes into focus */
-  gsap.fromTo(b,{opacity:0},{opacity:1,duration:.4,ease:'power1.out'});
-  gsap.timeline().fromTo(z,{opacity:0},{opacity:1,duration:.1},0)
-    .fromTo(z,{x:r.x,y:r.y},{x:0,y:0,duration:.62,ease:'elastic.out(1,.8)'},0)
-    .fromTo(z,{scaleY:r.sy*.9},{scaleY:1,duration:.66,ease:'elastic.out(1.05,.62)'},0)
-    .fromTo(z,{scaleX:r.sx*.7},{scaleX:1,duration:.72,ease:'elastic.out(1.05,.6)'},.06)
-    .fromTo(z,{borderRadius:'48px'},{borderRadius:'20px',duration:.4,ease:'power2.out'},0)
-    .fromTo(z,{filter:'blur(14px) brightness(1.25)'},{filter:'blur(0px) brightness(1)',duration:.34,ease:'power2.out'},.1)
-    .fromTo($('.shs',z),{xPercent:-140,opacity:1},{xPercent:330,opacity:0,duration:.9,ease:'power2.out'},.25)}
+  /* v181 (from the React copy) · the same motion as the menu leaving the counter: the picture grows out of the pressed tile as one piece, a touch of glass blur clears as it arrives */
+  gsap.fromTo(b,{opacity:0},{opacity:1,duration:.45,ease:'power1.out'});
+  gsap.timeline().fromTo(z,{opacity:0},{opacity:1,duration:.18,ease:'power1.out'},0)
+    .fromTo(z,{x:r.x,y:r.y,scaleX:r.sx,scaleY:r.sy},{x:0,y:0,scaleX:1,scaleY:1,duration:.6,ease:'back.out(1.15)'},0)
+    .fromTo(z,{borderRadius:'28px'},{borderRadius:'20px',duration:.45,ease:'power2.out'},0)
+    .fromTo(z,{filter:'blur(8px) brightness(1.15)'},{filter:'blur(0px) brightness(1)',duration:.4,ease:'power2.out'},.08).set(z,{clearProps:'filter'})
+    .fromTo($('.shs',z),{xPercent:-140,opacity:1},{xPercent:330,opacity:0,duration:.9,ease:'power2.out'},.3)}
 function glassShut(){if(!gz)return;const {box,z,b,from}=gz;gz=null;if(still){box.remove();return}
-  gsap.killTweensOf([z,b]);gsap.set(z,{x:0,y:0,scaleX:1,scaleY:1,filter:'none'});const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5};
-  /* gathers into a narrow blurred pill and is drawn back into its tile */
-  gsap.timeline({onComplete:()=>box.remove()})
-    .to(z,{filter:'blur(12px) brightness(1.2)',borderRadius:'48px',duration:.2,ease:'power1.in'},0)
-    .to(z,{scaleX:r.sx*.7,duration:.22,ease:'power2.in'},0)
-    .to(z,{x:r.x,y:r.y,scaleY:r.sy,duration:.34,ease:'power3.in'},.08)
-    .to(z,{scaleX:r.sx,duration:.12,ease:'power1.out'},.3)
-    .to(z,{opacity:0,duration:.1},.36).to(b,{opacity:0,duration:.35,ease:'power1.in'},.05)}
+  gsap.killTweensOf([z,b,$('.shs',z)]);const r=glassRect(z,from)||{x:0,y:40,sx:.5,sy:.5},tile=from&&from.isConnected?from:null;
+  /* it travels back to the tile as one piece on a smooth in-out curve, softening and fading only as it lands, and the tile takes it with a light bounce */
+  gsap.timeline({onComplete:()=>box.remove()}).to(z,{x:r.x,y:r.y,scaleX:r.sx,scaleY:r.sy,duration:.5,ease:'power3.inOut'},0)
+    .to(z,{borderRadius:'28px',duration:.4,ease:'power2.in'},0).to(z,{filter:'blur(6px)',duration:.3,ease:'power1.in'},.2)
+    .to(z,{opacity:0,duration:.22,ease:'power2.in'},.3).to(b,{opacity:0,duration:.45,ease:'power1.inOut'},.05)
+    .add(()=>{if(tile)gsap.fromTo(tile,{scale:1.06},{scale:1,duration:.55,ease:'elastic.out(1,.55)',clearProps:'scale'})},.42)}
 
 /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
 let gisN=0;
@@ -2037,6 +2086,136 @@ add(2,'مميزات المنصة','مميزات المنصة <em>لمتخذ ال
   loop($$('.ftflow',sc),{strokeDashoffset:20,duration:.8,ease:'none',repeat:-1});loop($$('.ftrec',sc),{opacity:.2,duration:.6,yoyo:true,repeat:-1});
   gsap.set($$('.ftping',sc),{scale:1,opacity:1,transformOrigin:'50% 50%'});loop($$('.ftping',sc),{scale:3,opacity:0,duration:1.5,ease:'power1.out',repeat:-1});});
 
+/* v184 · key functions — the seven functions the manager asked to highlight, in his order. Every line comes from the Scope document (MOD-01…MOD-08); nothing added */
+const KF=[
+ ['crash','الحوادث',[['phone','استقبال البلاغات من الخط الساخن والويب والجوال والتكاملات وأجهزة إنترنت الأشياء'],['swap','دمج البلاغات المكرّرة في حادث واحد معتمد'],['pin','تحديد الموقع برقم الطريق والاتجاه والكيلومتر'],['cam','التحقق بالكاميرات، والرصد الآلي: مركبة متوقفة، سير عكسي، طابور، مخلّفات'],['bell','إشعار المُبلِّغ بتقدّم البلاغ ونتيجته']]],
+ ['route','الدوريات',[['route','تخطيط المناوبات والجداول ومسارات الدوريات'],['map','خريطة لحظية لمواقع الوحدات وتوفّرها'],['send','إسناد المهمة وإرسالها، وقبولها أو رفضها مع ذكر السبب'],['clock','وقت الوصول المتوقع، وتسجيل الأوقات من الإسناد حتى الإنجاز'],['upload','التنفيذ في الميدان حتى دون اتصال، ورفع الأدلة']]],
+ ['helmet','أداء المقاولين',[['gauge','قياس أداء العقد ومستوى الخدمة، مع احتساب الالتزام والخصومات التعاقدية'],['gear','قواعد مستوى الخدمة قابلة للضبط'],['checkC','التحقق من التنفيذ، أو إعادته للتصحيح قبل الإغلاق'],['chart','نتائج المقاولين ضمن لوحة القيادة التنفيذية']]],
+ ['rain','الأحداث الطبيعية',[['rain','رصد الطقس وتنبيهاته على الخريطة نفسها، وتقييم أثره'],['route','تفعيل خطة تحويل، أو خطة استجابة للطقس الشديد معتمدة مسبقًا'],['siren','تفعيل وضع الحوادث الكبرى أو الأزمات، وتعيين قائد الحادث'],['globe','نشر حالة الطريق عبر البوابة والتطبيق ومزوّدي الملاحة، والإشعار الجماعي']]],
+ ['link','الربط',[['antenna','بيانات الأجهزة الميدانية تصل عبر Apache Kafka المدمج'],['link','بوابات بيانات آمنة، وبوابة WSO2، وبوابة إنترنت الأشياء'],['swap','تبادل حالة الحادث مع أنظمة الجهات الخارجية المعتمدة']]],
+ ['doc','التقارير اليومية',[['clock','ملخص نهاية المناوبة: الحوادث المفتوحة، والمهام المتأخرة، وحالة الأنظمة'],['tasks','سجل تسليم المناوبة بموافقة المشرف'],['send','تشغيل التقارير التشغيلية أو جدولتها وتوزيعها'],['doc','تقارير الموقف: إصدار واعتماد وتوزيع'],['spark','التقرير الشهري بالذكاء الاصطناعي']]],
+ ['timer','التصعيد',[['timer','مؤقّت لمستوى الخدمة على كل حادث، والتصعيد قبل تجاوز المهلة'],['bell','قواعد التنبيه والتصعيد، واشتراكات الإشعارات'],['checkC','طلب الموافقات وتسجيلها'],['lock','لا إغلاق إلا بعد التحقق من انتهاء الأثر وموافقة مستخدم مخوّل']]]];
+const smooth=pts=>{if(pts.length<3)return 'M'+pts.map(p=>p.join(' ')).join('L');let d='M'+pts[0].join(' ');for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,k=.18;d+=`C${(p1[0]+(p2[0]-p0[0])*k).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])*k).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*k).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])*k).toFixed(1)} ${p2[0]} ${p2[1]}`}return d};
+/* v185 · the seven functions on ONE real map of the Kingdom (regions, cities and numbered roads from the deck's own map data): the camera flies to a place for each function,
+   and every bullet has its own piece of the picture — it plays in turn, lights its bullet, and can be pointed at or pressed from either side */
+const KCAM=[[428,228,3,330,235],[300,205,2.6,300,200],[326,270,.74,300,215],[190,382,3.2,300,215],[326,270,.74,300,215],[326,270,.74,300,215],[293,201,2.4,300,215]];
+const kP=(i,p)=>{const c=KCAM[i];return [+((p[0]-c[0])*c[2]+c[3]).toFixed(1),+((p[1]-c[1])*c[2]+c[4]).toFixed(1)]},kC=(i,n)=>kP(i,MAPD.cities[n]),kRt=(i,r)=>smooth(MAPD.routes[r].map(n=>kC(i,n)));
+const kfScene=()=>{const G='var(--gold-hi)',RD='#d98a80',TL='#7fb5a5',INK='var(--ink)',MU='var(--mute)',GR='#5fae8f';
+ const T=(x,y,t,s=13,w=800,f=INK,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" fill="${f}">${t}</text>`,
+ card=(x,y,w,h)=>`<g filter="url(#kgD)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="var(--kcard)" stroke="url(#kgS)" stroke-width="1.4"/></g>`,
+ chip=(x,y,k,c=G,r=12,z=.58)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--kcard)" stroke="${c}" stroke-width="1.5"/>${AIC(k,x,y,c,z)}`,
+ hd=(x,y,w,k,t)=>`<circle cx="${x+w-22}" cy="${y+22}" r="12" fill="${G}" fill-opacity=".18"/>${AIC(k,x+w-22,y+22,G,.58)}${T(x+w-42,y+27,t,13.5)}`,
+ pill=(cx,y,t,c=G)=>{const w=Math.round(t.length*7.3+30);return `<g filter="url(#kgD)"><rect x="${cx-w/2}" y="${y-15}" width="${w}" height="30" rx="15" fill="var(--kcard)" stroke="${c}" stroke-width="1.4"/></g>${T(cx,y+5,t,13,800,INK,'middle')}`},
+ city=(i,ns)=>ns.map(n=>{const [x,y]=kC(i,n);return `<circle cx="${x}" cy="${y}" r="4" fill="var(--ksea)" stroke="${INK}" stroke-opacity=".85" stroke-width="1.7"/><text class="kcity" x="${x}" y="${y-10}" text-anchor="middle">${n}</text>`}).join(''),
+ hi=(id,d,c=G)=>`<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".2" stroke-width="10" stroke-linecap="round"/><path id="${id}" d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+ rip=(c,r=13)=>`<circle class="krip" r="${r}" fill="none" stroke="${c}" stroke-width="1.6"/><circle class="krip k2" r="${r}" fill="none" stroke="${c}" stroke-width="1.6"/>`,
+ at=(p,f,inner,rot)=>`<g data-at="${p}:${f}${rot?':1':''}">${inner}</g>`,B=(n,inner,ex='')=>`<g class="kb" data-b="${n}"${ex}>${inner}</g>`,
+ bar=(x,y,w,v,c='url(#kgA)')=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="var(--track)"/><rect class="kfill" data-v="${v}" x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${c}"/>`,
+ ok=(x,y,c=GR)=>`<g class="kpop"><circle cx="${x}" cy="${y}" r="10" fill="${c}"/><path d="M${x-4.5} ${y}l3.2 3.4 6-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+ av=(x,y,c=G,k='user')=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--kcard)" stroke="${c}" stroke-width="1.6"/>${AIC(k,x,y,c,.6)}`,
+ unit=(c=GR)=>`<g><ellipse cx="0" cy="0" rx="17" ry="12" fill="#e3c64a" opacity=".28"/><rect x="-12" y="-6.5" width="24" height="13" rx="4.5" fill="#f6f4ec" stroke="#10201c" stroke-width="1"/><rect x="-4" y="-5" width="9" height="10" rx="2" fill="#3f5f70"/><rect x="-1.2" y="-7.5" width="2.6" height="15" rx="1.2" fill="#e3c64a" class="kblink"/><circle cx="12" cy="-9" r="4" fill="${c}" stroke="#fff" stroke-width="1.3"/></g>`,
+ mk=(k,c='#A8483D',id='')=>`<circle r="24" fill="${c}" opacity=".45" filter="url(#kgB)"/><circle${id?` id="${id}"`:''} r="15" fill="${c}" stroke="#fff" stroke-width="2"/>${AIC(k,0,0,'#fff',.66)}`,
+ spark=`<circle r="8" fill="#e3c64a" opacity=".55" filter="url(#kgB)"/><circle r="3" fill="#fff"/>`;
+ /* 0 · incidents — Riyadh ↔ Dammam on road 40 */
+ const s0=hi('k0r',kRt(0,'40'),TL)+city(0,['الرياض','الدمام','الأحساء','الخرج'])+
+  B(0,card(404,12,184,82)+hd(404,12,184,'phone','بلاغ وارد')+['phone','globe','devices','link','antenna'].map((k,i)=>`<g class="kseq">${chip(566-i*34,70,k,G,13,.56)}</g>`).join('')+at('k0r',.83,[[-52,-30],[44,-36],[-22,40]].map(d=>`<g transform="translate(${d[0]} ${d[1]})"><g class="kmg" data-dx="${d[0]}" data-dy="${d[1]}"><g class="kpop"><circle r="13" fill="${RD}" opacity=".35"/><circle r="6" fill="${RD}" stroke="#fff" stroke-width="1.5"/></g></g></g>`).join('')))+
+  B(1,at('k0r',.83,rip(RD,15)+`<g class="kpop">${mk('crash')}</g><g transform="translate(0 40)">${pill(0,0,'حادث واحد معتمد',RD)}</g>`),' data-merge="1"')+
+  B(2,at('k0r',.745,`<g class="kpop" transform="translate(20 18)"><rect x="-15" y="-11" width="30" height="22" rx="6" fill="#35594f" stroke="#fff" stroke-width="1.6"/>${T(0,5,'40',13,900,'#fff','middle')}</g>`)+[.775,.9].map(f=>at('k0r',f,`<path class="kpop" d="M-5 -6L3 0L-5 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,1)).join('')+at('k0r',.83,`<g transform="translate(0 -42)">${pill(0,0,'الطريق · الاتجاه · الكيلومتر')}</g>`))+
+  B(3,card(12,12,204,134)+hd(12,12,204,'cam','التحقق بالكاميرات')+`<clipPath id="k0cv"><rect x="20" y="44" width="188" height="94" rx="8"/></clipPath><g clip-path="url(#k0cv)"><rect x="20" y="44" width="188" height="94" fill="url(#kgSky)"/><path d="M20 92l30-10 34 8 40-12 44 10 40-8v14H20z" fill="#b9a67a"/><rect x="20" y="90" width="188" height="48" fill="#d6c598"/><path d="M98 90h34l72 48H28z" fill="#454d50"/><path d="M98 90L28 138M132 90l72 48" stroke="#f3f1e8" stroke-width="1.4"/><path d="M115 92V138" stroke="#f3f1e8" stroke-width="2" stroke-dasharray="5 6"/>
+   <ellipse cx="146" cy="124" rx="19" ry="4" fill="#000" opacity=".35"/><rect x="131" y="100" width="30" height="22" rx="4.5" fill="#f4f3ee"/><rect x="134.5" y="102.500" width="23" height="8" rx="2" fill="#31424b"/><rect x="132" y="113" width="6" height="3.5" rx="1" fill="#ffb020" class="kblink"/><rect x="154" y="113" width="6" height="3.5" rx="1" fill="#ffb020" class="kblink"/><rect x="133" y="120" width="5" height="4" rx="1" fill="#1a1f21"/><rect x="154" y="120" width="5" height="4" rx="1" fill="#1a1f21"/>
+   <path class="kdraw" pathLength="1" d="M124 102V94H132M160 94H168V102M168 120V128H160M132 128H124V120" fill="none" stroke="#e3c64a" stroke-width="2.2"/><rect class="kscan" x="20" y="44" width="188" height="2" fill="#fff" opacity=".35"/><circle cx="32" cy="56" r="4" fill="#e5484d" class="kblink"/></g><rect x="20" y="44" width="188" height="94" rx="8" fill="none" stroke="rgba(var(--ink-rgb),.35)"/><g class="kpop"><rect x="42" y="50" width="84" height="19" rx="5" fill="#e3c64a"/>${T(84,63.5,'مركبة متوقفة',11.5,900,'#10201c','middle')}</g>`+at('k0r',.93,`<g transform="translate(-22 -18)" class="kpop">${chip(0,0,'cam',G,12,.56)}</g>`))+
+  B(4,card(392,354,196,60)+`<circle cx="562" cy="384" r="15" fill="${G}"/>${AIC('bell',562,384,'#10201c',.66)}${T(538,380,'إشعار المُبلِّغ',13.5)}${T(538,399,'تقدّم البلاغ ونتيجته',12,600,MU)}${ok(412,384)}`);
+ /* 1 · patrols — road 65, Riyadh → Qassim → Hail */
+ const s1=hi('k1r',kRt(1,'65'),'rgba(var(--ink-rgb),.5)')+city(1,['الرياض','القصيم','حائل'])+
+  B(0,`<path class="kdraw" pathLength="1" d="${kRt(1,'65')}" fill="none" stroke="url(#kgA)" stroke-width="4" stroke-linecap="round"/>`+card(404,12,184,104)+hd(404,12,184,'clock','المناوبات والجداول')+[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect class="${c==r+1||c==r?'kpop':''}" x="${420+c*31}" y="${54+r*19}" width="27" height="12" rx="4" fill="${c==r+1||c==r?'#e3c64a':'var(--track)'}"/>`).join('')).join(''))+
+  B(1,at('k1r',.07,rip(GR)+`<g class="kpop">${unit()}</g>`,1)+`<g id="k1u" data-at="k1r:.25:1">${rip(G)}<g class="kpop">${unit('#e3c64a')}</g></g>`+at('k1r',.4,rip(GR)+`<g class="kpop">${unit()}</g>`,1))+
+  B(2,card(12,298,200,118)+hd(12,298,200,'send','إسناد المهمة')+`<rect x="28" y="342" width="130" height="6" rx="3" fill="var(--track)"/><rect x="28" y="356" width="90" height="6" rx="3" fill="var(--track)"/><g class="kpop"><rect x="116" y="376" width="84" height="28" rx="14" fill="#e3c64a"/>${T(158,395,'قبول',13,900,'#10201c','middle')}</g><rect x="24" y="376" width="84" height="28" rx="14" fill="none" stroke="rgba(var(--ink-rgb),.5)" stroke-width="1.4"/>${T(66,395,'رفض بسبب',12.5,800,MU,'middle')}<g data-ride="k1r:0:.25">${spark}</g>`)+
+  B(3,at('k1r',.155,`<g transform="translate(0 -20)" class="kpop"><path d="M0 20C-11 6 -14 0 -14 -6a14 14 0 0128 0C14 0 11 6 0 20z" fill="#e3c64a" stroke="#fff" stroke-width="1.8"/>${AIC('flag',0,-6,'#10201c',.56)}</g>`)+card(226,370,362,46)+`<path d="M560 386H254" stroke="var(--track)" stroke-width="3" stroke-linecap="round"/>`+['إسناد','قبول','في الطريق','في الموقع','مغادرة','إنجاز'].map((t,i)=>`<g class="kseq"><circle cx="${560-i*61.2}" cy="386" r="5.5" fill="#e3c64a" stroke="#fff" stroke-width="1.4"/>${T(560-i*61.2,406,t,11.5,700,INK,'middle')}</g>`).join(''),' data-mv="#k1u:k1r:.25:.165"')+
+  B(4,`<g filter="url(#kgD)"><rect x="500" y="124" width="86" height="166" rx="14" fill="#0e1512" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/></g><rect x="505" y="131" width="76" height="152" rx="9" fill="var(--kcard)"/><clipPath id="k1ph"><rect x="510" y="138" width="66" height="50" rx="6"/></clipPath><g clip-path="url(#k1ph)"><rect x="510" y="138" width="66" height="50" fill="url(#kgSky)"/><rect x="510" y="164" width="66" height="24" fill="#d6c598"/><path d="M536 164h14l22 24h-58z" fill="#454d50"/><path d="M540 170l4 6-3 5 5 6" stroke="#e5484d" stroke-width="1.6" fill="none"/></g>${chip(543,212,'upload',G,12,.56)}<rect x="514" y="234" width="58" height="6" rx="3" fill="var(--track)"/><rect class="kfill" data-v="1" x="514" y="234" width="58" height="6" rx="3" fill="url(#kgA)"/><g class="kseq">${AIC('sync',530,262,TL,.6)}</g><g class="kseq">${ok(556,262)}</g>`);
+ /* 2 · contractors — the whole Kingdom, regions tinted by level */
+ const s2=B(0,card(338,14,250,176)+hd(338,14,250,'gauge','أداء العقد ومستوى الخدمة')+`<circle cx="540" cy="118" r="30" fill="none" stroke="var(--track)" stroke-width="8"/><circle class="kdraw" data-to=".22" pathLength="1" cx="540" cy="118" r="30" fill="none" stroke="url(#kgA)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 540 118)"/>${AIC('helmet',540,118,G,.8)}${T(494,82,'الالتزام',13)}${bar(354,92,140,.82)}${T(494,134,'الخصومات التعاقدية',13)}${bar(354,144,140,.2,RD)}`)+
+  B(1,card(12,14,226,112)+hd(12,14,226,'gear','قواعد مستوى الخدمة')+[[62,150,-70],[94,96,60]].map(r=>`<path d="M28 ${r[0]}H222" stroke="var(--track)" stroke-width="5" stroke-linecap="round"/><path d="M${r[1]} ${r[0]}H222" stroke="url(#kgA)" stroke-width="5" stroke-linecap="round" opacity=".7"/><g class="kslide" data-x="${r[2]}"><circle cx="${r[1]}" cy="${r[0]}" r="9" fill="#fff" stroke="#b99c16" stroke-width="3"/></g>`).join(''))+
+  B(2,card(12,246,250,170)+hd(12,246,250,'checkC','التحقق من التنفيذ')+`<clipPath id="k2ph"><rect x="150" y="288" width="98" height="64" rx="8"/></clipPath><g clip-path="url(#k2ph)"><rect x="150" y="288" width="98" height="64" fill="#4a5255"/><path d="M150 320H248" stroke="#f3f1e8" stroke-width="2.4" stroke-dasharray="9 8"/><rect x="176" y="298" width="46" height="16" rx="2" fill="#262b2d" stroke="#6c7578" stroke-width="1"/><path d="M158 346l8-14 8 14z" fill="#e8743a"/><path d="M162 340h8" stroke="#fff" stroke-width="1.6"/></g><rect x="150" y="288" width="98" height="64" rx="8" fill="none" stroke="rgba(var(--ink-rgb),.35)"/><g class="kpop"><rect x="28" y="290" width="108" height="27" rx="13.5" fill="${GR}"/>${T(82,308.5,'تحقق ✓',13,900,'#fff','middle')}</g><g class="kpop"><rect x="28" y="325" width="108" height="27" rx="13.5" fill="none" stroke="${G}" stroke-width="1.5"/>${T(82,343.500,'إعادة للتصحيح',12.5,800,INK,'middle')}</g>${AIC('lock',236,388,MU,.58)}${T(218,393,'قبل الإغلاق',12.5,700,MU)}`)+
+  B(3,card(338,238,250,178)+hd(338,238,250,'chart','لوحة القيادة التنفيذية')+`<path d="M354 380H572" stroke="var(--line)" stroke-width="1.5"/>`+[.55,.9,.7,.4,.8].map((v,i)=>`<rect class="kgrow" data-v="${v}" x="${372+i*42}" y="290" width="18" height="90" rx="5" fill="${v<.5?RD:'url(#kgV)'}"/>${AIC('helmet',381+i*42,398,MU,.52)}`).join(''));
+ /* 3 · natural events — Jeddah · Makkah · Taif · Al-Baha */
+ const T3=kC(3,'الطائف'),B3=kC(3,'الباحة'),seg3=(()=>{const p=MAPD.routes['15'].map(n=>kC(3,n)),i=3,k=.18,p0=p[i-1],p1=p[i],p2=p[i+1],p3=p[i+2];return `M${p1[0]} ${p1[1]}C${(p1[0]+(p2[0]-p0[0])*k).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])*k).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*k).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])*k).toFixed(1)} ${p2[0]} ${p2[1]}`})();
+ const s3=
+  B(0,`<g class="kcell"><ellipse cx="318" cy="246" rx="120" ry="84" fill="#2f4d5c" opacity=".8" filter="url(#kgB2)"/><ellipse cx="350" cy="230" rx="70" ry="50" fill="#4E738A" opacity=".8" filter="url(#kgB2)"/><ellipse cx="300" cy="262" rx="44" ry="30" fill="#9fc3d6" opacity=".55" filter="url(#kgB2)"/></g>${[36,62,88].map((r,i)=>`<circle class="krip${i?' k2':''}" cx="322" cy="246" r="${r/2.2}" fill="none" stroke="#9fc3d6" stroke-width="1.2"/>`).join('')}<g class="krain">${Array.from({length:22},(_,i)=>`<path d="M${246+((i*37)%150)} ${196+((i*53)%96)}l-5 15" stroke="#cfe6ef" stroke-width="1.8" stroke-linecap="round" style="animation-delay:${-(i*.13).toFixed(2)}s"/>`).join('')}</g><path class="kflash" d="M338 204l-12 26h11l-9 28 24-36h-12l8-18z" fill="#fff7c9" stroke="#e3c64a" stroke-width="1"/>
+   <path d="${seg3}" fill="none" stroke="#e5484d" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/><path class="kdraw" pathLength="1" d="${seg3}" fill="none" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>`+card(408,12,180,84)+hd(408,12,180,'rain','تنبيه الطقس')+['rain','wave','alertC'].map((k,i)=>`<g class="kseq">${chip(566-i*36,72,k,i==2?RD:TL,13,.56)}</g>`).join('')+T(474,77,'تقييم الأثر',11.5,700,MU))+
+  B(1,`<path id="k3d" class="kdraw" pathLength="1" d="M${T3[0]} ${T3[1]}C390 138 520 228 498 311C472 344 420 330 ${B3[0]} ${B3[1]}" fill="none" stroke="${GR}" stroke-width="3.6" stroke-linecap="round"/><g data-ride="k3d:0:1">${spark}</g><g class="kpop" transform="translate(${T3[0]+34} ${T3[1]-14})">${chip(0,0,'vms',GR,13,.58)}</g>`+`<g transform="translate(476 128)">${pill(0,0,'خطة تحويل معتمدة مسبقًا',GR)}</g>`)+
+  B(2,`<rect class="kvig" x="4" y="4" width="592" height="422" rx="20" fill="none" stroke="#e5484d" stroke-width="5"/>`+card(12,322,214,96)+`<circle cx="200" cy="350" r="15" fill="#A8483D"/>${AIC('siren',200,350,'#fff',.66)}${T(176,355,'وضع الأزمات',14,900)}<g class="kpop">${av(200,392,G,'star')}</g>${T(176,397,'قائد الحادث',13,700,MU)}`)+
+  B(3,card(374,340,214,78)+hd(374,340,214,'globe','نشر حالة الطريق')+['gov','phone','route','bell'].map((k,i)=>`<g class="kseq">${chip(562-i*38,396,k,G,13,.56)}</g>`).join(''))+city(3,['جدة','مكة المكرمة','الطائف','الباحة','بيشة']);
+ /* 4 · integration — field devices across the Kingdom into the centre */
+ const H4=kC(4,'الرياض'),DEV=[['cam','جدة'],['bars','المدينة المنورة'],['vms','الدمام'],['rain','أبها'],['scale','حائل'],['cam','تبوك'],['bars','القصيم'],['vms','الطائف'],['truck','حفر الباطن'],['cam','وادي الدواسر'],['bars','الأحساء']],AG=[[556,292],[566,372],[494,404]];
+ const s4=B(0,['40','65','15','10','50','60','75'].map(r=>`<path class="kflow" d="${kRt(4,r)}" fill="none" stroke="#e3c64a" stroke-width="2.2" stroke-linecap="round"/>`).join('')+DEV.map(d=>{const [x,y]=kC(4,d[1]);return `<g class="kpop">${chip(x,y,d[0],G,11,.5)}</g>`}).join('')+`<circle cx="${H4[0]}" cy="${H4[1]}" r="30" fill="#e3c64a" opacity=".5" filter="url(#kgB2)"/><g transform="translate(${H4[0]} ${H4[1]})">${rip(G,20)}</g><g class="kpop"><circle cx="${H4[0]}" cy="${H4[1]}" r="20" fill="#e3c64a" stroke="#fff" stroke-width="2"/>${AIC('cop',H4[0],H4[1],'#10201c',.85)}</g><g transform="translate(${H4[0]} ${H4[1]+42})">${pill(0,0,'Apache Kafka')}</g>`)+
+  B(1,card(12,12,206,114)+hd(12,12,206,'shield','البوابات')+['بوابات بيانات آمنة','بوابة WSO2','بوابة إنترنت الأشياء'].map((t,i)=>`<g class="kseq"><circle cx="198" cy="${62+i*23}" r="4.5" fill="#e3c64a"/>${T(184,66.5+i*23,t,12.5,700)}</g>`).join('')+[-150,-90,-30].map(a=>{const r=a*Math.PI/180,x=H4[0]+Math.cos(r)*44,y=H4[1]+Math.sin(r)*44;return `<g class="kpop">${chip(x.toFixed(1),y.toFixed(1),'shield',TL,10,.46)}</g>`}).join(''))+
+  B(2,AG.map((p,i)=>`<path id="k4a${i}" class="kdraw" pathLength="1" d="M${H4[0]} ${H4[1]}Q${(H4[0]+p[0])/2+30} ${(H4[1]+p[1])/2-40} ${p[0]} ${p[1]}" fill="none" stroke="${TL}" stroke-width="2"/><g data-ride="k4a${i}:${i%2?'1:0':'0:1'}">${spark}</g><g class="kpop">${chip(p[0],p[1],'gov',TL,15,.66)}</g>`).join('')+`<g transform="translate(468 334)">${pill(0,0,'الجهات الخارجية المعتمدة',TL)}</g>`);
+ /* 5 · daily reports — a real report page over the map */
+ const s5=`<g filter="url(#kgD)"><rect x="160" y="30" width="220" height="386" rx="8" fill="var(--kpp2)" transform="rotate(-3 270 220)"/><rect x="170" y="22" width="220" height="386" rx="8" fill="var(--kpp)" stroke="var(--kpl)"/></g><path d="M170 30a8 8 0 018-8h204a8 8 0 018 8v26H170z" fill="#35594f"/><rect x="330" y="35" width="46" height="6" rx="3" fill="#e3c64a"/><rect x="300" y="46" width="76" height="4" rx="2" fill="#fff" opacity=".6"/>
+  <rect x="296" y="70" width="80" height="8" rx="4" fill="var(--ink)"/><rect x="316" y="86" width="60" height="5" rx="2.5" fill="var(--mute)"/><rect x="306" y="98" width="70" height="5" rx="2.5" fill="var(--kpl)"/><g transform="translate(184 64) scale(.15)"><path d="${MAPD.regions.join('')}" fill="var(--kpt)" stroke="#4D7F71" stroke-width="5"/>${['الرياض','جدة','الدمام','أبها'].map(n=>`<circle cx="${MAPD.cities[n][0]}" cy="${MAPD.cities[n][1]}" r="16" fill="#A8483D"/>`).join('')}</g>
+  ${[['alertC','#A8483D'],['clock','#b99c16'],['server','#4D7F71']].map((k,i)=>`<rect x="${322-i*68}" y="158" width="56" height="40" rx="7" fill="var(--kpt)" stroke="var(--kpl)"/>${AIC(k[0],364-i*68,172,k[1],.5)}<rect x="${330-i*68}" y="184" width="${40-i*8}" height="5" rx="2.5" fill="${k[1]}"/>`).join('')}<path d="M184 290H376M184 216V290" stroke="var(--kpl)" stroke-width="1.2"/><path d="M184 352H376" stroke="var(--kpl)" stroke-width="1"/>`+
+  B(0,card(404,14,184,140)+hd(404,14,184,'clock','ملخص نهاية المناوبة')+`<circle cx="434" cy="104" r="20" fill="none" stroke="var(--track)" stroke-width="6"/><circle class="kdraw" pathLength="1" cx="434" cy="104" r="20" fill="none" stroke="url(#kgA)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 434 104)"/>${AIC('clock',434,104,G,.6)}`+[['الحوادث المفتوحة','#d98a80'],['المهام المتأخرة','#e3c64a'],['حالة الأنظمة',GR]].map((r,i)=>`<g class="kseq"><circle cx="576" cy="${72+i*27}" r="4.5" fill="${r[1]}"/>${T(564,76.500+i*27,r[0],12.5,700)}</g>`).join(''))+
+  B(1,`<path class="kdraw" pathLength="1" d="M372 386c-10-16-16 10-24-2s-10-14-18 0-12 8-18-4-10 10-20 4" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/><g class="kpop" transform="rotate(-12 214 380)"><circle cx="214" cy="380" r="19" fill="none" stroke="#5fae8f" stroke-width="2.4"/><circle cx="214" cy="380" r="14" fill="none" stroke="#5fae8f" stroke-width="1"/><path d="M207 380l5 5.500 9-10" fill="none" stroke="#5fae8f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(84 380)">${pill(0,0,'موافقة المشرف',GR)}</g>`)+
+  B(2,card(12,14,146,176)+hd(12,14,146,'send','جدولة وتوزيع')+Array.from({length:20},(_,i)=>`<rect class="${i%5==1?'kseq':''}" x="${130-(i%5)*25}" y="${54+Math.floor(i/5)*20}" width="18" height="13" rx="3.5" fill="${i%5==1?'#e3c64a':'var(--track)'}"/>`).join('')+[0,1,2].map(i=>`<g class="kpop">${av(134-i*44,160,TL,'mail')}</g>`).join(''))+
+  B(3,card(404,166,184,100)+hd(404,166,184,'doc','تقارير الموقف')+`<path d="M560 226H432" stroke="var(--track)" stroke-width="3" stroke-linecap="round"/>`+['إصدار','اعتماد','توزيع'].map((t,i)=>`<g class="kseq"><circle cx="${560-i*64}" cy="226" r="6" fill="#e3c64a" stroke="#fff" stroke-width="1.4"/>${T(560-i*64,250,t,12.5,700,INK,'middle')}</g>`).join(''))+
+  B(4,`<path d="M184 290L184 262C206 252 214 270 236 248S276 240 300 226S350 232 376 214V290z" fill="#e3c64a" opacity=".22" class="kseq"/><path class="kdraw" pathLength="1" d="M184 262C206 252 214 270 236 248S276 240 300 226S350 232 376 214" fill="none" stroke="var(--gold-hi)" stroke-width="2.6" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<path class="kdraw" pathLength="1" d="M376 ${306+i*12}H${i%2?226:194}" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/>`).join('')}`+card(404,278,184,68)+`<circle cx="562" cy="312" r="15" fill="${G}"/>${AIC('spark',562,312,'#10201c',.66)}${T(538,308,'التقرير الشهري',13.5)}${T(538,327,'بالذكاء الاصطناعي',12,600,MU)}`);
+ /* 6 · escalation — an incident near Al-Qassim on road 65 */
+ const s6=hi('k6r',kRt(6,'65'),'rgba(var(--ink-rgb),.5)')+city(6,['الرياض','حائل','المجمعة'])+at('k6r',.262,`<circle r="34" fill="var(--ksea)" opacity=".5"/><circle r="34" fill="none" stroke="var(--track)" stroke-width="7"/>${mk('crash','#A8483D','k6m')}`)+
+  B(0,at('k6r',.262,`<circle class="kdraw" data-to=".1" pathLength="1" r="34" fill="none" stroke="#ffb020" stroke-width="7" stroke-linecap="round" transform="rotate(-90)"/>`)+`<path class="kdraw" pathLength="1" d="M336 196C366 170 372 130 396 112" fill="none" stroke="#ffb020" stroke-width="2" />`+card(396,12,192,160)+hd(396,12,192,'timer','مؤقّت مستوى الخدمة')+`<path d="M566 140V70" stroke="var(--track)" stroke-width="3"/>`+[['المشغّل','user',146],['المشرف','team',108],['قائد الحادث','star',70]].map(r=>`<g class="kseq">${av(566,r[2],'#ffb020',r[1])}${T(544,r[2]+5,r[0],13,800)}</g>`).join('')+`<g data-ride="k6e:0:1">${spark}</g><path id="k6e" d="M566 146V70" fill="none" stroke="none"/>`)+
+  B(1,card(12,12,210,112)+hd(12,12,210,'bell','قواعد التنبيه والتصعيد')+`<path d="M28 64H206" stroke="var(--track)" stroke-width="5" stroke-linecap="round"/><path d="M120 64H206" stroke="url(#kgA)" stroke-width="5" stroke-linecap="round" opacity=".7"/><g class="kslide" data-x="60"><circle cx="120" cy="64" r="9" fill="#fff" stroke="#b99c16" stroke-width="3"/></g>`+['mail','bell','phone'].map((k,i)=>`<g class="kseq">${chip(40+i*34,98,k,G,12,.54)}</g>`).join('')+T(206,103,'الاشتراكات',12.5,700,MU))+
+  B(2,card(12,304,214,112)+hd(12,304,214,'checkC','الموافقات')+T(210,362,'طلب موافقة',13,700)+ok(36,357)+AIC('history',200,390,MU,.56)+T(182,395,'تسجيل الموافقة',12.5,700,MU))+
+  B(3,card(396,278,192,138)+hd(396,278,192,'lock','إغلاق الحادث')+T(572,338,'انتهاء الأثر',13,700)+ok(418,333)+T(572,366,'موافقة مستخدم مخوّل',13,700)+ok(418,361)+`<g class="kpop">${chip(418,392,'unlock',GR,11,.5)}</g>`,' data-green="#k6m"');
+ const rt=Object.keys(MAPD.routes).map(r=>smooth(MAPD.routes[r].map(n=>MAPD.cities[n]))),c0=KCAM[0];
+ return `<svg class="kfs" data-s="0" viewBox="0 0 600 430" aria-hidden="true"><defs><clipPath id="kfC"><rect width="600" height="430" rx="22"/></clipPath>
+ <linearGradient id="kgL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="653" y2="539"><stop offset="0" style="stop-color:var(--kl1)"/><stop offset="1" style="stop-color:var(--kl2)"/></linearGradient>
+ <radialGradient id="kgSea" cx=".5" cy=".45" r=".8"><stop offset="0" style="stop-color:var(--ksea2)"/><stop offset="1" style="stop-color:var(--ksea)"/></radialGradient>
+ <linearGradient id="kgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3df7c" stop-opacity=".95"/><stop offset=".5" stop-color="#b99c16" stop-opacity=".55"/><stop offset="1" stop-color="#e3c64a" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="kgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fb5a5"/><stop offset="1" stop-color="#e3c64a"/></linearGradient><linearGradient id="kgV" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fb5a5"/><stop offset="1" stop-color="#e3c64a"/></linearGradient>
+ <linearGradient id="kgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa9c0"/><stop offset=".55" stop-color="#e6eef0"/></linearGradient>
+ <filter id="kgB" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter><filter id="kgB2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="kgD" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".32"/></filter></defs>
+ <g clip-path="url(#kfC)"><rect width="600" height="430" fill="url(#kgSea)"/>
+ <g id="kmapG" transform="translate(${c0[3]-c0[0]*c0[2]} ${c0[4]-c0[1]*c0[2]}) scale(${c0[2]})"><g class="kgrat">${Array.from({length:9},(_,i)=>`<path d="M-200 ${i*80-40}Q326 ${i*80-80} 860 ${i*80-40}"/><path d="M${i*100-80} -100V640"/>`).join('')}</g>
+  <path class="kcoast" d="${MAPD.regions.join('')}"/><path class="kcoast c2" d="${MAPD.regions.join('')}"/>${MAPD.regions.map(d=>`<path class="kreg" d="${d}"/>`).join('')}<g class="ktint">${MAPD.regions.map((d,i)=>`<path d="${d}" fill="${['#5fae8f','#e3c64a','#5fae8f','#d98a80','#e3c64a','#5fae8f'][i%6]}"/>`).join('')}</g>
+  ${rt.map(d=>`<path class="krc" d="${d}"/>`).join('')}${rt.map(d=>`<path class="krd" d="${d}"/>`).join('')}</g>
+ ${[s0,s1,s2,s3,s4,s5,s6].map((s,i)=>`<g class="kx" id="kx${i}">${s}</g>`).join('')}
+ </g><rect x=".75" y=".75" width="598.5" height="428.5" rx="21.5" fill="none" stroke="rgba(var(--ink-rgb),.3)" stroke-width="1.5"/></svg>`};
+add(2,'الوظائف الرئيسية','الوظائف التشغيلية… <em>على منصة واحدة</em>',`<div class="kf"><div class="kfl" role="tablist" aria-label="الوظائف الرئيسية">${KF.map((f,i)=>`<button class="kfb" role="tab" data-i="${i}" aria-selected="false"><i>${ic(f[0])}</i><span>${f[1]}</span><b class="kpr"></b></button>`).join('')}</div>
+ <div class="kfp">${kfScene()}<div class="kft" aria-live="polite"></div></div></div>`,
+ (tl,sc)=>{const bs=$$('.kfb',sc),txt=$('.kft',sc),svg=$('.kfs',sc),mg=$('#kmapG',sc),E='power3.out',IO='power2.inOut';let on=0,tour=!still,kt=null,pr=null;const cam={};
+  const intg=S.findIndex(x=>x.eyebrow==='التكاملات');
+  const putAt=(e,p,f,rot,flip)=>{const L=p.getTotalLength(),c=p.getPointAtLength(L*f);let r='';if(rot){const d=p.getPointAtLength(Math.min(L,L*f+2)),b=p.getPointAtLength(Math.max(0,L*f-2));r=` rotate(${(Math.atan2(d.y-b.y,d.x-b.x)*180/Math.PI+(flip?180:0)).toFixed(1)})`}e.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})${r}`)};
+  const place=R=>$$('[data-at]',R).forEach(e=>{const a=e.dataset.at.split(':');putAt(e,$('#'+a[0],sc),+a[1],a[2])});
+  const ride=(t,e,p,at,d,a,b,rot)=>{const o={v:a},put=()=>putAt(e,p,o.v,rot,b<a);t.fromTo(o,{v:a},{v:b,duration:d,ease:IO,onUpdate:put,onStart:put},at)};
+  const putCam=()=>{const s=Math.exp(cam.l);mg.setAttribute('transform',`translate(${(cam.cx-cam.fx*s).toFixed(2)} ${(cam.cy-cam.fy*s).toFixed(2)}) scale(${s.toFixed(4)})`)};
+  const camTo=(i,a)=>{const c=KCAM[i],v={fx:c[0],fy:c[1],l:Math.log(c[2]),cx:c[3],cy:c[4]};gsap.killTweensOf(cam);if(!a||cam.l==null){Object.assign(cam,v);putCam()}else gsap.to(cam,{...v,duration:1.2,ease:'power3.inOut',onUpdate:putCam})};
+  const mark=n=>$$('.kft li',sc).forEach((l,k)=>l.classList.toggle('on',k==n));
+  const play=i=>{if(kt)kt.kill();const R=$('#kx'+i,sc),gs=$$('.kb',R);place(R);if(still){mark(-1);return 0}
+   kt=gsap.timeline({onComplete:()=>{if(tour)set((i+1)%KF.length);else{place(R);kt.restart()}}});loops.push(kt);
+   gs.forEach((g,n)=>{const t0=.9+n*2,q=x=>$$(x,g),has=x=>q(x).length;kt.addLabel('b'+n,t0).call(mark,[n],t0).fromTo(g,{opacity:0,y:8},{opacity:1,y:0,duration:.6,ease:E},t0);
+    if(g.dataset.merge)kt.fromTo($$('.kmg',R),{x:0,y:0,opacity:1},{x:(k,e)=>-e.dataset.dx,y:(k,e)=>-e.dataset.dy,opacity:0,duration:.7,ease:IO,stagger:.08},t0);
+    if(has('.kdraw'))kt.fromTo(q('.kdraw'),{strokeDashoffset:1},{strokeDashoffset:(k,e)=>+e.dataset.to||0,duration:1.1,stagger:.1,ease:IO},t0+.15);
+    if(has('.kfill'))kt.fromTo(q('.kfill'),{scaleX:0,transformOrigin:'100% 50%'},{scaleX:(k,e)=>+e.dataset.v,duration:1.1,stagger:.12,ease:'expo.out'},t0+.3);
+    if(has('.kgrow'))kt.fromTo(q('.kgrow'),{scaleY:0,transformOrigin:'50% 100%'},{scaleY:(k,e)=>+e.dataset.v,duration:1,stagger:.1,ease:'expo.out'},t0+.3);
+    if(has('.kpop'))kt.fromTo(q('.kpop'),{scale:.4,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:.55,stagger:.1,ease:'back.out(1.6)'},t0+(g.dataset.merge?.6:.25));
+    if(has('.kseq'))kt.fromTo(q('.kseq'),{opacity:.2},{opacity:1,duration:.3,stagger:.26,ease:'power1.out'},t0+.35);
+    if(has('.kslide'))kt.fromTo(q('.kslide'),{x:(k,e)=>+e.dataset.x},{x:0,duration:1.1,stagger:.15,ease:IO},t0+.3);
+    q('[data-ride]').forEach((e,k)=>{const a=e.dataset.ride.split(':'),s=t0+.3+k*.12;kt.fromTo(e,{opacity:0},{opacity:1,duration:.2},s);ride(kt,e,$('#'+a[0],sc),s,1.4,+a[1],+a[2]);kt.to(e,{opacity:0,duration:.25},s+1.3)});
+    if(g.dataset.mv){const a=g.dataset.mv.split(':');ride(kt,$(a[0],R),$('#'+a[1],sc),t0+.3,1.6,+a[2],+a[3],1)}
+    if(g.dataset.green)kt.fromTo($(g.dataset.green,R),{fill:'#A8483D'},{fill:'#3f9b78',duration:.6},t0+1.1)});
+   kt.to({},{duration:2.4});return kt.duration()};
+  const set=(i,a=true)=>{on=i;bs.forEach((b,k)=>{b.classList.toggle('on',k==i);b.setAttribute('aria-selected',k==i)});$$('.kx',sc).forEach((g,k)=>g.classList.toggle('on',k==i));svg.dataset.s=i;svg.classList.remove('hov');camTo(i,a&&!still);
+   const f=KF[i];txt.innerHTML=`<h3><i>${ic(f[0])}</i>${f[1]}</h3><ul>${f[2].map((p,n)=>`<li class="chpt" data-n="${n}" tabindex="0" role="button"><i>${ic(p[0])}</i><span>${p[1]}</span></li>`).join('')}</ul>${i==4&&intg>=0?`<button class="kgo" type="button">عرض نقاط التكامل${ic('link')}</button>`:''}`;
+   if(a&&!still)gsap.fromTo($$('.kft h3, .kft li, .kft .kgo',sc),{opacity:0,x:-22},{opacity:1,x:0,duration:.6,stagger:.06,ease:E,clearProps:'transform'});
+   const d=play(i);if(pr)pr.kill();gsap.set($$('.kpr',sc),{scaleX:0});if(tour&&d){pr=gsap.fromTo($('.kpr',bs[i]),{scaleX:0},{scaleX:1,duration:d,ease:'none'});loops.push(pr)}};
+  const stop=()=>{tour=false;if(pr)pr.kill();gsap.set($$('.kpr',sc),{scaleX:0})},jump=n=>{stop();if(kt&&kt.labels['b'+n]!=null){place($('#kx'+on,sc));kt.play('b'+n)}},hot=(n,v)=>{svg.classList.toggle('hov',v);$$('#kx'+on+' .kb',sc).forEach((g,k)=>g.classList.toggle('hot',v&&k==n));$$('.kft li',sc).forEach((l,k)=>l.classList.toggle('hot',v&&k==n))};
+  if(!sc.dataset.b){sc.dataset.b=1;$('.kfl',sc).addEventListener('click',e=>{const b=e.target.closest('.kfb');if(b){sc._kf.stop();sc._kf.set(+b.dataset.i)}});
+   txt.addEventListener('click',e=>{if(e.target.closest('.kgo')&&intg>=0)return go(intg);const l=e.target.closest('li');if(l)sc._kf.jump(+l.dataset.n)});txt.addEventListener('keydown',e=>{const l=e.target.closest('li');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sc._kf.jump(+l.dataset.n)}});
+   txt.addEventListener('mouseover',e=>{const l=e.target.closest('li');if(l)sc._kf.hot(+l.dataset.n,true)});txt.addEventListener('mouseout',e=>{if(e.target.closest('li'))sc._kf.hot(-1,false)});
+   svg.addEventListener('mouseover',e=>{const g=e.target.closest('.kb');if(g)sc._kf.hot(+g.dataset.b,true)});svg.addEventListener('mouseout',e=>{if(e.target.closest('.kb'))sc._kf.hot(-1,false)});svg.addEventListener('click',e=>{const g=e.target.closest('.kb');if(g)sc._kf.jump(+g.dataset.b)})}
+  sc._kf={set,stop,jump,hot};tour=!still;
+  tl.from('.kfb',{opacity:0,x:30,duration:.45,stagger:.06,ease:'back.out(1.6)',clearProps:'opacity,transform'},.3).from('.kfp',{opacity:0,y:24,scale:.97,duration:.7,ease:'power2.out',clearProps:'opacity,transform'},.4).call(()=>set(0,false),null,.7)});
+
 /* v172 · slide «المنصة بالعربية والإنجليزية» removed at Ahmed's request; the two screens stay on the user-experience slide */
 /* 11 personas */
 add(2,'لكل فئة لوحتها','المنصة نفسها… <em>بعين كل مستخدم</em>',`<div class="ptabs" role="tablist">${PERSONAS.map((p,i)=>`<button class="ptab pop" role="tab" data-i="${i}" aria-selected="${i==0}">${ic(p[1])}${p[0]}</button>`).join('')}</div><div class="screen" id="pscreen"></div>`,
@@ -2283,7 +2462,6 @@ add(5,'البنية التحتية','من ثلاثة خوادم… إلى <em>ب
     loop(comps,{y:'-=7',duration:2.2,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.18})},3.6);});
 
 /* 2 network */
-const smooth=pts=>{if(pts.length<3)return 'M'+pts.map(p=>p.join(' ')).join('L');let d='M'+pts[0].join(' ');for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,k=.18;d+=`C${(p1[0]+(p2[0]-p0[0])*k).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])*k).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*k).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])*k).toFixed(1)} ${p2[0]} ${p2[1]}`}return d};
 add(5,'الشبكة','الطرق… <em>والكاميرات والعدادات</em>',`<div class="netw">
  <div class="netc"><div class="nst">${[[3854,'طريقًا','#f3f1e8','road'],[138,'كاميرا مراقبة','#8fd6c2','cam'],[344,'عدّادًا مروريًا','#e3c64a','bars']].map(t=>`<div class="pop"><span class="nsi" style="--k:${t[2]}">${ic(t[3])}</span><b data-n="${t[0]}">0</b><span>${t[1]}</span></div>`).join('')}</div>
   <div class="wall pop"><div class="shields">${ROADS.map((r,i)=>{const vx=24+(i*37%48),sky=['#24382f','#2a3f38','#3a3a2a','#26332f','#33302a','#1f3d3a'][i%6],d=(1.1+(i*7%9)/10).toFixed(1);return `<button class="shield cam" data-i="${i}" aria-pressed="${i==4}" aria-label="الطريق ${r[0]}"><svg viewBox="0 0 96 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="96" height="26" fill="${sky}"/><rect y="24" width="96" height="36" fill="#18211e"/><path d="M0 26Q${20+i*5%30} ${14+i%5} ${40+i*3%20} 22T96 ${18+i%6}V26Z" fill="rgba(0,0,0,.28)"/><path d="M${vx-3} 24L${vx+3} 24L92 60H4Z" fill="#2c3633"/><path d="M${vx-3} 24L4 60M${vx+3} 24L92 60" stroke="#B99C16" stroke-width="1"/><path class="cdash" style="animation-duration:${d}s" d="M${vx} 25L48 60" stroke="#f3f1e8" stroke-opacity=".8" stroke-width="1.6" stroke-dasharray="3 6"/>${i%3?`<g class="ccar" style="animation-duration:${(+d*2.6).toFixed(1)}s;animation-delay:-${i%4}s"><rect x="${vx+ (i%2?4:-12)}" y="30" width="8" height="5" rx="1.5" fill="#dfe5e7"/><rect x="${vx+(i%2?4:-12)}" y="33" width="8" height="2" fill="#e0564a"/></g>`:''}</svg><i></i><b>${r[0]}</b></button>`}).join('')}</div></div>
@@ -2868,50 +3046,614 @@ add(7,'ما بعد التطبيق','ليست تطبيقًا فقط… بل <em>�
 
 /* 27 close */
 /* finale · v95: the eight stations of the journey rise from the road and take their places on one orbit; the mark closes around them and the road carries on. Same words as before */
-function finale2(tl,sc){const g=$('#fin',sc),C=[1215,432],K=1.8,q=x=>$$(x,sc),PXs=c=>1500-c*175;
-  const NP=i=>{const a=(-90+i*45)*Math.PI/180;return[C[0]+Math.cos(a)*100*K,C[1]+Math.sin(a)*100*K]};
-  if(!g.dataset.b){g.dataset.b=1;
-    const df=el('defs',{},g),rg=el('radialGradient',{id:'f2glow'},df);el('stop',{offset:'0','stop-color':'#e3c64a','stop-opacity':'.34'},rg);el('stop',{offset:'.5','stop-color':'#4D7F71','stop-opacity':'.22'},rg);el('stop',{offset:'1','stop-color':'#4D7F71','stop-opacity':'0'},rg);
-    const lr=el('linearGradient',{id:'f2road',x1:1,y1:0,x2:0,y2:0},df);el('stop',{offset:'0','stop-color':'#B99C16','stop-opacity':'1'},lr);el('stop',{offset:'1','stop-color':'#B99C16','stop-opacity':'0'},lr);
-    const cp=el('clipPath',{id:'f2clip'},df);el('rect',{id:'f2clipr',x:40,y:60,width:150,height:150},cp);const cr=el('clipPath',{id:'f2rc'},df);el('circle',{cx:120,cy:120,r:98.5},cr);
-    el('circle',{id:'f2glo',cx:C[0],cy:C[1],r:470,fill:'url(#f2glow)'},g);
-    /* the road that carries on, out of the mark and off the screen */
-    const RD=`M${C[0]-62} ${C[1]+172}C${C[0]-250} ${C[1]+318} 540 770 -40 736`;
-    el('path',{class:'f2re',d:RD},g);el('path',{class:'f2rc',d:RD},g);el('path',{class:'f2rl',id:'f2rl',d:RD},g);
-    const m=el('g',{id:'f2mk',transform:`translate(${C[0]-120*K} ${C[1]-120*K}) scale(${K})`},g);
-    const rw=el('g',{'clip-path':'url(#f2rc)'},m),rad=el('g',{id:'f2radar'},rw);
-    for(let k=0;k<26;k++){const a0=(-k*3.2-3.3)*Math.PI/180,a1=(-k*3.2)*Math.PI/180;el('path',{d:`M120 120L${120+Math.cos(a0)*100} ${120+Math.sin(a0)*100}A100 100 0 0 1 ${120+Math.cos(a1)*100} ${120+Math.sin(a1)*100}Z`,class:'insw','fill-opacity':(.26*Math.pow(1-k/26,1.6)).toFixed(3)},rad)}
-    const orb=el('g',{id:'f2orb'},m);el('circle',{cx:120,cy:120,r:142,class:'inout'},orb);el('circle',{cx:262,cy:120,r:3.4,class:'insat'},orb);
-    el('path',{d:'M120 120L220 120',class:'inswl'},rad);[42,71].forEach(r=>el('circle',{cx:120,cy:120,r,class:'ingrid'},rw));el('circle',{id:'f2ring',cx:120,cy:120,r:100,pathLength:1},m);/* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */const run=el('g',{id:'f2run'},m);[0,180].forEach(a=>{const q=el('g',{transform:`rotate(${a} 120 120)`},run);el('path',{d:'M120 20A100 100 0 0 1 151 25',class:'inrn'},q)});el('path',{id:'f2arc',pathLength:1,d:'M29.4 77.7A100 100 0 0 1 214 154.2'},m);
-    const rd=el('g',{'clip-path':'url(#f2clip)'},m);el('path',{class:'f2mr',d:'M60 196C78 150 130 130 138 70L150 70C150 128 122 154 166 196Z'},rd);el('path',{class:'inedge',d:'M60 196C78 150 130 130 138 70'},rd);el('path',{class:'inedge',d:'M150 70C150 128 122 154 166 196'},rd);el('path',{id:'f2lane',d:'M112 196C106 156 134 134 144 74'},rd);
-    const pin=el('g',{id:'f2pin'},m);el('path',{d:'M144 66C136 57 132 51 132 45A12 12 0 0 1 156 45C156 51 152 57 144 66Z'},pin);el('circle',{cx:144,cy:45,r:4.6},pin);
-    /* the eight stations, as numbered nodes */
-    CHAPTERS.forEach((n,i)=>{const [x,y]=NP(i),u=el('g',{class:'f2n',transform:`translate(${x} ${y})`},g),b=el('g',{class:'f2nb'},u);el('circle',{r:23,class:'f2nc'},b);const t=el('text',{y:6,'text-anchor':'middle',class:'f2nt',style:'direction:ltr'},b);t.textContent='0'+(i+1);
-      const a=(-90+i*45)*Math.PI/180,l=el('text',{x:Math.cos(a)*(46+Math.abs(Math.cos(a))*n.length*5.2),y:Math.sin(a)*46+6,'text-anchor':'middle',class:'f2nl'},u);l.textContent=n})}
-  const ns=q('.f2nb'),ls=q('.f2nl');
-  tl.from('#f2glo',{opacity:0,scale:.4,transformOrigin:'50% 50%',duration:1.6,ease:'power2.out'},0)
-    /* each station leaves its post on the road below and rises to its place */
-    .from(ns,{x:i=>PXs(i)-NP(i)[0],y:i=>826-NP(i)[1],scale:.55,duration:1.25,ease:'power3.inOut',stagger:.11},.3)
-    .from(ns,{opacity:0,duration:.3,stagger:.11},.3)
-    .from(ls,{opacity:0,duration:.5,stagger:.11},1.5)
-    .fromTo('#f2ring',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},1.5)
-    .from('#f2orb,#f2radar,#f2run',{opacity:0,duration:1},2.3)
-    .fromTo('#f2clipr',{attr:{y:200,height:0}},{attr:{y:60,height:150},duration:.9,ease:'power2.out'},2.5)
-    .from('#f2pin',{y:-70,opacity:0,duration:.7,ease:'bounce.out'},3.1)
-    .fromTo('#f2arc',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.8,ease:'power1.inOut'},3.1)
-    /* the words */
-    .from(q('.fw'),{yPercent:60,opacity:0,duration:.8,ease:'back.out(1.6)',stagger:.16},2.6)
-    .from(q('.f2 .lead'),{opacity:0,y:20,duration:.7,ease:'power2.out'},3.6)
-    /* and the road goes on */
-    .from(q('.f2re,.f2rc'),{strokeDashoffset:i=>0,opacity:0,duration:.8},4)
-    .fromTo(q('.f2re,.f2rc'),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1.6,ease:'power2.inOut'},4)
-    .from('#f2rl',{opacity:0,duration:.6},5.2)
-    .from('#fGo',{scale:0,opacity:0,duration:.7,ease:'elastic.out(1,.5)'},4.6).from('#fLink',{y:12,opacity:0,duration:.5,ease:'power2.out'},5);
-  loop('#f2orb',{rotation:360,svgOrigin:'120 120',duration:44,ease:'none',repeat:-1});loop('#f2run',{rotation:-360,svgOrigin:'120 120',duration:9,ease:'none',repeat:-1});
-  gsap.set('#f2radar',{rotation:-90,svgOrigin:'120 120'});loop('#f2radar',{rotation:270,svgOrigin:'120 120',duration:7,ease:'none',repeat:-1});
-  loop('#f2lane',{strokeDashoffset:-40,duration:1.6,ease:'none',repeat:-1});loop('#f2rl',{strokeDashoffset:76,duration:1.5,ease:'none',repeat:-1});
-  if(!still)ns.forEach((u,i)=>loops.push(gsap.timeline({repeat:-1,delay:7+i*7/8}).to(u,{scale:1.2,transformOrigin:'50% 50%',duration:.18,ease:'power2.out'}).to(u,{scale:1,duration:.6,ease:'elastic.out(1,.4)'}).to({},{duration:7-.78})));
-  loop('#f2glo',{opacity:.7,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+/* v183 · finale merged from the React copy (v182 link + wake + drive-in, v186 one road) */
+function finale2(tl, sc) {
+    const g = $("#fin", sc),
+      C = [1215, 432],
+      K = 1.8,
+      q = (x) => $$(x, sc),
+      PXs = (c) => 1500 - c * 175;
+    const NP = (i) => {
+      const a = ((-90 + i * 45) * Math.PI) / 180;
+      return [C[0] + Math.cos(a) * 100 * K, C[1] + Math.sin(a) * 100 * K];
+    };
+    if (!g.dataset.b) {
+      g.dataset.b = 1;
+      const df = el("defs", {}, g),
+        rg = el(
+          "radialGradient",
+          {
+            id: "f2glow",
+          },
+          df,
+        );
+      el(
+        "stop",
+        {
+          offset: "0",
+          "stop-color": "#e3c64a",
+          "stop-opacity": ".34",
+        },
+        rg,
+      );
+      el(
+        "stop",
+        {
+          offset: ".5",
+          "stop-color": "#4D7F71",
+          "stop-opacity": ".22",
+        },
+        rg,
+      );
+      el(
+        "stop",
+        {
+          offset: "1",
+          "stop-color": "#4D7F71",
+          "stop-opacity": "0",
+        },
+        rg,
+      );
+      const lr = el(
+        "linearGradient",
+        {
+          id: "f2road",
+          x1: 1,
+          y1: 0,
+          x2: 0,
+          y2: 0,
+        },
+        df,
+      );
+      el(
+        "stop",
+        {
+          offset: "0",
+          "stop-color": "#B99C16",
+          "stop-opacity": "1",
+        },
+        lr,
+      );
+      el(
+        "stop",
+        {
+          offset: "1",
+          "stop-color": "#B99C16",
+          "stop-opacity": "0",
+        },
+        lr,
+      );
+      const cp = el(
+        "clipPath",
+        {
+          id: "f2clip",
+        },
+        df,
+      );
+      el(
+        "rect",
+        {
+          id: "f2clipr",
+          x: 40,
+          y: 60,
+          width: 150,
+          height: 150,
+        },
+        cp,
+      );
+      const cr = el(
+        "clipPath",
+        {
+          id: "f2rc",
+        },
+        df,
+      );
+      el(
+        "circle",
+        {
+          cx: 120,
+          cy: 120,
+          r: 98.5,
+        },
+        cr,
+      );
+      el(
+        "circle",
+        {
+          id: "f2glo",
+          cx: C[0],
+          cy: C[1],
+          r: 470,
+          fill: "url(#f2glow)",
+        },
+        g,
+      );
+      /* v182 · a plain wrapper around the mark: GSAP scales it about the mark's centre without touching the mark's own transform */
+      const mw = el("g", { id: "f2mkw" }, g);
+      const m = el(
+        "g",
+        {
+          id: "f2mk",
+          transform: `translate(${C[0] - 120 * K} ${C[1] - 120 * K}) scale(${K})`,
+        },
+        mw,
+      );
+      const rw = el(
+          "g",
+          {
+            "clip-path": "url(#f2rc)",
+          },
+          m,
+        ),
+        rad = el(
+          "g",
+          {
+            id: "f2radar",
+          },
+          rw,
+        );
+      for (let k = 0; k < 26; k++) {
+        const a0 = ((-k * 3.2 - 3.3) * Math.PI) / 180,
+          a1 = (-k * 3.2 * Math.PI) / 180;
+        el(
+          "path",
+          {
+            d: `M120 120L${120 + Math.cos(a0) * 100} ${120 + Math.sin(a0) * 100}A100 100 0 0 1 ${120 + Math.cos(a1) * 100} ${120 + Math.sin(a1) * 100}Z`,
+            class: "insw",
+            "fill-opacity": (0.26 * Math.pow(1 - k / 26, 1.6)).toFixed(3),
+          },
+          rad,
+        );
+      }
+      const orb = el(
+        "g",
+        {
+          id: "f2orb",
+        },
+        m,
+      );
+      el(
+        "circle",
+        {
+          cx: 120,
+          cy: 120,
+          r: 142,
+          class: "inout",
+        },
+        orb,
+      );
+      el(
+        "circle",
+        {
+          cx: 262,
+          cy: 120,
+          r: 3.4,
+          class: "insat",
+        },
+        orb,
+      );
+      el(
+        "path",
+        {
+          d: "M120 120L220 120",
+          class: "inswl",
+        },
+        rad,
+      );
+      [42, 71].forEach((r) =>
+        el(
+          "circle",
+          {
+            cx: 120,
+            cy: 120,
+            r,
+            class: "ingrid",
+          },
+          rw,
+        ),
+      );
+      el(
+        "circle",
+        {
+          id: "f2ring",
+          cx: 120,
+          cy: 120,
+          r: 100,
+          pathLength: 1,
+        },
+        m,
+      );
+      /* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */
+      const run = el(
+        "g",
+        {
+          id: "f2run",
+        },
+        m,
+      );
+      [0, 180].forEach((a) => {
+        const qr = el(
+          "g",
+          {
+            transform: `rotate(${a} 120 120)`,
+          },
+          run,
+        );
+        el(
+          "path",
+          {
+            d: "M120 20A100 100 0 0 1 151 25",
+            class: "inrn",
+          },
+          qr,
+        );
+      });
+      el(
+        "path",
+        {
+          id: "f2arc",
+          pathLength: 1,
+          d: "M29.4 77.7A100 100 0 0 1 214 154.2",
+        },
+        m,
+      );
+      const pin = el(
+        "g",
+        {
+          id: "f2pin",
+        },
+        m,
+      );
+      el(
+        "path",
+        {
+          d: "M112 66C104 57 100 51 100 45A12 12 0 0 1 124 45C124 51 120 57 112 66Z",
+        },
+        pin,
+      );
+      el(
+        "circle",
+        {
+          cx: 112,
+          cy: 45,
+          r: 4.6,
+        },
+        pin,
+      );
+      /* v186 · one road. The mark's own road (wide at the top, narrowing and leaning left) and the road that runs on out of the mark
+         and off the screen are one piece: same asphalt, same gold edges, one lane line. It sits over the mark and under the stations,
+         and a mask along its centre line reveals all of it in one stroke of the pen, from the top of the mark to the edge of the screen */
+      const A = (x, y) => `${(C[0] + (x - 120) * K).toFixed(1)} ${(C[1] + (y - 120) * K).toFixed(1)}`;
+      const RD = `M${A(93.1, 195.4)}L${A(90, 200)}C${A(56, 250)} 540 770 -40 736`;
+      const rm = el("mask", { id: "f2rm", maskUnits: "userSpaceOnUse", x: -200, y: 0, width: 1900, height: 900 }, df);
+      el(
+        "path",
+        { id: "f2rmp", d: `M${A(112, 70)}C${A(106, 114)} ${A(120, 158)} ${A(90, 200)}C${A(56, 250)} 540 770 -40 736`, fill: "none", stroke: "#fff", "stroke-width": 210 },
+        rm,
+      );
+      const road = el("g", { id: "f2rg", mask: "url(#f2rm)" }, g);
+      el("path", { class: "f2re", d: RD }, road);
+      el("path", { class: "f2rc", d: RD }, road);
+      const rd = el("g", { transform: `translate(${C[0] - 120 * K} ${C[1] - 120 * K}) scale(${K})` }, road);
+      el("path", { class: "f2mr", d: "M60 70C84 120 108 150 80.3 193.1L99.7 206.9C130 160 132 112 166 70Z" }, rd);
+      el("path", { class: "inedge", d: "M60 70C84 120 108 150 80.3 193.1" }, rd);
+      el("path", { class: "inedge", d: "M166 70C132 112 130 160 99.7 206.9" }, rd);
+      el("path", { id: "f2lane", d: "M112 70C106 114 120 158 90 200" }, rd);
+      el("path", { class: "f2rl", id: "f2rl", d: `M${A(90, 200)}C${A(56, 250)} 540 770 -40 736` }, road);
+      /* the eight stations, as numbered nodes */
+      CHAPTERS.forEach((n, i) => {
+        const [x, y] = NP(i),
+          u = el(
+            "g",
+            {
+              class: "f2n",
+              transform: `translate(${x} ${y})`,
+            },
+            g,
+          ),
+          b = el(
+            "g",
+            {
+              class: "f2nb",
+            },
+            u,
+          );
+        el(
+          "circle",
+          {
+            r: 23,
+            class: "f2nc",
+          },
+          b,
+        );
+        const t = el(
+          "text",
+          {
+            y: 6,
+            "text-anchor": "middle",
+            class: "f2nt",
+            style: "direction:ltr",
+          },
+          b,
+        );
+        t.textContent = "0" + (i + 1);
+        const a = ((-90 + i * 45) * Math.PI) / 180,
+          l = el(
+            "text",
+            {
+              x: Math.cos(a) * (46 + Math.abs(Math.cos(a)) * n.length * 5.2),
+              y: Math.sin(a) * 46 + 6,
+              "text-anchor": "middle",
+              class: "f2nl",
+            },
+            u,
+          );
+        l.textContent = n;
+      });
+    }
+    if (!$(".f2rip", g)) [0, 1].forEach(() => el("circle", { class: "f2rip", cx: C[0], cy: C[1], r: 100 * K + 8 }, g));
+    const ns = q(".f2nb"),
+      ls = q(".f2nl"),
+      ML = Math.ceil($("#f2rmp", sc).getTotalLength()) + 4;
+    tl.from(
+      "#f2glo",
+      {
+        opacity: 0,
+        scale: 0.4,
+        transformOrigin: "50% 50%",
+        duration: 1.6,
+        ease: "power2.out",
+      },
+      0,
+    )
+      /* each station leaves its post on the road below and rises to its place */ .from(
+        ns,
+        {
+          x: (i) => PXs(i) - NP(i)[0],
+          y: (i) => 826 - NP(i)[1],
+          scale: 0.55,
+          duration: 1.25,
+          ease: "power3.inOut",
+          stagger: 0.11,
+        },
+        0.3,
+      )
+      .from(
+        ns,
+        {
+          opacity: 0,
+          duration: 0.3,
+          stagger: 0.11,
+        },
+        0.3,
+      )
+      .from(
+        ls,
+        {
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.11,
+        },
+        1.5,
+      )
+      .fromTo(
+        "#f2ring",
+        {
+          strokeDashoffset: 1,
+        },
+        {
+          strokeDashoffset: 0,
+          duration: 1.3,
+          ease: "power2.inOut",
+        },
+        1.5,
+      )
+      .from(
+        "#f2orb,#f2radar,#f2run",
+        {
+          opacity: 0,
+          duration: 1,
+        },
+        2.3,
+      )
+      /* v186 · one stroke of the pen: the road is drawn from the top of the mark, down through its narrow end and on out across the screen */
+      .fromTo("#f2rmp", { strokeDasharray: ML, strokeDashoffset: ML }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut" }, 2.6)
+      .set("#f2rmp", { clearProps: "strokeDasharray,strokeDashoffset" })
+      .from(
+        "#f2pin",
+        {
+          y: -70,
+          opacity: 0,
+          duration: 0.7,
+          ease: "bounce.out",
+        },
+        3.1,
+      )
+      .fromTo(
+        "#f2arc",
+        {
+          strokeDashoffset: 1,
+        },
+        {
+          strokeDashoffset: 0,
+          duration: 1.8,
+          ease: "power1.inOut",
+        },
+        3.1,
+      )
+      /* the words */ .from(
+        q(".fw"),
+        {
+          yPercent: 60,
+          opacity: 0,
+          duration: 0.8,
+          ease: "back.out(1.6)",
+          stagger: 0.16,
+        },
+        2.6,
+      )
+      .from(
+        q(".f2 .lead"),
+        {
+          opacity: 0,
+          y: 20,
+          duration: 0.7,
+          ease: "power2.out",
+        },
+        3.6,
+      )
+      .from(
+        "#fGo",
+        {
+          scale: 0,
+          opacity: 0,
+          duration: 0.7,
+          ease: "elastic.out(1,.5)",
+        },
+        4.6,
+      )
+      .from(
+        "#fHint",
+        {
+          y: 10,
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.out",
+        },
+        5.2,
+      );
+    /* v182 · the mark is the way in: it wakes under the pointer, and a press drives into the road before the platform opens */
+    const en = $("#fEnter", sc);
+    if (en && !en.dataset.b) {
+      en.dataset.b = 1;
+      const mk = $("#f2mkw", sc),
+        O = `${C[0]} ${C[1]}`,
+        lanes = () => loops.filter((l) => l.targets && [$("#f2lane", sc), $("#f2rl", sc)].includes(l.targets()[0]));
+      let hov = null,
+        going = false;
+      const wake = (on) => {
+        if (still) return;
+        if (hov) hov.kill();
+        lanes().forEach((ln) => gsap.to(ln, { timeScale: on ? 3.2 : 1, duration: 0.6, ease: "power2.out" }));
+        hov = gsap
+          .timeline()
+          .to(mk, { scale: on ? 1.05 : 1, svgOrigin: O, duration: 0.7, ease: on ? "back.out(1.8)" : "power3.out" }, 0)
+          .to("#f2pin", { scale: on ? 1.18 : 1, svgOrigin: "112 66", duration: 0.6, ease: on ? "back.out(2.4)" : "power3.out" }, 0)
+          .to("#f2glo", { opacity: on ? 1 : 0.7, scale: on ? 1.08 : 1, transformOrigin: "50% 50%", duration: 0.8, ease: "power2.out" }, 0)
+          .to("#fGo", { scale: on ? 1.06 : 1, duration: 0.6, ease: on ? "back.out(2)" : "power3.out" }, 0);
+        if (on) hov.fromTo(ns, { scale: 1 }, { scale: 1.22, transformOrigin: "50% 50%", duration: 0.16, ease: "power2.out", stagger: 0.07, yoyo: true, repeat: 1 }, 0.05);
+      };
+      const go = $("#fGo", sc);
+      [en, go].forEach((t) => {
+        t.addEventListener("pointerenter", () => wake(true));
+        t.addEventListener("pointerleave", () => wake(false));
+        t.addEventListener("focus", () => wake(true));
+        t.addEventListener("blur", () => wake(false));
+      });
+      go.addEventListener("click", (e) => en.dispatchEvent(new MouseEvent("click", { bubbles: false, cancelable: true })) || e.preventDefault());
+      en.addEventListener("click", (e) => {
+        if (still || going) return;
+        e.preventDefault();
+        going = true;
+        const open = () => window.open(en.href, "_blank", "noopener");
+        /* the camera drives into the road: the mark grows past the frame and softens, the words slip aside; then it eases back for when the viewer returns */
+        gsap
+          .timeline({
+            onComplete: () => {
+              going = false;
+            },
+          })
+          .to(mk, { scale: 3.4, svgOrigin: `${C[0]} ${C[1] + 20}`, duration: 0.9, ease: "power3.in" }, 0)
+          .to("#fin", { filter: "blur(10px)", duration: 0.9, ease: "power2.in" }, 0)
+          .to(".f2n", { opacity: 0, duration: 0.4 }, 0.1)
+          .to(".finale.f2, #fGo, #fHint", { opacity: 0, duration: 0.45, ease: "power2.in" }, 0.15)
+          .add(open, 0.8)
+          .to(mk, { scale: 1, svgOrigin: `${C[0]} ${C[1] + 20}`, duration: 1.1, ease: "power3.out" }, 1.4)
+          .to("#fin", { filter: "blur(0px)", duration: 0.8, ease: "power2.out", clearProps: "filter" }, 1.4)
+          .to(".f2n, .finale.f2, #fGo, #fHint", { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.7);
+      });
+    }
+    loop("#f2orb", {
+      rotation: 360,
+      svgOrigin: "120 120",
+      duration: 44,
+      ease: "none",
+      repeat: -1,
+    });
+    loop("#f2run", {
+      rotation: -360,
+      svgOrigin: "120 120",
+      duration: 9,
+      ease: "none",
+      repeat: -1,
+    });
+    gsap.set("#f2radar", {
+      rotation: -90,
+      svgOrigin: "120 120",
+    });
+    loop("#f2radar", {
+      rotation: 270,
+      svgOrigin: "120 120",
+      duration: 7,
+      ease: "none",
+      repeat: -1,
+    });
+    loop("#f2lane", {
+      strokeDashoffset: -40,
+      duration: 1.6,
+      ease: "none",
+      repeat: -1,
+    });
+    loop("#f2rl", {
+      strokeDashoffset: -72,
+      duration: 1.6,
+      ease: "none",
+      repeat: -1,
+    });
+    if (!still)
+      ns.forEach((u, i) =>
+        loops.push(
+          gsap
+            .timeline({
+              repeat: -1,
+              delay: 7 + (i * 7) / 8,
+            })
+            .to(u, {
+              scale: 1.2,
+              transformOrigin: "50% 50%",
+              duration: 0.18,
+              ease: "power2.out",
+            })
+            .to(u, {
+              scale: 1,
+              duration: 0.6,
+              ease: "elastic.out(1,.4)",
+            })
+            .to(
+              {},
+              {
+                duration: 7 - 0.78,
+              },
+            ),
+        ),
+      );
+    loop("#f2glo", {
+      opacity: 0.7,
+      duration: 3,
+      yoyo: true,
+      repeat: -1,
+      ease: "sine.inOut",
+    });
+    /* v182 · «you can press this»: once the mark has settled, a ring ripples out of it every few seconds and the pin bobs, like a map pin waiting to be tapped */
+    if (!still) {
+      q(".f2rip").forEach((r, i) =>
+        loops.push(
+          gsap.fromTo(r, { scale: 0.98, opacity: 0.75, transformOrigin: "50% 50%" }, { scale: 1.32, opacity: 0, duration: 2.6, ease: "power2.out", repeat: -1, repeatDelay: 0.6, delay: 6.5 + i * 1.6 }),
+        ),
+      );
+      loop("#f2pin", { y: -6, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 6 });
+    }
+  }
 function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
   edge=(p,s)=>[V[0]+s*(8+HX*p),V[1]+Y*p];
   if(!g.dataset.b){g.dataset.b=1;
@@ -2936,7 +3678,7 @@ function finale(tl,sc){const g=$('#fin',sc),V=[800,470],Y=320,HX=476,
     .to('#fGo',{opacity:1,scale:1,duration:.6,ease:'back.out(2.4)'},T+4.6);
   const d0={t:0};loop(d0,{t:1,duration:1.5,ease:'none',repeat:-1,onUpdate:()=>dash(1-d0.t)});
   loop('#fRays',{rotation:6,duration:7,ease:'sine.inOut',yoyo:true,repeat:-1});loop('#fSun',{opacity:.86,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:T+3.2});}
-S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><span class="fgo" id="fGo">والطريق مستمر</span><a class="flink" id="fLink" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" >${ic('link')}مدار بلس</a></div>`});
+S.push({ch:7,on:finale2,raw:`<svg id="fin" viewBox="0 0 1600 900" aria-hidden="true"></svg><div class="finale f2"><h1><span class="fw">منصة</span> <em class="fw">واحدة.</em><br><span class="fw">يعتمد عليها الجميع.</span></h1><p class="lead fl">من فكرة… إلى عصب العمليات التشغيلية للهيئة</p><a class="fgo" id="fGo" href="https://itscc.darms.com.sa" target="_blank" rel="noopener">والطريق مستمر${ic('link')}</a><small class="fhint" id="fHint">اضغط الزر أو الشعار للدخول إلى مدار بلس</small></div><a class="fenter" id="fEnter" href="https://itscc.darms.com.sa" target="_blank" rel="noopener" aria-label="اضغط الزر أو الشعار للدخول إلى مدار بلس"><i class="fdisc"></i></a>`});
 
 /* chapter order: challenges and infrastructure before achievements */
 {const M=[0,1,2,6,3,4,5,7];S.forEach(s=>s.ch=M[s.ch]);S.sort((a,b)=>a.ch-b.ch)}
