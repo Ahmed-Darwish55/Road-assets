@@ -1297,6 +1297,25 @@ a.fgo:hover,a.fgo:focus-visible{box-shadow:0 10px 30px -10px rgba(227,198,74,.8)
 .f2rip{fill:none;stroke:var(--gold-hi);stroke-width:2.2;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){a.fgo::after{animation:none}}
 a.madar{color:inherit;text-decoration:none;transition:transform .3s}a.madar:hover,a.madar:focus-visible{transform:translateY(-1px)}a.madar:hover .mdr-a,a.madar:focus-visible .mdr-a{animation:mdrdraw 1.2s cubic-bezier(.3,.7,.2,1) forwards}
+/* v184 · key functions */
+.kf{flex:1;min-height:0;display:grid;grid-template-columns:300px 1fr;gap:28px;margin-top:10px}
+.kfl{display:flex;flex-direction:column;gap:8px}
+.kfb{position:relative;display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:16px;border:1.5px solid rgba(var(--ink-rgb),.2);background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer;text-align:start;overflow:hidden;transition:border-color .3s,background .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.kfb i{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(227,198,74,.14);color:var(--gold-hi);transition:background .3s,color .3s}.kfb i svg{width:21px;height:21px}
+.kfb:hover{transform:translateX(-4px);border-color:rgba(227,198,74,.6)}.kfb:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.kfb.on{border-color:var(--gold-hi);background:var(--panel);transform:translateX(-8px)}.kfb.on i{background:var(--gold-hi);color:#10201c}
+.kpr{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--gold-hi);transform:scaleX(0);transform-origin:right}
+.kfp{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:34px;align-items:center;border-radius:24px;border:1.5px solid rgba(var(--ink-rgb),.28);background:var(--card);padding:24px 30px 24px 24px}
+.kfs{width:100%;height:auto;display:block}
+.kx{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}.kx.on{opacity:1;visibility:visible;transition:opacity .45s}
+.kft h3{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:34px;font-weight:900;color:var(--ink)}
+.kft h3 i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gold-hi);color:#10201c}.kft h3 i svg{width:27px;height:27px}
+.kft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.kft .chpt{color:var(--ink);font-size:20px;line-height:1.45}
+.kgo{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--gold-hi);background:transparent;color:var(--gold-hi);font:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:background .25s,color .25s}.kgo svg{width:18px;height:18px}.kgo:hover{background:var(--gold-hi);color:#10201c}
+:root[data-theme="light"] .kft h3 i,:root[data-theme="light"] .kfb.on i{color:#fff}
+@media (max-width:900px){.kf{grid-template-columns:1fr}.kfl{flex-direction:row;flex-wrap:wrap}.kfp{grid-template-columns:1fr}}
+.kft .chpt i{color:var(--gold-hi);background:rgba(227,198,74,.18)}:root[data-theme="light"] .kft .chpt i{background:rgba(138,115,8,.12)}
 </style>
 </head>
 <body>
@@ -2046,6 +2065,93 @@ add(2,'مميزات المنصة','مميزات المنصة <em>لمتخذ ال
   if(!still){FEATS.forEach((f,i)=>tl.call(()=>{if(tour)set(i)},null,1.9+i*1.25));tl.call(()=>{if(tour)set(-1)},null,1.9+8*1.25)}
   loop($$('.ftflow',sc),{strokeDashoffset:20,duration:.8,ease:'none',repeat:-1});loop($$('.ftrec',sc),{opacity:.2,duration:.6,yoyo:true,repeat:-1});
   gsap.set($$('.ftping',sc),{scale:1,opacity:1,transformOrigin:'50% 50%'});loop($$('.ftping',sc),{scale:3,opacity:0,duration:1.5,ease:'power1.out',repeat:-1});});
+
+/* v184 · key functions — the seven functions the manager asked to highlight, in his order. Every line comes from the Scope document (MOD-01…MOD-08); nothing added */
+const KF=[
+ ['crash','الحوادث',[['phone','استقبال البلاغات من الخط الساخن والويب والجوال والتكاملات وأجهزة إنترنت الأشياء'],['swap','دمج البلاغات المكرّرة في حادث واحد معتمد'],['pin','تحديد الموقع برقم الطريق والاتجاه والكيلومتر'],['cam','التحقق بالكاميرات، والرصد الآلي: مركبة متوقفة، سير عكسي، طابور، مخلّفات'],['bell','إشعار المُبلِّغ بتقدّم البلاغ ونتيجته']]],
+ ['route','الدوريات',[['route','تخطيط المناوبات والجداول ومسارات الدوريات'],['map','خريطة لحظية لمواقع الوحدات وتوفّرها'],['send','إسناد المهمة وإرسالها، وقبولها أو رفضها مع ذكر السبب'],['clock','وقت الوصول المتوقع، وتسجيل الأوقات من الإسناد حتى الإنجاز'],['upload','التنفيذ في الميدان حتى دون اتصال، ورفع الأدلة']]],
+ ['helmet','أداء المقاولين',[['gauge','قياس أداء العقد ومستوى الخدمة، مع احتساب الالتزام والخصومات التعاقدية'],['gear','قواعد مستوى الخدمة قابلة للضبط'],['checkC','التحقق من التنفيذ، أو إعادته للتصحيح قبل الإغلاق'],['chart','نتائج المقاولين ضمن لوحة القيادة التنفيذية']]],
+ ['rain','الأحداث الطبيعية',[['rain','رصد الطقس وتنبيهاته على الخريطة نفسها، وتقييم أثره'],['route','تفعيل خطة تحويل، أو خطة استجابة للطقس الشديد معتمدة مسبقًا'],['siren','تفعيل وضع الحوادث الكبرى أو الأزمات، وتعيين قائد الحادث'],['globe','نشر حالة الطريق عبر البوابة والتطبيق ومزوّدي الملاحة، والإشعار الجماعي']]],
+ ['link','الربط',[['antenna','بيانات الأجهزة الميدانية تصل عبر Apache Kafka المدمج'],['link','بوابات بيانات آمنة، وبوابة WSO2، وبوابة إنترنت الأشياء'],['swap','تبادل حالة الحادث مع أنظمة الجهات الخارجية المعتمدة']]],
+ ['doc','التقارير اليومية',[['clock','ملخص نهاية المناوبة: الحوادث المفتوحة، والمهام المتأخرة، وحالة الأنظمة'],['tasks','سجل تسليم المناوبة بموافقة المشرف'],['send','تشغيل التقارير التشغيلية أو جدولتها وتوزيعها'],['doc','تقارير الموقف: إصدار واعتماد وتوزيع'],['spark','التقرير الشهري بالذكاء الاصطناعي']]],
+ ['timer','التصعيد',[['timer','مؤقّت لمستوى الخدمة على كل حادث، والتصعيد قبل تجاوز المهلة'],['bell','قواعد التنبيه والتصعيد، واشتراكات الإشعارات'],['checkC','طلب الموافقات وتسجيلها'],['lock','لا إغلاق إلا بعد التحقق من انتهاء الأثر وموافقة مستخدم مخوّل']]]];
+const KR1='M-10 292C90 286 150 214 232 190S392 120 470 96';
+const kfScene=()=>{const G='var(--gold-hi)',RD='#d98a80',
+ pill=(x,y,k,t,c=G)=>{const w=Math.round(t.length*8.6+58);return `<g transform="translate(${x} ${y})"><g class="kchip"><rect x="${-w/2}" y="-18" width="${w}" height="36" rx="18" fill="var(--panel)" fill-opacity=".94" stroke="url(#kgS)" stroke-width="1.5"/><circle cx="${w/2-18}" cy="0" r="12" fill="${c}" fill-opacity=".16"/>${AIC(k,w/2-18,0,c,.62)}<text x="${w/2-38}" y="5" text-anchor="start" font-size="14" font-weight="800" fill="var(--ink)">${t}</text></g></g>`},
+ wire=(d,c=G)=>`<path class="kw" d="${d}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-width="1.6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`,
+ spark=(c='#fff')=>`<g class="ksp" opacity="0"><circle r="9" fill="${c==='#fff'?'#e3c64a':c}" opacity=".5" filter="url(#kgB)"/><circle r="3.2" fill="${c}"/></g>`,
+ SRC=[[100,54,'phone','الخط الساخن','M100 72C110 130 170 170 232 190'],[366,56,'antenna','إنترنت الأشياء','M366 74C350 130 290 170 232 190'],[92,330,'globe','الويب والجوال','M92 312C110 260 170 214 232 190'],[372,326,'link','التكاملات','M372 308C350 260 290 214 232 190']],
+ INT=[[104,58,'antenna','Apache Kafka','M104 76C116 130 170 168 230 190'],[366,58,'link','WSO2','M366 76C350 130 290 168 230 190'],[98,326,'devices','إنترنت الأشياء','M98 308C116 258 170 214 230 190'],[362,326,'gov','الجهات الخارجية','M362 308C346 258 290 214 230 190']];
+ return `<svg class="kfs" viewBox="0 0 460 380" aria-hidden="true"><defs><clipPath id="kfC"><rect width="460" height="380" rx="22"/></clipPath>
+ <radialGradient id="kgBg" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#4D7F71" stop-opacity=".30"/><stop offset=".6" stop-color="#4D7F71" stop-opacity=".06"/><stop offset="1" stop-color="#4D7F71" stop-opacity="0"/></radialGradient>
+ <linearGradient id="kgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3df7c" stop-opacity=".95"/><stop offset=".5" stop-color="#b99c16" stop-opacity=".55"/><stop offset="1" stop-color="#e3c64a" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="kgR" gradientUnits="userSpaceOnUse" x1="0" y1="292" x2="460" y2="96"><stop offset="0" stop-color="#7fb5a5"/><stop offset=".5" stop-color="#e3c64a"/><stop offset="1" stop-color="#f3df7c"/></linearGradient>
+ <linearGradient id="kgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fb5a5"/><stop offset="1" stop-color="#e3c64a"/></linearGradient>
+ <linearGradient id="kgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c64a" stop-opacity=".38"/><stop offset="1" stop-color="#e3c64a" stop-opacity="0"/></linearGradient>
+ <filter id="kgB" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter><filter id="kgB2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="kgD" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter></defs>
+ <g clip-path="url(#kfC)"><rect width="460" height="380" fill="var(--deep)"/><rect width="460" height="380" fill="url(#kgBg)"/>
+ <g fill="none" stroke="rgba(var(--ink-rgb),.2)" stroke-width="1.4"><path d="M60 -10C84 80 150 150 232 190S330 300 350 390"/><path d="M-10 120C80 132 150 118 230 84S380 40 470 44"/><path d="M470 250C400 250 330 236 290 214"/><path d="M120 390C140 330 180 300 232 190"/><path d="M-10 210C40 214 70 240 104 262"/></g>
+ <path d="${KR1}" fill="none" stroke="rgba(var(--ink-rgb),.34)" stroke-width="2.4"/>${[[232,190],[150,118],[330,150],[290,214],[104,262],[230,84]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--deep)" stroke="rgba(var(--ink-rgb),.5)" stroke-width="1.4"/>`).join('')}
+ <g class="kx" id="kx0">${SRC.map(s=>wire(s[4])).join('')}${SRC.map(()=>spark()).join('')}
+  <circle class="khalo" cx="232" cy="190" r="26" fill="${RD}" filter="url(#kgB)" opacity=".7"/><circle class="kpg" cx="232" cy="190" r="14" fill="none" stroke="${RD}" stroke-width="1.6"/><circle class="kpg" cx="232" cy="190" r="14" fill="none" stroke="${RD}" stroke-width="1.6"/>
+  <g class="kcore"><circle cx="232" cy="190" r="19" fill="#A8483D" stroke="#fff" stroke-width="2.2"/>${AIC('crash',232,190,'#fff',.8)}</g>
+  ${SRC.map(s=>pill(s[0],s[1],s[2],s[3])).join('')}<g class="klab">${pill(232,242,'checkC','حادث واحد معتمد')}</g></g>
+ <g class="kx" id="kx1"><path d="${KR1}" fill="none" stroke="url(#kgR)" stroke-width="9" opacity=".35" filter="url(#kgB)" class="kglow"/><path class="kw kroute" d="${KR1}" fill="none" stroke="url(#kgR)" stroke-width="3.4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  ${[[150,232],[330,150]].map(p=>`<circle class="kpg" cx="${p[0]}" cy="${p[1]}" r="7" fill="none" stroke="${G}" stroke-width="1.5"/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--deep)" stroke="${G}" stroke-width="2"/>`).join('')}
+  <g class="kunit" opacity="0"><circle r="16" fill="#e3c64a" opacity=".55" filter="url(#kgB)"/><circle r="7.5" fill="#fff" stroke="#b99c16" stroke-width="2.5"/></g>
+  <g class="kstep" filter="url(#kgD)"><rect x="22" y="298" width="416" height="66" rx="16" fill="var(--panel)" fill-opacity=".95" stroke="url(#kgS)" stroke-width="1.5"/></g><path d="M410 321H50" stroke="var(--track)" stroke-width="3" stroke-linecap="round"/><path class="kw kprog" d="M410 321H50" stroke="url(#kgA)" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  ${['إسناد','قبول','في الطريق','في الموقع','مغادرة','إنجاز'].map((t,i)=>{const x=410-i*72;return `<circle class="kdot" cx="${x}" cy="321" r="6" fill="var(--panel)" stroke="${G}" stroke-width="2"/><text x="${x}" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--mute)">${t}</text>`}).join('')}</g>
+ <g class="kx" id="kx2"><g class="kcard" filter="url(#kgD)"><rect x="46" y="62" width="368" height="256" rx="20" fill="var(--panel)" fill-opacity=".95" stroke="url(#kgS)" stroke-width="1.5"/></g>
+  <circle cx="318" cy="170" r="54" fill="none" stroke="var(--track)" stroke-width="10"/><circle cx="318" cy="170" r="54" fill="none" stroke="#e3c64a" stroke-width="10" opacity=".45" filter="url(#kgB)" class="kga" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 318 170)"/><circle class="kga" cx="318" cy="170" r="54" fill="none" stroke="url(#kgA)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 318 170)"/>
+  <g class="kcore">${AIC('gauge',318,170,G,1.5)}</g><text x="318" y="262" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">الالتزام بالعقد</text>
+  ${['مستوى الخدمة','التحقق من التنفيذ','الخصومات التعاقدية'].map((t,i)=>{const y=118+i*62;return `<g class="krow"><text x="232" y="${y}" text-anchor="start" font-size="14" font-weight="800" fill="var(--ink)">${t}</text><rect x="72" y="${y+12}" width="160" height="7" rx="3.5" fill="var(--track)"/><rect class="kbar" x="72" y="${y+12}" width="160" height="7" rx="3.5" fill="${i==2?RD:'url(#kgA)'}"/></g>`}).join('')}</g>
+ <g class="kx" id="kx3"><g class="kcell"><ellipse cx="330" cy="120" rx="96" ry="62" fill="#4E738A" opacity=".75" filter="url(#kgB2)"/><ellipse cx="290" cy="150" rx="56" ry="40" fill="#7fb5a5" opacity=".55" filter="url(#kgB2)"/></g>
+  ${[40,66,92].map(r=>`<circle class="krad" cx="318" cy="134" r="${r}" fill="none" stroke="#7fb5a5" stroke-opacity=".5" stroke-width="1.3"/>`).join('')}
+  <path d="M232 190S392 120 470 96" fill="none" stroke="${RD}" stroke-width="10" opacity=".6" filter="url(#kgB)" class="khz"/><path class="kw khz2" d="M232 190S392 120 470 96" fill="none" stroke="${RD}" stroke-width="3.4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <path class="kw kdv" d="M232 190C258 240 300 232 290 214C330 236 400 250 470 250" fill="none" stroke="url(#kgA)" stroke-width="3.2" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>${spark()}
+  ${pill(330,52,'rain','تنبيه الطقس','#7fb5a5')}${pill(112,318,'route','خطة تحويل معتمدة')}${pill(120,70,'siren','وضع الأزمات',RD)}</g>
+ <g class="kx" id="kx4">${INT.map(s=>wire(s[4])).join('')}${INT.map(()=>spark()).join('')}
+  <circle cx="230" cy="190" r="44" fill="#e3c64a" opacity=".3" filter="url(#kgB2)"/><circle class="korb" cx="230" cy="190" r="60" fill="none" stroke="${G}" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="3 9"/><circle class="kpg" cx="230" cy="190" r="42" fill="none" stroke="${G}" stroke-width="1.4"/>
+  <g class="kcore" filter="url(#kgD)"><circle cx="230" cy="190" r="42" fill="var(--panel)" stroke="url(#kgS)" stroke-width="2"/></g>${AIC('link',230,190,G,1.5)}${INT.map(s=>pill(s[0],s[1],s[2],s[3])).join('')}</g>
+ <g class="kx" id="kx5">${[[2,.35],[1,.6]].map(k=>`<rect class="ksh" x="${150-k[0]*12}" y="${64-k[0]*10}" width="164" height="252" rx="16" fill="var(--panel)" fill-opacity="${k[1]}" stroke="rgba(var(--ink-rgb),.3)" stroke-width="1.3"/>`).join('')}
+  <g class="ksh" filter="url(#kgD)"><rect x="150" y="64" width="164" height="252" rx="16" fill="var(--panel)" stroke="url(#kgS)" stroke-width="1.5"/></g><path class="kw" d="M292 92H214" stroke="${G}" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  ${[0,1,2,3].map(i=>`<path class="kw kln" d="M292 ${120+i*20}H${i%2?204:172}" stroke="rgba(var(--ink-rgb),.38)" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}
+  <path class="karea" d="M172 290L172 262C196 250 204 270 226 246S262 236 292 214L292 290Z" fill="url(#kgF)"/><path class="kw" d="M172 262C196 250 204 270 226 246S262 236 292 214" fill="none" stroke="url(#kgA)" stroke-width="2.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  ${pill(372,104,'clock','نهاية المناوبة')}${pill(84,214,'tasks','تسليم المناوبة')}${pill(376,292,'send','جدولة وتوزيع')}</g>
+ <g class="kx" id="kx6"><circle class="khalo" cx="230" cy="158" r="70" fill="${RD}" opacity="0" filter="url(#kgB2)"/><circle cx="230" cy="158" r="64" fill="none" stroke="var(--track)" stroke-width="9"/><circle class="ktm" cx="230" cy="158" r="64" fill="none" stroke="#e3c64a" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 230 158)"/>
+  <g class="kcore" filter="url(#kgD)"><circle cx="230" cy="158" r="44" fill="var(--panel)" stroke="url(#kgS)" stroke-width="1.5"/></g><g class="kbl">${AIC('bell',230,158,G,1.5)}</g>
+  <path class="kw" d="M372 340C320 336 280 316 230 306S140 280 88 270" fill="none" stroke="url(#kgA)" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>${[[372,340],[230,306],[88,270]].map((p,i)=>`<circle class="kpg" cx="${p[0]}" cy="${p[1]}" r="10" fill="none" stroke="${i==2?RD:G}" stroke-width="1.4"/><circle class="klv" cx="${p[0]}" cy="${p[1]}" r="${8+i*2}" fill="var(--panel)" stroke="${i==2?RD:G}" stroke-width="2.2"/>`).join('')}
+  ${pill(230,46,'timer','قبل تجاوز المهلة')}</g>
+ </g><rect x=".75" y=".75" width="458.5" height="378.5" rx="21.5" fill="none" stroke="rgba(var(--ink-rgb),.3)" stroke-width="1.5"/></svg>`};
+add(2,'الوظائف الرئيسية','الوظائف التشغيلية… <em>على منصة واحدة</em>',`<div class="kf"><div class="kfl" role="tablist" aria-label="الوظائف الرئيسية">${KF.map((f,i)=>`<button class="kfb" role="tab" data-i="${i}" aria-selected="false"><i>${ic(f[0])}</i><span>${f[1]}</span><b class="kpr"></b></button>`).join('')}</div>
+ <div class="kfp">${kfScene()}<div class="kft" aria-live="polite"></div></div></div>`,
+ (tl,sc)=>{const bs=$$('.kfb',sc),txt=$('.kft',sc);let on=-1,tour=!still,kt=null,pr=null;
+  const intg=S.findIndex(x=>x.eyebrow==='التكاملات');
+  const play=i=>{if(kt)kt.kill();if(still)return;const R=$('#kx'+i,sc),q=x=>$$(x,R),E='power3.out',IO='power2.inOut',OR={transformOrigin:'50% 50%'};
+   const ride=(t,el,p,at,d,a=0,b=1,ease=IO)=>{const L=p.getTotalLength(),o={v:a},put=()=>{const c=p.getPointAtLength(L*o.v);el.setAttribute('transform',`translate(${c.x} ${c.y})`)};t.fromTo(o,{v:a},{v:b,duration:d,ease,onUpdate:put,onStart:put},at)};
+   const pulse=(t,at,n=2)=>t.fromTo(q('.kpg'),{scale:1,opacity:.9,...OR},{scale:2.6,opacity:0,duration:1.6,ease:'power1.out',stagger:{each:.5,repeat:n}},at);
+   const chips=(t,at=0)=>t.fromTo(q('.kchip').filter(e=>!e.closest('.klab')),{opacity:0,y:10},{opacity:1,y:0,duration:.6,stagger:.09,ease:E},at);
+   kt=gsap.timeline({repeat:-1,repeatDelay:.6});loops.push(kt);
+   if(i==0||i==4){const w=q('.kw'),sp=q('.ksp');chips(kt).fromTo(w,{strokeDashoffset:1},{strokeDashoffset:0,duration:.9,stagger:.1,ease:IO},.25).fromTo(q('.kcore'),{scale:.6,opacity:0,...OR},{scale:1,opacity:1,duration:.7,ease:'expo.out'},i==0?1.3:.2);
+    for(let r=0;r<(i==0?1:3);r++)w.forEach((p,k)=>{kt.fromTo(sp[k],{opacity:0},{opacity:1,duration:.2},.7+r*1.3+k*.14);ride(kt,sp[k],p,.7+r*1.3+k*.14,1.1,i==4&&(r+k)%2?1:0,i==4&&(r+k)%2?0:1);kt.to(sp[k],{opacity:0,duration:.2},1.65+r*1.3+k*.14)});
+    if(i==0){kt.fromTo(q('.khalo'),{opacity:0},{opacity:.7,duration:.6},1.3);pulse(kt,1.5,2);kt.fromTo(q('.klab .kchip'),{opacity:0,y:10},{opacity:1,y:0,duration:.6,ease:E},1.8).to({},{duration:1.6})}
+    else{kt.fromTo(q('.korb'),{rotation:0,svgOrigin:'230 190'},{rotation:120,duration:5,ease:'none'},0);pulse(kt,.9,3)}}
+   if(i==1){const p=q('.kroute')[0],u=q('.kunit')[0];kt.fromTo(q('.kstep'),{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:E},0).fromTo(p,{strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,ease:IO},.1).fromTo(q('.kglow'),{opacity:0},{opacity:.35,duration:1},.4).fromTo(u,{opacity:0},{opacity:1,duration:.3},.9);
+    ride(kt,u,p,.9,4.2,.05,.93);kt.fromTo(q('.kprog'),{strokeDashoffset:1},{strokeDashoffset:0,duration:4.2,ease:IO},.9).fromTo(q('.kdot'),{fill:'var(--panel)'},{fill:'#e3c64a',duration:.25,stagger:.82},.95);pulse(kt,1.2,2);kt.to({},{duration:.9})}
+   if(i==2)kt.fromTo(q('.kcard'),{opacity:0,y:16},{opacity:1,y:0,duration:.7,ease:E},0).fromTo(q('.kga'),{strokeDashoffset:1},{strokeDashoffset:.2,duration:1.8,ease:'expo.out'},.3).fromTo(q('.kcore'),{scale:.6,opacity:0,...OR},{scale:1,opacity:1,duration:.7,ease:'expo.out'},.4).fromTo(q('.krow'),{opacity:0,x:-14},{opacity:1,x:0,duration:.55,stagger:.14,ease:E},.5).fromTo(q('.kbar'),{scaleX:0,transformOrigin:'100% 50%'},{scaleX:k=>[.86,.72,.18][k],duration:1.2,stagger:.14,ease:'expo.out'},.7).to({},{duration:2.6});
+   if(i==3){const d=q('.kdv')[0],s=q('.ksp')[0];kt.fromTo(q('.kcell'),{x:70,y:-40,opacity:0},{x:0,y:0,opacity:1,duration:1.6,ease:E},0).fromTo(q('.krad'),{scale:.3,opacity:0,...OR},{scale:1,opacity:.9,duration:1.2,stagger:.2,ease:E},.4).to(q('.krad'),{opacity:.25,duration:.9,stagger:.2,yoyo:true,repeat:3},1.4).fromTo(q('.kchip'),{opacity:0,y:10},{opacity:1,y:0,duration:.6,stagger:.7,ease:E},.5).fromTo(q('.khz2'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.9,ease:IO},1).fromTo(q('.khz'),{opacity:0},{opacity:.6,duration:.7},1.2).fromTo(d,{strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,ease:IO},1.9).fromTo(s,{opacity:0},{opacity:1,duration:.2},3.1);
+    ride(kt,s,d,3.1,1.6);kt.to(s,{opacity:0,duration:.2},4.5).to({},{duration:.6})}
+   if(i==5)kt.fromTo(q('.ksh'),{opacity:0,y:26},{opacity:1,y:0,duration:.7,stagger:.1,ease:E},0).fromTo(q('.kw'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.6,stagger:.14,ease:IO},.5).fromTo(q('.karea'),{opacity:0},{opacity:1,duration:.8},1.5).add(chips(gsap.timeline(),0),.9).to({},{duration:2.4});
+   if(i==6){kt.fromTo(q('.kcore'),{scale:.7,opacity:0,...OR},{scale:1,opacity:1,duration:.7,ease:'expo.out'},0).fromTo(q('.ktm'),{strokeDashoffset:1,stroke:'#e3c64a'},{strokeDashoffset:.1,duration:3.2,ease:'none'},.2).to(q('.ktm'),{stroke:'#d98a80',duration:.5},2.4).fromTo(q('.khalo'),{opacity:0},{opacity:.45,duration:.6},2.4).fromTo(q('.kchip'),{opacity:0,y:10},{opacity:1,y:0,duration:.6,ease:E},2.2).fromTo(q('.kbl'),{rotation:0,svgOrigin:'230 146'},{rotation:12,duration:.09,yoyo:true,repeat:9,ease:'sine.inOut'},2.5).fromTo(q('.kw'),{strokeDashoffset:1},{strokeDashoffset:0,duration:1.5,ease:IO},2.5).fromTo(q('.klv'),{fill:'var(--panel)'},{fill:k=>k==2?'#d98a80':'#e3c64a',duration:.3,stagger:.6},2.6).fromTo(q('.kpg'),{scale:1,opacity:.9,...OR},{scale:2.4,opacity:0,duration:1.2,stagger:.6},2.6).to({},{duration:1.2})}};
+  const set=(i,a=true)=>{on=i;bs.forEach((b,k)=>{b.classList.toggle('on',k==i);b.setAttribute('aria-selected',k==i)});$$('.kx',sc).forEach((g,k)=>g.classList.toggle('on',k==i));
+   const f=KF[i];txt.innerHTML=`<h3><i>${ic(f[0])}</i>${f[1]}</h3><ul>${f[2].map(p=>`<li class="chpt"><i>${ic(p[0])}</i><span>${p[1]}</span></li>`).join('')}</ul>${i==4&&intg>=0?`<button class="kgo" type="button">عرض نقاط التكامل${ic('link')}</button>`:''}`;
+   if(a&&!still){gsap.fromTo($$('.kft h3, .kft li, .kft .kgo',sc),{opacity:0,x:-22},{opacity:1,x:0,duration:.6,stagger:.06,ease:'power3.out'})}
+   play(i);if(pr)pr.kill();gsap.set($$('.kpr',sc),{scaleX:0});if(tour){pr=gsap.fromTo($('.kpr',bs[i]),{scaleX:0},{scaleX:1,duration:7.5,ease:'none',onComplete:()=>{if(tour)set((i+1)%KF.length)}});loops.push(pr)}};
+  if(!sc.dataset.b){sc.dataset.b=1;$('.kfl',sc).addEventListener('click',e=>{const b=e.target.closest('.kfb');if(b){sc._kf.stop();sc._kf.set(+b.dataset.i)}});
+   $('.kft',sc).addEventListener('click',e=>{if(e.target.closest('.kgo')&&intg>=0)go(intg)})}
+  sc._kf={set,stop:()=>{tour=false;if(pr)pr.kill();gsap.set($$('.kpr',sc),{scaleX:0})}};tour=!still;
+  tl.from('.kfb',{opacity:0,x:30,duration:.45,stagger:.06,ease:'back.out(1.6)',clearProps:'opacity,transform'},.3).from('.kfp',{opacity:0,y:24,scale:.97,duration:.7,ease:'power2.out',clearProps:'opacity,transform'},.4).call(()=>set(0),null,.7)});
 
 /* v172 · slide «المنصة بالعربية والإنجليزية» removed at Ahmed's request; the two screens stay on the user-experience slide */
 /* 11 personas */
