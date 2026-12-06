@@ -8,7 +8,7 @@ export default function content(deck: DeckContext) {
   const { apps, dataDomains, liveBaseUrl } = deck.data;
   const CH_I = ["shield", "antenna", "team", "link", "cloud", "db"];
   deck.CH_I = CH_I;
-  const WIN_I = ["cam", "antenna", "road", "bolt", "scale", "building"];
+  const WIN_I = ["cam", "antenna", "bolt", "scale", "building", "cop", "shield", "id"];
   deck.WIN_I = WIN_I;
   const HUB_I = ["cam", "bars", "vms", "rain", "scale", "road", "tool", "phone", "pin"];
   deck.HUB_I = HUB_I;

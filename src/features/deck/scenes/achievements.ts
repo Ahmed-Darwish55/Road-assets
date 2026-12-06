@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { defineScene } from "../engine/defineScene";
 
 /**
- * Scene «achievements» — لم يكن موجودًا… وأصبح موجودًا
+ * Scene «achievements» — القدرات الحالية
  * Reads from the project JSON: achievements
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
@@ -40,6 +40,7 @@ export default defineScene((deck) => {
     };
     fill($("#cb"), w.b);
     fill($("#ca"), w.a);
+    $(".ba .panel").classList.toggle("solo", !w.b.length);
     $("#permitB").style.display = w.permit ? "" : "none";
     $("#go").style.display = w.app ? "" : "none";
     $("#caW").style.display = w.a.length > 2 ? "none" : "";
