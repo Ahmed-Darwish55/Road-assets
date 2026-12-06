@@ -79,7 +79,7 @@ svg text{font-family:Cairo}
 .fl .st span{display:block;font-size:14.5px;color:var(--mute);line-height:1.6;margin-top:2px}
 
 /* cover / close */
-#world [data-scene="cover"] .wrap{position:absolute;right:0;top:44px;width:820px;z-index:2}
+#world [data-scene="cover"] .wrap{position:absolute;right:0;top:4px;width:820px;z-index:2}
 #world [data-scene="cover"] h1{font-size:78px;line-height:1.22;margin-top:8px}
 #world [data-scene="cover"] .lead{font-size:23px;margin-top:16px;max-width:760px}
 #hero{position:absolute;left:-150px;top:-98px;width:1600px;height:900px;pointer-events:none}
@@ -1126,4 +1126,3 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .v.vs .vi{position:absolute;top:-8px;inset-inline-start:-6px;width:44px;height:44px;border-radius:13px;background:#1c2b27;border:1.5px solid var(--gold-hi)}
 .v.vs .vi svg{width:26px;height:26px}
 .v.vs .vt{padding:0 6px;font-size:21px}
-#hnode .gis~text{stroke:none}

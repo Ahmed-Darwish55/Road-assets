@@ -25,7 +25,7 @@ export default defineScene((deck) => {
         ["chart", "الأرصاد", 455, 360],
         ["truck", "الشحن والموازين", 265, 555],
         ["tool", "المقاولون", 330, 715],
-        ["road", "سجل الأصول", 548, 746],
+        ["road", "سجل الأصول", 520, 752],
       ],
       HW = "M640 648 C 800 648 860 706 1040 706 S 1490 690 1562 800 V 840";
     if (!g.dataset.b) {
@@ -253,7 +253,7 @@ export default defineScene((deck) => {
           id: "hring",
           cx: N[0],
           cy: N[1],
-          r: 66,
+          r: 78,
           fill: "none",
           stroke: "var(--gold-hi)",
           "stroke-width": 3,
@@ -265,39 +265,40 @@ export default defineScene((deck) => {
         {
           cx: N[0],
           cy: N[1],
-          r: 62,
+          r: 74,
           fill: "#4D7F71",
           stroke: "#e3c64a",
           "stroke-width": 5,
         },
         nd,
       );
-      nd.insertAdjacentHTML("beforeend", gisIn(N[0], N[1], 59));
-      /* v133 · the name sits above the node, so the map inside it stays clear */
+      nd.insertAdjacentHTML("beforeend", gisIn(N[0], N[1], 71));
       const n1 = el(
         "text",
         {
-          x: N[0] + 80,
-          y: N[1] - 76,
+          x: N[0],
+          y: N[1] - 3,
           "text-anchor": "middle",
-          "font-size": 26,
+          "font-size": 25,
           "font-weight": 900,
           fill: "#fff",
         },
         nd,
       );
-      n1.innerHTML = 'المنصة <tspan fill="#f0d968">الموحّدة</tspan>';
-      el(
-        "path",
+      n1.textContent = "المنصة";
+      const n2 = el(
+        "text",
         {
-          d: `M${N[0] + 44} ${N[1] - 52}L${N[0] + 58} ${N[1] - 66}`,
-          stroke: "#f0d968",
-          "stroke-width": 2,
-          "stroke-linecap": "round",
-          fill: "none",
+          x: N[0],
+          y: N[1] + 28,
+          "text-anchor": "middle",
+          "font-size": 25,
+          "font-weight": 900,
+          fill: "#f0d968",
         },
         nd,
       );
+      n2.textContent = "الموحّدة";
       const idea = el(
         "g",
         {

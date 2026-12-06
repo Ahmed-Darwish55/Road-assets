@@ -37,7 +37,7 @@ export default defineScene((deck) => {
  <image href="${SHOTS.v41}" x="419" y="82" width="516" height="290.250" preserveAspectRatio="xMidYMid slice" clip-path="url(#ftIc)"/><rect x="419" y="82" width="516" height="290.250" rx="8" fill="url(#ftShine)" pointer-events="none"/>
  <g class="fx" id="fx1"></g><g class="fx" id="fx2"></g><g class="fx" id="fx3"></g><g class="fx" id="fx4"></g>
  <g class="fx" id="fx6"><circle cx="424" cy="377" r="27" fill="#e3c64a" fill-opacity=".14"/><circle cx="424" cy="377" r="23" fill="#4D7F71" stroke="url(#ftGold)" stroke-width="3"/>${AIC("shield", 424, 377, "#fff", 1.05)}</g>
- <rect class="fring" id="fr0" x="400" y="63" width="554" height="328" rx="21"/><rect class="fring" id="fr1" x="480" y="192" width="57" height="47" rx="6"/><rect class="fring" id="fr2" x="537" y="109" width="255" height="249" rx="8"/><rect class="fring" id="fr3" x="907" y="345" width="26" height="26" rx="13"/><rect class="fring" id="fr4" x="830" y="87" width="78" height="22" rx="6"/><circle class="fring" id="fr6" cx="424" cy="377" r="29"/>
+ <rect class="fring" id="fr0" x="400" y="63" width="554" height="328" rx="21"/><rect class="fring" id="fr1" x="553" y="111" width="225" height="39" rx="7"/><rect class="fring" id="fr2" x="537" y="109" width="255" height="249" rx="8"/><rect class="fring" id="fr3" x="826" y="86" width="84" height="22" rx="7"/><rect class="fring" id="fr4" x="907" y="85" width="26" height="284" rx="8"/><circle class="fring" id="fr6" cx="424" cy="377" r="29"/>
  </g>
  <rect class="fring" id="fr5" x="383" y="466" width="222" height="54" rx="14"/><rect class="fring" id="fr7" x="0" y="66" width="150" height="76" rx="16"/>
  </g>
