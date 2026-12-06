@@ -13,7 +13,8 @@ export default defineScene((deck) => {
   /* 25 AI */
   return {
     html: `<div class="ai"><div><div class="vs"><div class="card pop">${hb("chat", "محادثة عادية")}<p>تسأل، فتحصل على نص.</p></div><div class="card op pop">${hb("spark", "ذكاء تشغيلي")}<p>يفهم السؤال، يصل إلى بيانات المركز، يحلّل مكانيًا، ويعرض النتيجة على الخريطة مع تقرير.</p></div></div>
- <div class="pledge pop"><span class="pli">${ic("lock")}</span>كل ما تمّ وما سيتمّ يجري <span>داخل مركز التحكم</span><br>دون اعتماد على أي جهة خارجية · <span>والملكية للهيئة</span></div></div>
+ <div class="pledge pop"><span class="pli">${ic("lock")}</span>كل ما تمّ وما سيتمّ يجري <span>داخل مركز التحكم</span><br>دون اعتماد على أي جهة خارجية · <span>والملكية للهيئة</span></div>
+ <div class="aiacts"><button class="btn" id="aiCop">${ic("cop")}<span>الصورة التشغيلية المشتركة</span></button></div></div>
  <div class="console pop"><div class="q" id="q"></div>
   <div class="aist">${[
     ["chat", "فهم السؤال"],
@@ -34,6 +35,7 @@ export default defineScene((deck) => {
         bar = $(".aibar u", sc);
       if (!g.dataset.b) {
         g.dataset.b = 1;
+        $("#aiCop", sc).addEventListener("click", () => deck.openApp("cop"));
         const df = el("defs", {}, g),
           cp = el(
             "clipPath",

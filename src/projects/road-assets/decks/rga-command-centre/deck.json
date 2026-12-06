@@ -77,6 +77,7 @@
     ],
     "liveBaseUrl": "https://itscc.darms.com.sa/ma-app-new/",
     "apps": [
+      {"id": "cop", "n": "الصورة التشغيلية المشتركة", "i": "cop", "u": "https://itscc.darms.com.sa/ma-app-new/"},
       {"id": "cctv", "n": "الكاميرات", "i": "cam", "m": 1, "u": "https://itscc.darms.com.sa/ma-app-new/cctvStream/"},
       {"id": "dms", "n": "اللوحات الإرشادية", "i": "vms", "u": "https://itscc.darms.com.sa/ma-app-new/dms/"},
       {"id": "traffic", "n": "المرور والأحداث", "i": "warn", "u": "https://itscc.darms.com.sa/ma-app-new/traffic/"},
@@ -191,7 +192,7 @@
       ["النشر والتمكين", "الإنتاج · التدريب", "upload"]
     ],
     "expansion": [
-      ["ماكسيمو", "المرحلة الثالثة لنظام الصيانة", "tool"],
+      ["رقابة بلس", "المرحلة الثالثة لنظام الصيانة", "tool"],
       ["منظومة الحج والعمرة", "", "team"],
       ["نظام إدارة الرصف", "", "pave"],
       ["نظام إدارة الجسور", "", "bridge"],
