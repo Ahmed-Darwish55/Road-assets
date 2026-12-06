@@ -364,3 +364,9 @@ html[data-mode="dark"] .vbar .ext{color:var(--b-net)}
 .show .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line,rgba(127,127,127,.25))}.show .row .when{font-size:13.5px;opacity:.65}
 .show .go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold,#B99C16);color:#1a1a12;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.show:hover .go{transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.show,.show .shot img,.show .play,.show .go{transition:none}}
+
+/* Phones held sideways: the presentation takes the whole screen — the site bar and the title bar step aside so the deck is not squeezed into a thin strip. The deck's own home button leads back. */
+@media (orientation:landscape) and (max-height:520px){
+  .viewer.cards{position:fixed;inset:0;height:100dvh;z-index:9999;background:var(--page)}
+  .viewer.cards .vbar{display:none}
+}
