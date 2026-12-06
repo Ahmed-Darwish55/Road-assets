@@ -1134,6 +1134,9 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .v.vs .vi{position:absolute;top:-8px;inset-inline-start:-6px;width:44px;height:44px;border-radius:13px;background:#1c2b27;border:1.5px solid var(--gold-hi)}
 .v.vs .vi svg{width:26px;height:26px}
 .v.vs .vt{padding:0 6px;font-size:21px}
+/* v135 */
+.aiacts{margin-top:18px;display:flex}
+.rm .ph li{padding:10px 18px;margin-bottom:9px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1522,7 +1525,7 @@ const WINS=[
  {t:'مبادرة تجاوز الموازين',app:'shipping',permit:1,b:['بيانات الناقلين موزّعة بين المصادر','لا صورة واحدة للشحنات على الطريق'],a:['استقبال بيانات الشحنة قبل الرحلة وبعدها','ترخيص يصدر آليًا ويصل بالبريد الإلكتروني']},
  {t:'إتاحة التطبيق للفروع',b:['التطبيق يُفتح من فرع واحد فقط','التواصل يتم هاتفيًا'],a:['التطبيق متاح من مختلف الفروع']}];
 const LIVE='https://itscc.darms.com.sa/ma-app-new/';
-const APPS=[{id:'cctv',n:'الكاميرات',i:'cam',m:1,u:LIVE+'cctvStream/'},{id:'dms',n:'اللوحات الإرشادية',i:'vms',u:LIVE+'dms/'},{id:'traffic',n:'المرور والأحداث',i:'warn',u:LIVE+'traffic/'},{id:'shipping',n:'محطات الوزن والشحن',i:'truck',m:1,u:LIVE+'shipping/'},{id:'pavement',n:'متابعة الأصول',i:'road',m:1,u:LIVE+'assets/'}];
+const APPS=[{id:'cop',n:'الصورة التشغيلية المشتركة',i:'cop',u:LIVE},{id:'cctv',n:'الكاميرات',i:'cam',m:1,u:LIVE+'cctvStream/'},{id:'dms',n:'اللوحات الإرشادية',i:'vms',u:LIVE+'dms/'},{id:'traffic',n:'المرور والأحداث',i:'warn',u:LIVE+'traffic/'},{id:'shipping',n:'محطات الوزن والشحن',i:'truck',m:1,u:LIVE+'shipping/'},{id:'pavement',n:'متابعة الأصول',i:'road',m:1,u:LIVE+'assets/'}];
 const HUB=[['الكاميرات',1],['العدادات المرورية',1],['الشاشات المرورية',1],['الأرصاد',1],['الشحن والموازين',1],['سجل الأصول',1],['الصيانة',0],['التطبيق الميداني',0],['منظومة الحج والعمرة',0]];
 const PERSONAS=[
  ['المشغّلون','screen',['الشاشة الموحّدة للمراقبة','جدار العمليات: وطني ومناطقي','صورة الحج والعمرة','الكاميرات واللوحات والتحليل المرئي — لحظيًا']],
@@ -2227,7 +2230,7 @@ add(5,'دورة حياة الطريق','دورة حياة الطريق كامل�
   <rect id="rlOur" x="1362" y="528" width="1338" height="504" rx="34" fill="none" stroke="#e3c64a" stroke-width="9"/>
  </g>
  <!-- shown once the camera has pulled back -->
- <g id="rlOv"><rect x="552" y="208" width="250" height="44" rx="22" fill="#e3c64a"/><text x="677" y="238" text-anchor="middle" font-size="21" font-weight="900" fill="#1a1a12">الهيئة العامة للطرق</text><text x="677" y="476" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">التشغيل والصيانة <tspan fill="var(--gold-hi)" font-size="22" font-weight="800">· بعد التسليم</tspan></text></g>
+ <g id="rlOv"><rect x="552" y="208" width="250" height="44" rx="22" fill="#e3c64a"/><text x="677" y="238" text-anchor="middle" font-size="21" font-weight="900" fill="#1a1a12">مركز التحكم الرئيسي</text><text x="677" y="476" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">التشغيل والصيانة <tspan fill="var(--gold-hi)" font-size="22" font-weight="800">· بعد التسليم</tspan></text></g>
 </svg>
 <div class="rlnav" role="group" aria-label="مراحل دورة الحياة">${LIFE.map((n,i)=>`<button data-i="${i}">${i+1}</button>`).join('')}<button data-i="6" class="all">${ic('grid','currentColor',1.9)}</button></div></div>`,
  (tl,sc)=>{const W=$('#rlW',sc),st=$$('.rlst',sc),gates=$$('.rlgate',sc),nav=$$('.rlnav button',sc),S=1354/4062;
@@ -2389,11 +2392,11 @@ add(6,'كيف نبني','ست مراحل <em>لتطوير المنصة</em>',`<d
 /* 23 roadmap */
 add(7,'خريطة الطريق','نؤسّس، ثم نطوّر، ثم <em>نشغّل</em>',`<div class="rm" style="position:absolute;inset:14px 0 0 0"><svg viewBox="0 0 1354 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M1354 30 H903" stroke="var(--gold-hi)" stroke-width="5" fill="none"/><path class="fade" d="M903 30 H0" stroke="var(--mute)" stroke-width="4" stroke-dasharray="14 12" fill="none"/></svg>
  <div class="phases"><div class="ph"><div class="dot pop">1</div><small>نعمل عليها الآن</small><h3 class="hh">${ic('bricks')}نؤسّس</h3><ul>${['نموذج بيانات موحّد لأصول الطريق ودورة حياته','بيئة تشغيل قابلة للتوسّع','ربط الأنظمة الأساسية بالمنصة'].map(x=>`<li class="rise">${x}</li>`).join('')}</ul></div>
- <div class="ph todo"><div class="dot pop">2</div><small>المرحلة التالية</small><h3 class="hh">${ic('rocket')}نطوّر</h3><ul>${['ذكاء تشغيلي يدعم القرار','لوحات وتطبيقات تُبنى دون كتابة كود','جاهزية مواسم الحج والعمرة مع الجهات المعنية'].map(x=>`<li class="rise">${x}</li>`).join('')}</ul></div>
+ <div class="ph todo"><div class="dot pop">2</div><small>المرحلة التالية</small><h3 class="hh">${ic('rocket')}نطوّر</h3><ul>${['استكمال بناء التطبيقات والبوابات المرتبطة بالمنصة الموحدة','ذكاء تشغيلي يدعم القرار','لوحات وتطبيقات تُبنى دون كتابة كود','جاهزية مواسم الحج والعمرة مع الجهات المعنية'].map(x=>`<li class="rise">${x}</li>`).join('')}</ul></div>
  <div class="ph todo"><div class="dot pop">3</div><small>ثم</small><h3 class="hh">${ic('play')}نشغّل</h3><ul>${['منصة يُعتمد عليها يوميًا في التشغيل','تمكين المقاولين من متابعة عقودهم عبر المنصة','تطبيق ميداني ومراكز تحكم فرعية للفروع'].map(x=>`<li class="rise">${x}</li>`).join('')}</ul></div></div></div>`);
 
 /* expansion: the platform as a junction, and new roads being paved out of it to the systems around the Authority */
-const EXP=[['ماكسيمو','المرحلة الثالثة لنظام الصيانة','tool'],['منظومة الحج والعمرة','','team'],['نظام إدارة الرصف','','pave'],['نظام إدارة الجسور','','bridge'],
+const EXP=[['رقابة بلس','المرحلة الثالثة لنظام الصيانة','tool'],['منظومة الحج والعمرة','','team'],['نظام إدارة الرصف','','pave'],['نظام إدارة الجسور','','bridge'],
  ['مركز الاتصال','','headset'],['تبادل بلاغات الحوادث','المرور · الهلال الأحمر · الدفاع المدني','siren'],['أمن الطرق','','shield'],['الرسوم الإلكترونية','','tag']];
 const EXY=[78,204,336,462],EXD=i=>{const r=i<4,y=EXY[i%4];return{r,y,sx:r?1200:154,d:`M677 270C${r?850:504} 270 ${r?870:484} ${y} ${r?1054:300} ${y}`}};
 add(7,'التوسّع','التوسّع في المنصة… <em>تكامل مع الأنظمة المرتبطة بالهيئة</em>',`<svg id="exs" viewBox="0 0 1354 530" style="width:100%;height:100%;display:block;overflow:visible">
@@ -2507,12 +2510,13 @@ add(7,'قادم','الحج والعمرة… و<em>المركز في يد الم
 
 /* 25 AI */
 add(7,'الذكاء الاصطناعي','ليس محادثة… بل <em>ذكاء تشغيلي</em>',`<div class="ai"><div><div class="vs"><div class="card pop">${hb('chat','محادثة عادية')}<p>تسأل، فتحصل على نص.</p></div><div class="card op pop">${hb('spark','ذكاء تشغيلي')}<p>يفهم السؤال، يصل إلى بيانات المركز، يحلّل مكانيًا، ويعرض النتيجة على الخريطة مع تقرير.</p></div></div>
- <div class="pledge pop"><span class="pli">${ic('lock')}</span>كل ما تمّ وما سيتمّ يجري <span>داخل مركز التحكم</span><br>دون اعتماد على أي جهة خارجية · <span>والملكية للهيئة</span></div></div>
+ <div class="pledge pop"><span class="pli">${ic('lock')}</span>كل ما تمّ وما سيتمّ يجري <span>داخل مركز التحكم</span><br>دون اعتماد على أي جهة خارجية · <span>والملكية للهيئة</span></div>
+ <div class="aiacts"><button class="btn" id="aiCop">${ic('cop')}<span>الصورة التشغيلية المشتركة</span></button></div></div>
  <div class="console pop"><div class="q" id="q"></div>
   <div class="aist">${[['chat','فهم السؤال'],['db','الوصول للبيانات'],['search','التحليل'],['map','إظهار النتيجة']].map((x,i)=>`<div class="stp" data-i="${i}"><i>${ic(x[0])}</i><b>0${i+1}</b><span>${x[1]}</span></div>`).join('')}<u class="aibar"><u></u></u></div>
   <div class="res"><svg id="aimap" viewBox="-6 -6 ${MAPD.w+12} ${MAPD.h+12}" aria-hidden="true"></svg></div></div></div>`,
  (tl,sc)=>{const q=$('#q'),g=$('#aimap',sc),RG=12,KEYS=['الأعلى في الحوادث','فترة محددة','منطقة معيّنة'],C=MAPD.cities,stp=$$('.stp',sc),bar=$('.aibar u',sc);
-  if(!g.dataset.b){g.dataset.b=1;
+  if(!g.dataset.b){g.dataset.b=1;$('#aiCop',sc).addEventListener('click',()=>openApp('cop'));
    const df=el('defs',{},g),cp=el('clipPath',{id:'aiclip'},df);el('path',{d:MAPD.regions[RG]},cp);
    const lg=el('linearGradient',{id:'aiscan',x1:0,y1:0,x2:1,y2:0},df);[[0,0],[.8,.0],[1,.55]].forEach(q=>el('stop',{offset:q[0],'stop-color':'#8fe0c6','stop-opacity':q[1]},lg));
    const gr=el('g',{id:'aireg'},g);MAPD.regions.forEach((d,k)=>el('path',{d,class:'air'+(k==RG?' sel':'')},gr));el('path',{d:MAPD.border,class:'aibor'},g);
