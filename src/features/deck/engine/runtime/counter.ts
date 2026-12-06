@@ -141,227 +141,192 @@ export default function counter(deck: DeckContext) {
         });
         return;
       }
+      /* v180 · the counter itself becomes the panel, as Safari's menu grows out of its button: a blurred glass pill that stretches down first and widens a moment later, overshoots and settles sharp; closing gathers it back into a tall pill that is drawn into the counter */
+      gsap.set(G, {
+        opacity: 0,
+      });
+      const cy = b.y + DY;
       if (o) {
         pick = deck.cur;
         show();
-        gsap.set(G, {
-          opacity: 1,
-        });
-        gsap.set(gb, {
-          opacity: 1,
-          x: b.x,
-          y: b.y,
-          width: b.w * 0.7,
-          height: b.h * 0.8,
-          borderRadius: b.h / 2,
-          scaleX: 1,
-          scaleY: 1,
-        });
         gsap.set(P, {
           display: "block",
-          opacity: 0,
+          opacity: 1,
           xPercent: -50,
           yPercent: -50,
           x: b.x,
-          y: b.y + DY,
-          width: b.w * 0.7,
-          height: b.h * 0.8,
+          y: b.y,
+          width: b.w,
+          height: b.h,
           borderRadius: b.h / 2,
-          scaleX: 0.86,
-          scaleY: 1.2,
+          scaleX: 1,
+          scaleY: 1,
+          filter: "blur(7px)",
         });
         gsap.set(P.children, {
           opacity: 0,
+          filter: "blur(6px)",
         });
         tl = gsap
           .timeline()
           .to(
-            [cnt, ga],
+            cnt,
             {
-              scaleY: 1.18,
-              transformOrigin: "50% 0%",
-              duration: 0.18,
+              scaleX: 1.06,
+              scaleY: 0.92,
+              duration: 0.12,
               ease: "power2.out",
             },
             0,
           )
           .to(
-            gb,
-            {
-              y: b.y + DY,
-              duration: 0.46,
-              ease: "sine.in",
-            },
-            0,
-          )
-          .to(
-            gb,
-            {
-              scaleX: 0.86,
-              scaleY: 1.2,
-              duration: 0.3,
-              ease: "power1.in",
-            },
-            0.1,
-          )
-          .to(
-            [cnt, ga],
-            {
-              scaleY: 1,
-              duration: 0.6,
-              ease: "elastic.out(1.2,.3)",
-            },
-            0.4,
-          )
-          .set(
-            gb,
-            {
-              opacity: 0,
-            },
-            0.47,
-          )
-          .set(
-            P,
-            {
-              opacity: 1,
-            },
-            0.47,
-          )
-          .set(
-            G,
-            {
-              opacity: 0,
-            },
-            0.8,
-          )
-          .to(
-            P,
-            {
-              scaleX: 1.14,
-              scaleY: 0.74,
-              duration: 0.07,
-              ease: "power1.out",
-            },
-            0.48,
-          )
-          .to(
-            P,
+            cnt,
             {
               scaleX: 1,
               scaleY: 1,
               duration: 0.55,
               ease: "elastic.out(1.1,.4)",
             },
-            0.55,
+            0.12,
           )
           .to(
             P,
             {
-              width: PW,
-              duration: 0.75,
-              ease: "elastic.out(1,.5)",
-            },
-            0.52,
-          )
-          .to(
-            P,
-            {
-              height: PH,
-              borderRadius: 26,
-              duration: 0.7,
-              ease: "elastic.out(1,.55)",
-            },
-            0.54,
-          )
-          .to(
-            P.children,
-            {
-              opacity: 1,
-              duration: 0.3,
-              stagger: 0.05,
-            },
-            0.72,
-          );
-      } else {
-        gsap.set(G, {
-          opacity: 1,
-        });
-        gsap.set(gb, {
-          opacity: 0,
-          x: b.x,
-          y: b.y + DY,
-          width: b.w * 0.7,
-          height: b.h * 0.8,
-          borderRadius: b.h / 2,
-          scaleX: 0.9,
-          scaleY: 1.2,
-        });
-        tl = gsap
-          .timeline()
-          .to(
-            P.children,
-            {
-              opacity: 0,
-              duration: 0.12,
+              y: cy,
+              duration: 0.5,
+              ease: "elastic.out(1,.78)",
             },
             0,
           )
           .to(
             P,
             {
-              width: b.w * 0.7,
-              height: b.h * 0.8,
+              height: PH,
+              duration: 0.58,
+              ease: "elastic.out(1.05,.62)",
+            },
+            0,
+          )
+          .to(
+            P,
+            {
+              width: PW,
+              duration: 0.62,
+              ease: "elastic.out(1.05,.6)",
+            },
+            0.07,
+          )
+          .to(
+            P,
+            {
+              borderRadius: 26,
+              duration: 0.35,
+              ease: "power2.out",
+            },
+            0.05,
+          )
+          .to(
+            P,
+            {
+              filter: "blur(0px)",
+              duration: 0.26,
+              ease: "power2.out",
+            },
+            0.12,
+          )
+          .to(
+            P.children,
+            {
+              opacity: 1,
+              filter: "blur(0px)",
+              duration: 0.28,
+              stagger: 0.04,
+              ease: "power2.out",
+            },
+            0.16,
+          )
+          .set(P, {
+            clearProps: "filter",
+          });
+      } else {
+        tl = gsap
+          .timeline()
+          .to(
+            P.children,
+            {
+              opacity: 0,
+              filter: "blur(6px)",
+              duration: 0.14,
+              ease: "power1.in",
+            },
+            0,
+          )
+          .to(
+            P,
+            {
+              filter: "blur(6px)",
+              duration: 0.18,
+            },
+            0.04,
+          )
+          .to(
+            P,
+            {
+              width: b.w * 0.72,
               borderRadius: b.h / 2,
+              duration: 0.2,
+              ease: "power2.in",
+            },
+            0.04,
+          )
+          .to(
+            P,
+            {
+              height: b.h,
+              y: b.y,
               duration: 0.26,
               ease: "power3.in",
             },
-            0.04,
+            0.1,
+          )
+          .to(
+            P,
+            {
+              width: b.w,
+              duration: 0.12,
+              ease: "power1.out",
+            },
+            0.26,
+          )
+          .to(
+            P,
+            {
+              opacity: 0,
+              duration: 0.08,
+            },
+            0.32,
           )
           .set(
             P,
             {
-              opacity: 0,
               display: "none",
+              clearProps: "filter",
             },
-            0.3,
-          )
-          .set(
-            gb,
-            {
-              opacity: 1,
-            },
-            0.3,
-          )
-          .to(
-            gb,
-            {
-              y: b.y,
-              scaleX: 1,
-              scaleY: 1,
-              duration: 0.32,
-              ease: "power2.in",
-            },
-            0.3,
+            0.4,
           )
           .fromTo(
-            [cnt, ga],
+            cnt,
             {
-              scaleY: 1.2,
-              transformOrigin: "50% 0%",
+              scaleX: 0.94,
+              scaleY: 1.1,
             },
             {
+              scaleX: 1,
               scaleY: 1,
               duration: 0.6,
               ease: "elastic.out(1.1,.36)",
             },
-            0.6,
-          )
-          .set(
-            G,
-            {
-              opacity: 0,
-            },
-            0.66,
+            0.32,
           );
       }
     };

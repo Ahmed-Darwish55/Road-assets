@@ -1260,3 +1260,18 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 .agdot{cursor:pointer;transition:r .2s}.agdot:hover{r:9px}
 .agdot.now{fill:var(--bgs);stroke:var(--gold-hi);stroke-width:3.5}
 .agtr{fill:var(--cb);stroke:var(--gold-hi);stroke-width:1.5}.agtt{fill:var(--ink)}
+
+/* v179 · phones held upright: the deck is a landscape piece, so ask for the phone to be turned instead of shrinking it into the middle */
+#rot{display:none}
+@media (orientation:portrait) and (max-width:820px){
+ #rot{display:grid;position:fixed;inset:0;z-index:999;place-items:center;background:radial-gradient(120% 80% at 50% 40%,#2a3a35,#121a18 70%);color:#f3f1e8;text-align:center;font-family:inherit}
+ .rotw{display:grid;justify-items:center;gap:10px;padding:24px}
+ .rotw svg{width:130px;height:130px;fill:none;stroke:#e3c64a;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+ .rotw .rph{transform-origin:60px 61px;animation:rotph 2.6s cubic-bezier(.6,0,.25,1.35) infinite}
+ .rotw .rph rect{fill:rgba(227,198,74,.08)}
+ .rotw .rarc,.rotw .rarh{stroke-opacity:.55;animation:rotarc 2.6s ease-in-out infinite}
+ .rotw b{font-size:22px;font-weight:900}.rotw span{font-size:15px;color:rgba(243,241,232,.65)}
+ @keyframes rotph{0%,18%{transform:rotate(0)}52%,82%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+ @keyframes rotarc{0%,18%{opacity:0}35%,70%{opacity:1}90%,100%{opacity:0}}
+ @media (prefers-reduced-motion:reduce){.rotw .rph,.rotw .rarc,.rotw .rarh{animation:none}}
+}

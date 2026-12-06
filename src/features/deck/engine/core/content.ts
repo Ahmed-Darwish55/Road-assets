@@ -115,6 +115,7 @@ export default function content(deck: DeckContext) {
       sx: 0.5,
       sy: 0.5,
     };
+    /* v180 · Safari's menu motion: it leaves the pressed tile as a blurred glass pill, stretches toward full size along its height a beat before its width, overshoots a little and comes into focus */
     gsap.fromTo(
       b,
       {
@@ -122,7 +123,7 @@ export default function content(deck: DeckContext) {
       },
       {
         opacity: 1,
-        duration: 0.45,
+        duration: 0.4,
         ease: "power1.out",
       },
     );
@@ -135,7 +136,7 @@ export default function content(deck: DeckContext) {
         },
         {
           opacity: 1,
-          duration: 0.12,
+          duration: 0.1,
         },
         0,
       )
@@ -148,46 +149,58 @@ export default function content(deck: DeckContext) {
         {
           x: 0,
           y: 0,
-          duration: 0.9,
-          ease: "elastic.out(1,.82)",
+          duration: 0.62,
+          ease: "elastic.out(1,.8)",
         },
         0,
       )
       .fromTo(
         z,
         {
-          scaleX: r.sx,
-        },
-        {
-          scaleX: 1,
-          duration: 1.1,
-          ease: "elastic.out(1.05,.6)",
-        },
-        0,
-      )
-      .fromTo(
-        z,
-        {
-          scaleY: r.sy,
+          scaleY: r.sy * 0.9,
         },
         {
           scaleY: 1,
-          duration: 1.25,
-          ease: "elastic.out(1.1,.52)",
+          duration: 0.66,
+          ease: "elastic.out(1.05,.62)",
         },
-        0.03,
+        0,
       )
       .fromTo(
         z,
         {
-          filter: "blur(7px) brightness(1.3)",
+          scaleX: r.sx * 0.7,
         },
         {
-          filter: "blur(0px) brightness(1)",
+          scaleX: 1,
+          duration: 0.72,
+          ease: "elastic.out(1.05,.6)",
+        },
+        0.06,
+      )
+      .fromTo(
+        z,
+        {
+          borderRadius: "48px",
+        },
+        {
+          borderRadius: "20px",
           duration: 0.4,
           ease: "power2.out",
         },
         0,
+      )
+      .fromTo(
+        z,
+        {
+          filter: "blur(14px) brightness(1.25)",
+        },
+        {
+          filter: "blur(0px) brightness(1)",
+          duration: 0.34,
+          ease: "power2.out",
+        },
+        0.1,
       )
       .fromTo(
         $(".shs", z),
@@ -198,10 +211,10 @@ export default function content(deck: DeckContext) {
         {
           xPercent: 330,
           opacity: 0,
-          duration: 1,
+          duration: 0.9,
           ease: "power2.out",
         },
-        0.2,
+        0.25,
       );
   }
   function glassShut() {
@@ -226,6 +239,7 @@ export default function content(deck: DeckContext) {
       sx: 0.5,
       sy: 0.5,
     };
+    /* gathers into a narrow blurred pill and is drawn back into its tile */
     gsap
       .timeline({
         onComplete: () => box.remove(),
@@ -233,10 +247,19 @@ export default function content(deck: DeckContext) {
       .to(
         z,
         {
-          scaleX: 1.03,
-          scaleY: 0.96,
-          duration: 0.1,
-          ease: "power1.out",
+          filter: "blur(12px) brightness(1.2)",
+          borderRadius: "48px",
+          duration: 0.2,
+          ease: "power1.in",
+        },
+        0,
+      )
+      .to(
+        z,
+        {
+          scaleX: r.sx * 0.7,
+          duration: 0.22,
+          ease: "power2.in",
         },
         0,
       )
@@ -245,29 +268,37 @@ export default function content(deck: DeckContext) {
         {
           x: r.x,
           y: r.y,
-          scaleX: r.sx,
           scaleY: r.sy,
-          duration: 0.5,
-          ease: "power3.inOut",
+          duration: 0.34,
+          ease: "power3.in",
         },
         0.08,
       )
       .to(
         z,
         {
-          opacity: 0,
-          duration: 0.14,
+          scaleX: r.sx,
+          duration: 0.12,
+          ease: "power1.out",
         },
-        0.46,
+        0.3,
+      )
+      .to(
+        z,
+        {
+          opacity: 0,
+          duration: 0.1,
+        },
+        0.36,
       )
       .to(
         b,
         {
           opacity: 0,
-          duration: 0.4,
+          duration: 0.35,
           ease: "power1.in",
         },
-        0.1,
+        0.05,
       );
   }
   /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
