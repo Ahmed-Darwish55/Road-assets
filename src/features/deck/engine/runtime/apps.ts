@@ -20,7 +20,7 @@ export default function apps(deck: DeckContext) {
   function rectOf(b) {
     const s = stage.getBoundingClientRect(),
       r = b.getBoundingClientRect(),
-      k = 1600 / s.width;
+      k = deck.stageW / s.width;
     return {
       t: (r.top - s.top) * k,
       l: (r.left - s.left) * k,
@@ -94,10 +94,10 @@ export default function apps(deck: DeckContext) {
   const appR = (p) => `${(800 * (1 - p) + 34 * p).toFixed(1)}px / ${(450 * (1 - p) + 34 * p).toFixed(1)}px`;
   const centreOf = (btn) => {
     const s = stage.getBoundingClientRect(),
-      k = 1600 / s.width,
+      k = deck.stageW / s.width,
       r = (btn.classList.contains("app") && !deck.islOpen ? dock : btn).getBoundingClientRect();
     return {
-      x: (r.left + r.width / 2 - s.left) * k - 800,
+      x: (r.left + r.width / 2 - s.left) * k - deck.stageW / 2,
       y: (r.top + r.height / 2 - s.top) * k - 450,
     };
   };

@@ -61,9 +61,10 @@ export default function counter(deck: DeckContext) {
       flip($("#cpS"), f2(pick + 1));
       flip($("#cpT"), secs ? String(secs) : "يدوي");
     };
+    /* v171 · the stage is stageW wide (not 1600) since the fluid layout: measure in its real units so the drop leaves the counter's own centre on every screen */
     const box = () => {
       const s = stage.getBoundingClientRect(),
-        k = 1600 / s.width,
+        k = deck.stageW / s.width,
         r = cnt.getBoundingClientRect();
       return {
         x: (r.left + r.width / 2 - s.left) * k,
