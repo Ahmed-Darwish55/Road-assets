@@ -7,7 +7,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, HUB_I, I, el, gisIn, ic } = deck;
+  const { $, HUB_I, I, el, gisIn, gisTx, ic } = deck;
   const { hubSources } = deck.data;
   /* 10 hub */
   return {
@@ -124,33 +124,7 @@ export default defineScene((deck) => {
           },
           c,
         );
-        c.insertAdjacentHTML("beforeend", gisIn(cx, cy, 82));
-        const t1 = el(
-          "text",
-          {
-            x: cx,
-            y: cy - 4,
-            "text-anchor": "middle",
-            "font-size": 26,
-            "font-weight": 900,
-            fill: "#fff",
-          },
-          c,
-        );
-        t1.textContent = "المنصة";
-        const t2 = el(
-          "text",
-          {
-            x: cx,
-            y: cy + 28,
-            "text-anchor": "middle",
-            "font-size": 26,
-            "font-weight": 900,
-            fill: "#f0d968",
-          },
-          c,
-        );
-        t2.textContent = "الموحّدة";
+        c.insertAdjacentHTML("beforeend", gisIn(cx, cy, 82, "map") + gisTx(cx, cy, 82));
       }
       deck.loop("#hub .hf", {
         strokeDashoffset: -190,

@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, I, gisIn, still } = deck;
+  const { $, $$, I, gisIn, gisTx, still } = deck;
   const { expansion } = deck.data;
   const EXY = [78, 204, 336, 462];
   const EXD = (i) => {
@@ -34,8 +34,7 @@ export default defineScene((deck) => {
    })
    .join("")}
  <!-- the junction -->
- <g id="exHub"><circle cx="677" cy="270" r="96" fill="#1d2623" stroke="#B99C16" stroke-width="4"/><circle id="exRing" cx="677" cy="270" r="80" fill="none" stroke="#f3f1e8" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="14 12"/><circle cx="677" cy="270" r="62" fill="#4D7F71" stroke="#e3c64a" stroke-width="3.5"/>${gisIn(677, 270, 60)}
-  <text x="677" y="264" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">المنصة</text><text x="677" y="291" text-anchor="middle" font-size="21" font-weight="900" fill="#f0d968">الموحّدة</text></g>
+ <g id="exHub"><circle cx="677" cy="270" r="96" fill="#1d2623" stroke="#B99C16" stroke-width="4"/><circle id="exRing" cx="677" cy="270" r="80" fill="none" stroke="#f3f1e8" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="14 12"/><circle cx="677" cy="270" r="62" fill="#4D7F71" stroke="#e3c64a" stroke-width="3.5"/>${gisIn(677, 270, 60, "contour")}${gisTx(677, 270, 60)}</g>
  <!-- destinations: one road sign per system -->
  ${expansion
    .map((e, i) => {

@@ -8,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $, $$, AIC, gisIn, still } = deck;
+  const { $, $$, AIC, gisIn, gisTx, still } = deck;
   /* 22 architecture */
   return {
     html: `<svg id="arch" viewBox="0 18 1354 482" style="width:100%;height:100%;display:block">
@@ -47,7 +47,7 @@ export default defineScene((deck) => {
           `<path d="M440 248L${440 + t[0]} ${248 + t[1]}" stroke="var(--gold-hi)" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 4"/><rect x="${440 + t[0] - 18}" y="${248 + t[1] - 18}" width="36" height="36" rx="10" fill="var(--panel)" stroke="var(--gold-hi)" stroke-width="1.5"/>${AIC(t[2], 440 + t[0], 248 + t[1], "var(--gold-hi)", 0.8)}`,
       )
       .join("")}
- <circle id="aRing" cx="440" cy="248" r="52" fill="none" stroke="var(--gold-hi)" stroke-width="2.5"/><circle cx="440" cy="248" r="50" fill="#4D7F71" stroke="#e3c64a" stroke-width="4"/>${gisIn(440, 248, 48)}<text x="440" y="244" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">المنصة</text><text x="440" y="267" text-anchor="middle" font-size="18" font-weight="900" fill="#f0d968">الموحّدة</text></g></g>
+ <circle id="aRing" cx="440" cy="248" r="52" fill="none" stroke="var(--gold-hi)" stroke-width="2.5"/><circle cx="440" cy="248" r="50" fill="#4D7F71" stroke="#e3c64a" stroke-width="4"/>${gisIn(440, 248, 48, "locate")}${gisTx(440, 248, 48)}</g></g>
 <g class="pop" id="aSc"><g transform="translate(170 300) scale(1.12) translate(-170 -300)"><path d="M150 280h40l8 20h-56z" fill="#5d6466"/><rect x="118" y="299" width="104" height="7" rx="3" fill="#76777A"/><rect x="36" y="108" width="268" height="174" rx="13" fill="#0b1210" stroke="#8a9391" stroke-width="2.5"/>
  <rect x="46" y="118" width="248" height="154" rx="6" fill="#14231f"/><rect x="46" y="118" width="248" height="19" rx="6" fill="#4D7F71"/><circle cx="284" cy="127.5" r="3" fill="#e3c64a"/><rect x="216" y="124" width="54" height="7" rx="3.5" fill="rgba(255,255,255,.55)"/>
  <rect x="52" y="143" width="140" height="123" rx="6" fill="#1c2f2a"/><path d="M52 236C90 214 110 244 140 212S178 176 192 180" fill="none" stroke="#e3c64a" stroke-width="3"/><path d="M84 143C92 180 112 214 100 266" fill="none" stroke="#7fb5a5" stroke-width="2.2"/><path d="M160 143C150 190 176 226 168 266" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 5"/>
