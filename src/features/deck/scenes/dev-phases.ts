@@ -10,8 +10,18 @@ import { defineScene } from "../engine/defineScene";
 export default defineScene((deck) => {
   const { $, $$, I, ic, still } = deck;
   const { devPhases } = deck.data;
-  const rlCar = (c, flip) =>
-    `<g${flip ? ' transform="scale(-1 1)"' : ""}><ellipse cx="0" cy="13" rx="27" ry="3.5" fill="#000" opacity=".3"/><path d="M-26 9v-8q0-4 4-4h6l6-9h17l8 9h8q4 0 4 4v8z" fill="${c}"/><path d="M-8-3l4-6h7v6zM6-3v-6h6l5 6z" fill="#1b2522" opacity=".75"/><circle cx="-14" cy="10" r="5.5" fill="#101614"/><circle cx="14" cy="10" r="5.5" fill="#101614"/><circle cx="-14" cy="10" r="2" fill="#8a9391"/><circle cx="14" cy="10" r="2" fill="#8a9391"/></g>`;
+  /* v177 · a modern saloon in side view: shaped body with a waist line, tinted glass with a reflection, alloy wheels, head and tail lights */
+  const rlCar = (
+    c,
+    flip,
+  ) => `<g${flip ? "" : ' transform="scale(-1 1)"'}><defs><linearGradient id="rcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e58a"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="#9c800f"/></linearGradient><linearGradient id="rcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ef"/><stop offset=".55" stop-color="#4f6f7e"/><stop offset="1" stop-color="#22343c"/></linearGradient><radialGradient id="rcR"><stop offset="0" stop-color="#f1f4f3"/><stop offset=".7" stop-color="#9aa5a3"/><stop offset="1" stop-color="#5d6765"/></radialGradient><radialGradient id="rcL" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#fff7c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff7c9" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="0" cy="14.5" rx="31" ry="3.2" fill="#000" opacity=".42"/><path d="M30 2l26-5v14l-26-5z" fill="url(#rcL)" opacity=".75"/>
+ <path d="M-31 8.5Q-32 3.5 -28 1.5L-21 -.5Q-15 -2 -11 -6.5Q-6.5 -11.5 1 -11.5H9Q15.5 -11.5 20 -6L23.5 -1.5Q30 -.5 31.5 2.5Q32.5 5 31.5 8.5Q31 10 29 10H-29Q-31 10 -31 8.5Z" fill="url(#rcB)" stroke="#7a640a" stroke-width=".8"/>
+ <path d="M-9.5 -5.5Q-5.5 -10 1 -10H5.5V-1.2H-13.5Q-12 -3 -9.5 -5.5ZM7.5 -10H9Q14.5 -10 18 -5.5L20.3 -1.2H7.5Z" fill="url(#rcG)"/><path d="M-7 -6.5L-2.5 -9.2M10 -8.8L13.5 -5.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round"/>
+ <path d="M6.5 -10.5V8M-27 3.2H29.5" stroke="#7a640a" stroke-opacity=".55" stroke-width=".7"/><path d="M-26 1.6Q2 .4 30 2.2" fill="none" stroke="#fff6c4" stroke-opacity=".55" stroke-width=".9"/>
+ <rect x="-2" y="0.5" width="4" height="1.1" rx=".5" fill="#5f4f08"/><rect x="11" y="0.5" width="4" height="1.1" rx=".5" fill="#5f4f08"/>
+ <path d="M28.5 1.8Q31.5 2.2 31.8 4.6L28.8 4.4Z" fill="#fff9d6"/><path d="M-30.6 2.6L-28.4 2.2V5.4L-31 5.6Z" fill="#e0564a"/><rect x="-31.5" y="7" width="63" height="2.2" rx="1.1" fill="#2c3533" opacity=".85"/>
+ ${[-17.5, 18].map((x) => `<g transform="translate(${x} 10)"><circle r="6.6" fill="#0c1211"/><circle r="4.4" fill="url(#rcR)"/>${[0, 72, 144, 216, 288].map((a) => `<path d="M0 0L0 -3.8" transform="rotate(${a})" stroke="#4d5654" stroke-width="1.2" stroke-linecap="round"/>`).join("")}<circle r="1.3" fill="#2f3735"/></g>`).join("")}</g>`;
   const DVX = (i) => 1241 - i * 226;
   const DVY = (i) => (i % 2 ? 232 : 204);
   const DVPATH = (() => {
