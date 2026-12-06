@@ -1096,10 +1096,12 @@ body{background:radial-gradient(90% 80% at 50% 38%,#6fa392 0%,#4D7F71 42%,#2c4d4
 /* the opening and closing slides are single compositions: they stay centred */
 .scene:has(#intro),.scene:has(#fin){margin-left:var(--sx,0px);margin-right:var(--sx,0px)}
 /* v127 · geospatial node */
-.gis .gisg{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:1}
-.gis .giso path{fill:#2f5a4f;stroke:#f0d968;stroke-opacity:.85;stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.gis .gisf path{fill:#2f5a4f;stroke:#2f5a4f;stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.gis~text{paint-order:stroke;stroke:#3f7164;stroke-width:5px;stroke-linejoin:round}
+.gis .gisg{fill:none;stroke:#fff;stroke-opacity:.13;stroke-width:1}
+.gis .gisf path{fill:#16302a;fill-opacity:.2;stroke:#16302a;stroke-opacity:.2;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.gis .gisr path{fill:none;stroke:#f0d968;stroke-opacity:.42;stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.gis .gisd circle{fill:#f0d968;fill-opacity:.7}
+.gis .gist{fill:none;stroke:#fff;stroke-opacity:.42;stroke-width:1.1;stroke-linecap:round}
+.gis~text{paint-order:stroke;stroke:#46786a;stroke-width:3px;stroke-linejoin:round}
 /* v130 · real screens + platform link */
 .shots{position:absolute;inset:4px 0 30px 0;display:flex;justify-content:space-between;align-items:center;gap:44px}
 .shot{margin:0;flex:1 1 0;max-width:820px;cursor:pointer;outline:none}

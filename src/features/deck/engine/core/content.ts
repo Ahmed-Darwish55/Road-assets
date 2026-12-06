@@ -71,12 +71,35 @@ export default function content(deck: DeckContext) {
   let gisN = 0;
   const gisIn = (cx, cy, r) => {
     const id = "gisc" + gisN++,
-      k = (1.5 * r) / MAPD.w,
+      k = (1.72 * r) / MAPD.w,
       ox = cx - (MAPD.w * k) / 2,
-      oy = cy - (MAPD.h * k) / 2,
-      R = MAPD.regions.map((d) => `<path d="${d}"/>`).join("");
-    /* v133 · the regions are painted twice — a gold outline, then the fill over it — so only the Kingdom's outer edge remains */
-    return `<g class="gis" pointer-events="none"><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#${id})">${[0.36, 0.7].map((q) => `<ellipse class="gisg" cx="${cx}" cy="${cy}" rx="${q * r}" ry="${r}"/>`).join("")}<path class="gisg" d="M${cx} ${cy - r}V${cy + r}${[-0.6, -0.3, 0, 0.3, 0.6].map((q) => `M${cx - r} ${cy + q * r}H${cx + r}`).join("")}"/><g transform="translate(${ox} ${oy}) scale(${k})"><g class="giso">${R}</g><g class="gisf">${R}</g></g></g></g>`;
+      oy = cy - (MAPD.h * k) / 2 + r * 0.04,
+      R = MAPD.regions.map((d) => `<path d="${d}"/>`).join(""),
+      C = MAPD.cities,
+      RT = Object.values(MAPD.routes)
+        .map((a) => `<path d="M${a.map((n) => C[n].join(" ")).join("L")}"/>`)
+        .join(""),
+      DT = [...new Set(Object.values(MAPD.routes).flatMap((a) => [a[0], a[a.length - 1]]))]
+        .map((n) => `<circle cx="${C[n][0]}" cy="${C[n][1]}" r="${1.5 / k}"/>`)
+        .join("");
+    /* v136 · a watermark, not a picture: projection lines, the Kingdom as a faint shape and its routes as faint lines — and a clearing
+     in the middle, the colour of the disc, so the name never sits on a line */
+    return `<g class="gis" pointer-events="none"><defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="${id}s"><stop offset="0" stop-color="#46786a"/><stop offset=".7" stop-color="#46786a" stop-opacity=".97"/><stop offset="1" stop-color="#46786a" stop-opacity="0"/></radialGradient></defs>
+   <g clip-path="url(#${id})">${[0.34, 0.68].map((q) => `<ellipse class="gisg" cx="${cx}" cy="${cy}" rx="${q * r}" ry="${r}"/>`).join("")}<path class="gisg" d="M${cx} ${cy - r}V${cy + r}${[-0.62, -0.31, 0, 0.31, 0.62].map((q) => `M${cx - r} ${cy + q * r}Q${cx} ${cy + q * r * 1.22} ${cx + r} ${cy + q * r}`).join("")}"/>
+    <g transform="translate(${ox} ${oy}) scale(${k})"><g class="gisf">${R}</g><g class="gisr">${RT}</g><g class="gisd">${DT}</g></g>
+    <ellipse cx="${cx}" cy="${cy + r * 0.05}" rx="${r * 0.93}" ry="${r * 0.6}" fill="url(#${id}s)"/>
+    <path class="gist" d="${Array.from(
+      {
+        length: 36,
+      },
+      (_, i) => {
+        const t = (i * Math.PI) / 18,
+          a = i % 3 ? 0.93 : 0.88,
+          c = Math.cos(t),
+          n = Math.sin(t);
+        return `M${(cx + c * r * a).toFixed(1)} ${(cy + n * r * a).toFixed(1)}L${(cx + c * r * 0.985).toFixed(1)} ${(cy + n * r * 0.985).toFixed(1)}`;
+      },
+    ).join("")}"/></g></g>`;
   };
   deck.gisIn = gisIn;
 }
