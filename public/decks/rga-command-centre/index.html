@@ -2554,10 +2554,13 @@ add(6,'تجربة المستخدم','واجهة واحدة… <em>تتكيّف �
   const place=(anim)=>{const b=$(`#sw button[data-v="${lang}"]`),x=b.offsetLeft,w=b.offsetWidth;$$('#sw button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v==lang));
     if(!anim||still){gsap.set(thumb,{x,width:w,scaleX:1,scaleY:1});return}
     gsap.killTweensOf(thumb);gsap.timeline().to(thumb,{scaleY:.82,scaleX:1.22,duration:.14,ease:'power2.out'},0).to(thumb,{x,width:w,duration:.6,ease:'elastic.out(1,.72)'},.04).to(thumb,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1.1,.45)'},.16)};
-  const show=(anim)=>{us.forEach(u=>{const on=u.dataset.l==lang,dir=lang=='en'?-1:1;u.classList.toggle('on',on);gsap.killTweensOf(u);
-    if(!anim||still){gsap.set(u,{opacity:on?1:0,x:0,scaleX:1,scaleY:1,filter:'none'});return}
-    if(on)gsap.timeline().fromTo(u,{opacity:0,x:-dir*90,filter:'blur(10px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.5,ease:'power3.out'},.08).fromTo(u,{scaleX:.86},{scaleX:1,duration:.95,ease:'elastic.out(1.05,.6)'},.08).fromTo(u,{scaleY:.9},{scaleY:1,duration:1.05,ease:'elastic.out(1.1,.52)'},.11);
-    else gsap.to(u,{opacity:0,x:dir*70,scaleX:.94,scaleY:.94,filter:'blur(8px)',duration:.32,ease:'power2.in'})})};
+  /* v175 · the screen turns like a page, the same page turn the docs hub uses for its language switch: it folds away on one edge, the other language is swapped in, and it unfolds from the opposite edge */
+  const show=(anim)=>{const set=()=>us.forEach(u=>{const on=u.dataset.l==lang;u.classList.toggle('on',on);gsap.set(u,{opacity:on?1:0,x:0,scaleX:1,scaleY:1,filter:'none'})});
+    if(!anim||still){set();return}
+    const box=$('#uxshot'),s=lang=='ar'?1:-1;gsap.killTweensOf(box);gsap.set(box,{transformPerspective:2200});
+    gsap.timeline().set(box,{transformOrigin:s>0?'0% 50%':'100% 50%'}).fromTo(box,{rotationY:0,opacity:1},{rotationY:-88*s,opacity:.25,duration:.43,ease:'power2.in'})
+      .add(set).set(box,{transformOrigin:s>0?'100% 50%':'0% 50%',rotationY:88*s})
+      .to(box,{rotationY:0,opacity:1,duration:.56,ease:'power3.out'}).set(box,{clearProps:'transform,transformOrigin'})};
   const shut=glassShut;
   const open=()=>glassOpen(lang,$('#uxshot .uxs.on'));
   if(!sc.dataset.b){sc.dataset.b=1;$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v==lang)return;lang=b.dataset.v;place(true);show(true)});
