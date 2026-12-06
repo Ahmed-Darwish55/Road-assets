@@ -157,7 +157,6 @@ export default function icons(deck: DeckContext) {
     list: `${[0, 1, 2, 3].map((i) => `<rect class="ib" x="3" y="${5 + i * 28}" width="214" height="23" rx="6"/><rect class="${i < 2 ? "au" : "fz"}" x="190" y="${11 + i * 28}" width="12" height="12" rx="3"/><rect class="${i < 2 ? "ag" : "fz"}" x="20" y="${14 + i * 28}" width="${[120, 90, 70, 100][i]}" height="6" rx="3"/>`).join("")}`,
   };
   const ill = (k) => `<svg class="ill" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ILL[k]}</svg>`;
-  deck.ill = ill;
   const flow = (a) =>
     `<div class="flow2" style="--n:${a.length}">${a.map((s) => `<div class="fs pop"><span class="fn">${s[3] ? ic(s[3], "currentColor", 1.7) : ""}${s[2] ? `<em>${s[2]}</em>` : ""}</span><b>${s[0]}</b>${s[1] ? `<span class="fd">${s[1]}</span>` : ""}</div>`).join("")}</div>`;
   deck.flow = flow;

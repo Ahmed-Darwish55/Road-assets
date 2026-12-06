@@ -10,13 +10,15 @@
 import { SCENES, type DeckDefinition, type DeckFile } from "@/features/deck";
 import map from "./assets/map.json";
 import permitImage from "./assets/permit.jpg";
-import screenAr from "./assets/screen-ar.jpg";
-import screenEn from "./assets/screen-en.jpg";
 import file from "./deck.json";
 
 // assets/trees/<domain>.html → { <domain>: html }
 const treeFiles = import.meta.glob<string>("./assets/trees/*.html", { eager: true, query: "?raw", import: "default" });
 const trees = Object.fromEntries(Object.entries(treeFiles).map(([path, html]) => [path.split("/").pop()!.replace(".html", ""), html]));
 
-const definition: DeckDefinition = { file: file as DeckFile, assets: { map, permitImage, trees, shots: { ar: screenAr, en: screenEn } }, scenes: SCENES };
+// assets/screen-<key>.jpg → { <key>: url } — ar / en overview, v41… one per persona view (names follow the design file's columns)
+const shotFiles = import.meta.glob<string>("./assets/screen-*.jpg", { eager: true, query: "?url", import: "default" });
+const shots = Object.fromEntries(Object.entries(shotFiles).map(([path, url]) => [path.split("screen-").pop()!.replace(".jpg", ""), url]));
+
+const definition: DeckDefinition = { file: file as DeckFile, assets: { map, permitImage, trees, shots }, scenes: SCENES };
 export default definition;

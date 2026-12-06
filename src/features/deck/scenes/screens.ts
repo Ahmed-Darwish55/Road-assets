@@ -8,9 +8,8 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $$, ic, stage, still } = deck;
+  const { $$, SHOTS, ic, stage, still } = deck;
   /* the platform as it is: two real screens, Arabic and English. A click enlarges one; a second click (or Esc) puts it back. */
-  const SHOTS = deck.assets.shots;
   return {
     html: `<div class="shots">${[
       ["ar", "العربية", "rtl"],

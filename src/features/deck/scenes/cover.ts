@@ -273,32 +273,31 @@ export default defineScene((deck) => {
         nd,
       );
       nd.insertAdjacentHTML("beforeend", gisIn(N[0], N[1], 59));
+      /* v133 · the name sits above the node, so the map inside it stays clear */
       const n1 = el(
         "text",
         {
-          x: N[0],
-          y: N[1] - 2,
+          x: N[0] + 80,
+          y: N[1] - 76,
           "text-anchor": "middle",
-          "font-size": 22,
+          "font-size": 26,
           "font-weight": 900,
           fill: "#fff",
         },
         nd,
       );
-      n1.textContent = "المنصة";
-      const n2 = el(
-        "text",
+      n1.innerHTML = 'المنصة <tspan fill="#f0d968">الموحّدة</tspan>';
+      el(
+        "path",
         {
-          x: N[0],
-          y: N[1] + 26,
-          "text-anchor": "middle",
-          "font-size": 22,
-          "font-weight": 900,
-          fill: "#f0d968",
+          d: `M${N[0] + 44} ${N[1] - 52}L${N[0] + 58} ${N[1] - 66}`,
+          stroke: "#f0d968",
+          "stroke-width": 2,
+          "stroke-linecap": "round",
+          fill: "none",
         },
         nd,
       );
-      n2.textContent = "الموحّدة";
       const idea = el(
         "g",
         {

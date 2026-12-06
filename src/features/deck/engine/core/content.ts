@@ -47,16 +47,35 @@ export default function content(deck: DeckContext) {
   const UC_I = ["paint", "km", "signpost", "pave", "crash", "lanes", "barrier", "cone", "bridge", "timer", "gauge"];
   const UX_I = ["lang", "gov", "access", "tag", "devices", "star"];
   deck.UX_I = UX_I;
+  const PSHOT = {
+    "الشاشة الموحّدة للمراقبة": "v41",
+    "جدار العمليات: وطني ومناطقي": "v42",
+    "الكاميرات واللوحات والتحليل المرئي — لحظيًا": "v43",
+    "العدادات المرورية ومصادرها": "v51",
+    "محطات الوزن": "v52",
+    "الكاميرات واللوحات — لحظي وتحليلي": "v53",
+    "مؤشرات تحليلية متقدمة": "v61",
+    "إدارة الرصف وغير الرصف": "v62",
+    "إدارة الجسور والمنشآت": "v63",
+    "العرض التنفيذي للشاشة الموحّدة": "v71",
+    "العدادات المرورية ضمن نطاق جغرافي": "v73",
+  };
+  deck.PSHOT = PSHOT;
   const MAPD = deck.assets.map;
   deck.MAPD = MAPD;
+  /* real screens of the platform (design file «Presentation Screens»): ar / en overview, then one per persona view */
+  const SHOTS = deck.assets.shots;
+  deck.SHOTS = SHOTS;
   /* v127 · the platform is geospatial: wherever its node is drawn it carries the Kingdom's map over a globe graticule */
   let gisN = 0;
   const gisIn = (cx, cy, r) => {
     const id = "gisc" + gisN++,
       k = (1.5 * r) / MAPD.w,
       ox = cx - (MAPD.w * k) / 2,
-      oy = cy - (MAPD.h * k) / 2;
-    return `<g class="gis" pointer-events="none"><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#${id})">${[0.36, 0.7].map((q) => `<ellipse class="gisg" cx="${cx}" cy="${cy}" rx="${q * r}" ry="${r}"/>`).join("")}<path class="gisg" d="M${cx} ${cy - r}V${cy + r}${[-0.6, -0.3, 0, 0.3, 0.6].map((q) => `M${cx - r} ${cy + q * r}H${cx + r}`).join("")}"/><g transform="translate(${ox} ${oy}) scale(${k})">${MAPD.regions.map((d) => `<path class="gism" d="${d}"/>`).join("")}</g></g></g>`;
+      oy = cy - (MAPD.h * k) / 2,
+      R = MAPD.regions.map((d) => `<path d="${d}"/>`).join("");
+    /* v133 · the regions are painted twice — a gold outline, then the fill over it — so only the Kingdom's outer edge remains */
+    return `<g class="gis" pointer-events="none"><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#${id})">${[0.36, 0.7].map((q) => `<ellipse class="gisg" cx="${cx}" cy="${cy}" rx="${q * r}" ry="${r}"/>`).join("")}<path class="gisg" d="M${cx} ${cy - r}V${cy + r}${[-0.6, -0.3, 0, 0.3, 0.6].map((q) => `M${cx - r} ${cy + q * r}H${cx + r}`).join("")}"/><g transform="translate(${ox} ${oy}) scale(${k})"><g class="giso">${R}</g><g class="gisf">${R}</g></g></g></g>`;
   };
   deck.gisIn = gisIn;
 }
