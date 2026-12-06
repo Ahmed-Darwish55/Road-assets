@@ -223,6 +223,26 @@ export default defineScene((deck) => {
         orb,
       );
       el(
+        "path",
+        {
+          d: "M120 120L220 120",
+          class: "inswl",
+        },
+        rad,
+      );
+      [42, 71].forEach((r) =>
+        el(
+          "circle",
+          {
+            cx: 120,
+            cy: 120,
+            r,
+            class: "ingrid",
+          },
+          rw,
+        ),
+      );
+      el(
         "circle",
         {
           id: "f2ring",
@@ -232,7 +252,31 @@ export default defineScene((deck) => {
           pathLength: 1,
         },
         m,
+      ); /* v163 · the same mark as on the first slide: no gold half-arc, the two light runners on the ring, the radar grid */
+      const run = el(
+        "g",
+        {
+          id: "f2run",
+        },
+        m,
       );
+      [0, 180].forEach((a) => {
+        const q = el(
+          "g",
+          {
+            transform: `rotate(${a} 120 120)`,
+          },
+          run,
+        );
+        el(
+          "path",
+          {
+            d: "M120 20A100 100 0 0 1 151 25",
+            class: "inrn",
+          },
+          q,
+        );
+      });
       el(
         "path",
         {
@@ -411,7 +455,7 @@ export default defineScene((deck) => {
         1.5,
       )
       .from(
-        "#f2orb,#f2radar",
+        "#f2orb,#f2radar,#f2run",
         {
           opacity: 0,
           duration: 1,
@@ -532,6 +576,13 @@ export default defineScene((deck) => {
       rotation: 360,
       svgOrigin: "120 120",
       duration: 44,
+      ease: "none",
+      repeat: -1,
+    });
+    deck.loop("#f2run", {
+      rotation: -360,
+      svgOrigin: "120 120",
+      duration: 9,
       ease: "none",
       repeat: -1,
     });
