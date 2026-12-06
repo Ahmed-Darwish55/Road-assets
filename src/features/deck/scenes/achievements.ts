@@ -24,7 +24,7 @@ export default defineScene((deck) => {
           const t = e.target.closest(".tab");
           if (t) showWin(+t.dataset.i);
         });
-        $("#go").addEventListener("click", () => deck.openApp(achievements[deck.win].app));
+        $("#go").addEventListener("click", () => deck.openApp(achievements[deck.win].app, $("#go")));
         $("#permitB").addEventListener("click", deck.openPermit);
       }
       tl.add(() => showWin(deck.win), 0.5);
