@@ -302,16 +302,16 @@ const TOUCH=matchMedia('(pointer:coarse)').matches;
 let LANG=window.__lang||'ar';
 const UI={
  en:{title:'Data Model · External Reference Data',h1:'External Reference Data: from the domain to the last table',intro:'Click a card to open what sits under it, and click it again to close. Cards with nothing under them show a short note.',
-  c1:'Total tables',c2:'Classification',c3:'Groups',c4:'Tables per page',unit:'tables',asset:'Table',comp:'Component',pav:'Pavement',npav:'Non-Pavement',
+  c1:'Total tables',c2:'Classification',c3:'Groups',c4:'Tables per page',unit:'tables',asset:'Table',comp:'Component',pav:'Pavement',npav:'Non-Pavement',str:'Structures',
   hint:'Click a page to open it in the tree',dash:'Dashed card: display grouping',num:'Number on a card: tables under it · drag to move, Ctrl + wheel to zoom',numT:'Number on a card: tables under it · drag with a finger to move, pinch to zoom',
   ph:'Search: table name in English or Arabic…',none:'No match',path:'Path in the tree',layer:'View layer',soonT:'Layer view is under development',soonP:'The map layer of this asset will be shown here once it is ready.',soonTag:'Under development',back:'Back to the tree',all:'Show full tree',less:'Back to step by step',close:'Close',light:'Light mode',dark:'Dark mode',look:'Appearance',
   cap:{'root>fam':'includes','root>class':'classified into','class>group':'grouped into','class>fam':'includes','group>fam':'includes','fam>group':'divided into','group>asset':'contains','fam>asset':'contains','asset>comp':'consists of','comp>comp':'consists of'}},
  ar:{title:'نموذج البيانات · البيانات المرجعية الخارجية',h1:'البيانات المرجعية الخارجية: من المجال إلى آخر جدول',intro:'اضغط أي بطاقة لتفتح ما يندرج تحتها، واضغطها مرة أخرى لتُغلق. البطاقة التي لا يندرج تحتها شيء تعرض شرحًا مختصرًا.',
-  c1:'إجمالي الجداول',c2:'التصنيفان',c3:'المجموعات',c4:'عدد الجداول في كل صفحة',unit:'جدولًا',asset:'جدول',comp:'مكوّن تابع',pav:'رصفية',npav:'غير رصفية',
+  c1:'إجمالي الجداول',c2:'التصنيفان',c3:'المجموعات',c4:'عدد الجداول في كل صفحة',unit:'جدولًا',asset:'جدول',comp:'مكوّن تابع',pav:'رصفية',npav:'غير رصفية',str:'منشآت',
   hint:'اضغط أي صفحة لتُفتح في الشجرة',dash:'بطاقة بإطار متقطع: تجميع للعرض',num:'الرقم على البطاقة: عدد الجداول تحتها · اسحب للتحريك، Ctrl + العجلة للتكبير',numT:'الرقم على البطاقة: عدد الجداول تحتها · اسحب بإصبعك للتحريك، وبإصبعين للتكبير والتصغير',
   ph:'ابحث باسم الجدول بالعربية أو الإنجليزية…',none:'لا توجد نتيجة',path:'المسار في الشجرة',layer:'عرض الطبقة',soonT:'عرض الطبقة قيد التطوير',soonP:'طبقة الخريطة الخاصة بهذا الأصل ستُعرض هنا عند جاهزيتها.',soonTag:'قيد التطوير',back:'رجوع إلى الشجرة',all:'عرض الشجرة كاملة',less:'رجوع للعرض خطوة بخطوة',close:'إغلاق',light:'الوضع الفاتح',dark:'الوضع الداكن',look:'المظهر',
   cap:{'root>fam':'يضم','root>class':'تُصنَّف إلى','class>group':'ينقسم إلى','class>fam':'يضم','group>fam':'تضم','fam>group':'ينقسم إلى','group>asset':'تحتوي على','fam>asset':'يحتوي على','asset>comp':'يتكوّن من','comp>comp':'يتكوّن من'}}};
-const EN={c1:'Tables',c2:'Asset Classification',c3:'Groups',c4:'Page',asset:'Table',comp:'Component',pav:'Pavement',npav:'Non-Pavement'};
+const EN={c1:'Tables',c2:'Asset Classification',c3:'Groups',c4:'Page',asset:'Table',comp:'Component',pav:'Pavement',npav:'Non-Pavement',str:'Structures'};
 const P=n=>LANG==='ar'?n.a:n.n, S=n=>LANG==='ar'?n.n:n.a, X=n=>LANG==='ar'?n.x:n.d;
 const FN={'Pavement':'pav','Bridges & Tunnels & Culvert':'str','Road Network':'net'};
 /* model */
