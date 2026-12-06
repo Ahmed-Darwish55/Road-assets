@@ -1,4 +1,5 @@
 // @ts-nocheck — ported from the standalone deck; the typed boundary is engine/types.ts
+import gsap from "gsap";
 import { defineScene } from "../engine/defineScene";
 
 /**
@@ -7,7 +8,7 @@ import { defineScene } from "../engine/defineScene";
  * Returns the slide body (html | raw) and `on(tl, sc)`, which builds its GSAP timeline each time the slide is entered.
  */
 export default defineScene((deck) => {
-  const { $$, el, tiles } = deck;
+  const { $$, el, shotImg, shotNow, stage, still, tiles } = deck;
   /* 20 design process */
   return {
     html: `<div class="fill">
@@ -18,7 +19,20 @@ export default defineScene((deck) => {
  ]
    .map(
      (p) =>
-       `<div class="card pop" style="padding:14px"><svg viewBox="0 0 400 150" style="width:100%;height:190px" data-k="${p[2]}"></svg><b style="margin-top:8px">${p[0]}</b><p>${p[1]}</p></div>`,
+       `<div class="card pop dsc" style="padding:14px" data-s="${
+         {
+           sk: "d1",
+           wf: "d2",
+           ui: "v41",
+         }[p[2]]
+       }" tabindex="0" role="button"><div class="dsv"><svg viewBox="0 0 400 150" style="width:100%;height:190px" data-k="${p[2]}"></svg><span class="dpv">${shotImg(
+         {
+           sk: "d1",
+           wf: "d2",
+           ui: "v41",
+         }[p[2]],
+         "dimg",
+       )}</span></div><b style="margin-top:8px">${p[0]}</b><p>${p[1]}</p></div>`,
    )
    .join("")}</div>
  <div style="display:grid;grid-template-columns:1fr;gap:18px;align-content:start">${tiles(
@@ -30,6 +44,67 @@ export default defineScene((deck) => {
    3,
  )}</div></div></div>`,
     on: (tl, sc) => {
+      if (!sc.dataset.z) {
+        sc.dataset.z = 1;
+        let box = null;
+        const shut = () => {
+          if (!box) return;
+          const b = box;
+          box = null;
+          still
+            ? b.remove()
+            : gsap.to(b, {
+                opacity: 0,
+                duration: 0.25,
+                ease: "power2.in",
+                onComplete: () => b.remove(),
+              });
+        };
+        const open = (k) => {
+          box = document.createElement("div");
+          box.className = "shotbox";
+          box.innerHTML = `<img src="${shotNow(k)}" alt="">`;
+          stage.appendChild(box);
+          box.addEventListener("click", shut);
+          still ||
+            gsap.fromTo(
+              box,
+              {
+                opacity: 0,
+              },
+              {
+                opacity: 1,
+                duration: 0.3,
+              },
+            );
+          still ||
+            gsap.fromTo(
+              box.firstChild,
+              {
+                scale: 0.72,
+              },
+              {
+                scale: 1,
+                duration: 0.55,
+                ease: "back.out(1.4)",
+              },
+            );
+        };
+        sc.addEventListener("click", (e) => {
+          const c = e.target.closest(".dsc");
+          if (c) open(c.dataset.s);
+        });
+        sc.addEventListener("keydown", (e) => {
+          const c = e.target.closest(".dsc");
+          if (c && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            open(c.dataset.s);
+          }
+        });
+        deck.listen(document, "keydown", (e) => {
+          if (e.key === "Escape") shut();
+        });
+      }
       $$("svg[data-k]", sc).forEach((s) => {
         if (s.dataset.b) return;
         s.dataset.b = 1;
