@@ -2608,14 +2608,7 @@ const STD=[
   ['ISO',[['19115','tag','البيانات الوصفية لكل طبقة مكانية'],['19157','target','دقة الموقع وطريقة رفع الأصل'],['19148','ruler','معادلات المحطات في الإسناد الخطي'],['55001','gauge','أهمية الأصل ودرجة المخاطر']]],
   ['INSPIRE',[['','history','دورة حياة كل عنصر مكاني: بداية الإصدار ونهايته'],['','route','عناصر شبكة النقل: التقاطعات متعددة المستويات وقيود الحركة'],['','table','قوائم ترميز معتمدة: الوضع الرأسي والديمومة الهيدرولوجية']]],
   ['OGC',[['','layers','صحة الشكل الهندسي لكل طبقة مكانية']]]];
-add(5,'المعايير','نموذج بيانات <em>مبني على معايير دولية</em>',`<div class="std">
- ${STD.map(([n,rows])=>`<div class="stdc"><b class="stdw" style="direction:ltr">${n}</b><i class="stdu"></i>
-  <ul>${rows.map(r=>`<li>${ic(r[1])}${r[0]?`<em style="direction:ltr">${r[0]}</em>`:''}<span>${r[2]}</span></li>`).join('')}</ul></div>`).join('')}</div>`,
- (tl,sc)=>{if(still)return;
-  tl.fromTo($$('.stdw',sc),{y:26,opacity:0},{y:0,opacity:1,duration:.6,stagger:.14,ease:'power3.out'},.15)
-    .fromTo($$('.stdu',sc),{scaleX:0},{scaleX:1,duration:.6,stagger:.14,ease:'power2.out'},.3)
-    .fromTo($$('.stdc li',sc),{x:24,opacity:0},{x:0,opacity:1,duration:.45,stagger:.07,ease:'power2.out'},.5)
-    .fromTo($$('.stdc',sc).slice(1),{'--dv':0},{'--dv':1,duration:.8,stagger:.14,ease:'power2.inOut'},.2)});
+/* v194 · slide «المعايير — نموذج بيانات مبني على معايير دولية» removed at Ahmed's request (STD data kept above, unused) */
 
 /* road lifecycle: a camera follows one road through its six statuses (and the event that moves it from each to the next), one stage at a time,
    then pulls back to show the whole road with only our stage lit. Drawn as an engineering plan, not as pictures. */
