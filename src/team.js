@@ -63,7 +63,7 @@ export const TEAM = [
     languages: LANGS, contact: DEMO_CONTACT("moamen"),
   },
   {
-    id: "diab", name: L("دياب", "Diab"), mark: "DI", tone: "#35594f", gender: "m", photo: "", demo: true,
+    id: "diab", name: L("دياب", "Diab"), mark: "DI", tone: "#35594f", gender: "m", photo: "/team/diab.jpg", demo: true,
     role: L("مدير المشروع", "Project Manager"),
     summary: L("مدير مشروع يقود تسليم المنصة من الخطة إلى التشغيل: نطاق العمل والجدول الزمني، توزيع المهام بين الفرق، ومتابعة المخاطر والتغييرات. يربط بين فريق التطوير وأصحاب المصلحة، ويحرص على أن يصل كل إصدار في موعده وبالجودة المطلوبة.", "Project manager leading the platform's delivery from plan to operation: scope and schedule, work across the teams, and tracking risks and changes. Connects the development team with the stakeholders and makes sure every release lands on time and at the expected quality."),
     experience: [
