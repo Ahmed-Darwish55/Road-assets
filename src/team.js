@@ -76,7 +76,7 @@ export const TEAM = [
     languages: LANGS, contact: DEMO_CONTACT("diab"),
   },
   {
-    id: "amr", name: L("عمرو", "Amr"), mark: "AM", tone: "#4E738A", gender: "m", photo: "", demo: true,
+    id: "amr", name: L("عمرو", "Amr"), mark: "AM", tone: "#4E738A", gender: "m", photo: "/team/amr.jpg", demo: true,
     role: L("مدير الحساب", "Account Manager"),
     summary: L("مدير حساب يتولّى العلاقة مع العميل: يفهم احتياجاته ويحوّلها إلى طلبات واضحة للفريق، ويتابع العقود والتجديدات ورضا المستفيدين. نقطة الاتصال الأولى بين الجهة المستفيدة وفريق المنصة.", "Account manager who owns the client relationship: understands the client's needs and turns them into clear requests for the team, and follows contracts, renewals and user satisfaction. The first point of contact between the client and the platform team."),
     experience: [
