@@ -454,18 +454,18 @@
     "photo": "moamen.jpg",
     "demo": true,
     "role": {
-      "ar": "أخصائي بيانات نظم المعلومات الجغرافية",
-      "en": "GIS Data Specialist"
+      "ar": "خبير نظم المعلومات الجغرافية",
+      "en": "GIS Expert"
     },
     "summary": {
-      "ar": "أخصائي بيانات GIS مسؤول عن جودة البيانات المكانية وبنيتها: نموذج بيانات أصول الطرق، طبقات الحدود الإدارية، وتجهيز البيانات للنشر على الخرائط والخدمات. يعمل على التدقيق والتوحيد وأتمتة التحديث.",
-      "en": "GIS data specialist responsible for the quality and structure of spatial data: the road asset data model, administrative boundary layers, and preparing data for maps and services. Works on validation, harmonisation and automated updates."
+      "ar": "خبير نظم المعلومات الجغرافية، يقود البيانات المكانية في المنصة من التصميم إلى النشر: نموذج بيانات أصول الطرق، قاعدة البيانات الجغرافية، طبقات التقسيمات الإدارية، وخدمات الخرائط التي تعتمد عليها التطبيقات. يضع معايير الجودة والترميز، ويؤتمت التدقيق والتحديث.",
+      "en": "GIS expert leading the platform's spatial data from design to publishing: the road asset data model, the geodatabase, the administrative boundary layers, and the map services the applications rely on. Sets the quality and coding standards and automates validation and updates."
     },
     "experience": [
       {
         "title": {
-          "ar": "أخصائي بيانات GIS",
-          "en": "GIS Data Specialist"
+          "ar": "خبير نظم المعلومات الجغرافية",
+          "en": "GIS Expert"
         },
         "place": {
           "ar": "فريق أنظمة الطرق",
@@ -474,8 +474,24 @@
         "period": "2024 – الآن",
         "periodEn": "2024 – now",
         "note": {
-          "ar": "نموذج بيانات أصول الطرق (297 نوع أصل ومكوّنًا)، وطبقات التقسيمات الإدارية بالدقة الكاملة.",
-          "en": "Road asset data model (297 asset types and components) and the full-precision administrative boundary layers."
+          "ar": "قيادة نموذج بيانات أصول الطرق (297 نوع أصل في 3 أقسام)، وطبقات التقسيمات الإدارية بالدقة الكاملة، وخدمات الخرائط للمنصة.",
+          "en": "Leads the road asset data model (297 asset types in 3 sections), the full-precision administrative boundary layers, and the platform's map services."
+        }
+      },
+      {
+        "title": {
+          "ar": "أخصائي أول نظم المعلومات الجغرافية",
+          "en": "Senior GIS Specialist"
+        },
+        "place": {
+          "ar": "جهة استشارية",
+          "en": "Consultancy"
+        },
+        "period": "2019 – 2024",
+        "periodEn": "2019 – 2024",
+        "note": {
+          "ar": "تصميم قواعد البيانات الجغرافية، ترحيل البيانات وتوحيد المساقط والترميز، ونشر الخدمات على ArcGIS Enterprise.",
+          "en": "Geodatabase design, data migration with projection and coding harmonisation, and publishing services on ArcGIS Enterprise."
         }
       },
       {
@@ -487,11 +503,11 @@
           "ar": "جهة استشارية",
           "en": "Consultancy"
         },
-        "period": "2021 – 2024",
-        "periodEn": "2021 – 2024",
+        "period": "2015 – 2019",
+        "periodEn": "2015 – 2019",
         "note": {
-          "ar": "تدقيق جودة البيانات، توحيد المساقط والترميز، وبناء قواعد البيانات الجغرافية.",
-          "en": "Data quality checks, projection and coding harmonisation, and building geodatabases."
+          "ar": "تدقيق جودة البيانات والطوبولوجيا، والتحليل المكاني وإعداد الخرائط.",
+          "en": "Data quality and topology checks, spatial analysis and map production."
         }
       }
     ],
@@ -505,29 +521,33 @@
           "ar": "جامعة",
           "en": "University"
         },
-        "period": "2021"
+        "period": "2015"
       }
     ],
     "skills": [
       {
         "name": "ArcGIS Pro / Enterprise",
-        "level": 92
+        "level": 96
       },
       {
-        "name": "Geodatabase design",
-        "level": 88
+        "name": "Geodatabase & data model design",
+        "level": 94
       },
       {
         "name": "Data QA & topology",
-        "level": 90
+        "level": 93
       },
       {
         "name": "Python (ArcPy) / FME",
-        "level": 80
+        "level": 88
       },
       {
         "name": "PostGIS / SQL",
-        "level": 76
+        "level": 86
+      },
+      {
+        "name": "Linear referencing (LRS)",
+        "level": 84
       }
     ],
     "languages": [
