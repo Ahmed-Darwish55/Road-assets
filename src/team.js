@@ -62,4 +62,29 @@ export const TEAM = [
     skills: [{ name: "ArcGIS Pro / Enterprise", level: 96 }, { name: "Geodatabase & data model design", level: 94 }, { name: "Data QA & topology", level: 93 }, { name: "Python (ArcPy) / FME", level: 88 }, { name: "PostGIS / SQL", level: 86 }, { name: "Linear referencing (LRS)", level: 84 }],
     languages: LANGS, contact: DEMO_CONTACT("moamen"),
   },
+  {
+    id: "diab", name: L("دياب", "Diab"), mark: "DI", tone: "#35594f", gender: "m", photo: "", demo: true,
+    role: L("مدير المشروع", "Project Manager"),
+    summary: L("مدير مشروع يقود تسليم المنصة من الخطة إلى التشغيل: نطاق العمل والجدول الزمني، توزيع المهام بين الفرق، ومتابعة المخاطر والتغييرات. يربط بين فريق التطوير وأصحاب المصلحة، ويحرص على أن يصل كل إصدار في موعده وبالجودة المطلوبة.", "Project manager leading the platform's delivery from plan to operation: scope and schedule, work across the teams, and tracking risks and changes. Connects the development team with the stakeholders and makes sure every release lands on time and at the expected quality."),
+    experience: [
+      { title: L("مدير المشروع", "Project Manager"), place: L("فريق أنظمة الطرق", "Road Systems team"), period: "2023 – الآن", periodEn: "2023 – now", note: L("إدارة خطة المنصة ومراحل تسليمها، والتقارير الدورية لأصحاب المصلحة، وتنسيق العمل بين التطوير والبيانات والتصميم.", "Runs the platform plan and its delivery phases, the regular reports to stakeholders, and the coordination between development, data and design.") },
+      { title: L("مدير مشاريع تقنية", "Technical Project Manager"), place: L("جهة استشارية", "Consultancy"), period: "2018 – 2023", periodEn: "2018 – 2023", note: L("تسليم مشاريع أنظمة حكومية: إدارة النطاق والتكلفة والمخاطر، واجتماعات المتابعة مع العميل.", "Delivered government systems projects: scope, cost and risk management, and follow-up meetings with the client.") },
+      { title: L("منسّق مشاريع", "Project Coordinator"), place: L("جهة استشارية", "Consultancy"), period: "2015 – 2018", periodEn: "2015 – 2018", note: L("متابعة الجداول والمهام ومحاضر الاجتماعات، ودعم مدير المشروع في التقارير.", "Followed schedules, tasks and meeting minutes, and supported the project manager with reporting.") },
+    ],
+    education: [{ title: L("بكالوريوس نظم المعلومات", "BSc Information Systems"), place: L("جامعة", "University"), period: "2015" }],
+    skills: [{ name: "Project planning & scheduling", level: 94 }, { name: "Stakeholder management", level: 92 }, { name: "Risk & change control", level: 88 }, { name: "Agile / Scrum delivery", level: 86 }, { name: "Reporting & governance", level: 90 }],
+    languages: LANGS, contact: DEMO_CONTACT("diab"),
+  },
+  {
+    id: "amr", name: L("عمرو", "Amr"), mark: "AM", tone: "#4E738A", gender: "m", photo: "", demo: true,
+    role: L("مدير الحساب", "Account Manager"),
+    summary: L("مدير حساب يتولّى العلاقة مع العميل: يفهم احتياجاته ويحوّلها إلى طلبات واضحة للفريق، ويتابع العقود والتجديدات ورضا المستفيدين. نقطة الاتصال الأولى بين الجهة المستفيدة وفريق المنصة.", "Account manager who owns the client relationship: understands the client's needs and turns them into clear requests for the team, and follows contracts, renewals and user satisfaction. The first point of contact between the client and the platform team."),
+    experience: [
+      { title: L("مدير الحساب", "Account Manager"), place: L("فريق أنظمة الطرق", "Road Systems team"), period: "2023 – الآن", periodEn: "2023 – now", note: L("إدارة العلاقة مع الجهة المستفيدة، ومتابعة الطلبات والاعتمادات، وعرض ما يُنجَز على أصحاب القرار.", "Manages the relationship with the client, follows requests and approvals, and presents what is delivered to the decision-makers.") },
+      { title: L("مسؤول حسابات العملاء", "Client Account Executive"), place: L("شركة تقنية", "Technology company"), period: "2018 – 2023", periodEn: "2018 – 2023", note: L("حسابات جهات حكومية: العروض والعقود، ومتابعة التسليم مع فرق التنفيذ.", "Government accounts: proposals and contracts, and following delivery with the implementation teams.") },
+    ],
+    education: [{ title: L("بكالوريوس إدارة الأعمال", "BBA Business Administration"), place: L("جامعة", "University"), period: "2018" }],
+    skills: [{ name: "Client relationship management", level: 94 }, { name: "Requirements & expectations", level: 88 }, { name: "Contracts & renewals", level: 86 }, { name: "Presentations & communication", level: 92 }, { name: "Coordination with delivery teams", level: 88 }],
+    languages: LANGS, contact: DEMO_CONTACT("amr"),
+  },
 ];
