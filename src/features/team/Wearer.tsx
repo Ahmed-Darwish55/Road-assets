@@ -26,11 +26,11 @@ export function Wearer({ member: m, index }: { member: Member; index: number }) 
 
   return (
     <div className="stage" ref={stage}>
-      <Person female={female} collar={false} className="figure" />
+      <Person female={female} veil={m.veil} collar={false} className="figure" />
       <svg className="straps" viewBox="0 0 400 940" aria-hidden="true">
         <defs><linearGradient id="st-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3b6659" /><stop offset=".5" stopColor="#5a8f80" /><stop offset="1" stopColor="#3b6659" /></linearGradient></defs>
         <path ref={sL} className="ribbon" /><path ref={pL} className="print" /><path ref={sR} className="ribbon" /><path ref={pR} className="print" />
-        {female
+        {female && m.veil ? null : female
           ? <path fill="#fbf6ec" stroke="#d9d2c3" strokeWidth="1.2" strokeLinejoin="round" d="M181 238c4 14 10 24 19 32l-27 16c-6-12-8-26-6-40zM219 238c-4 14-10 24-19 32l27 16c6-12 8-26 6-40z" />
           : <path fill="#fff" stroke="#d5d9d8" strokeWidth="1.2" strokeLinejoin="round" d="M178 238l22 30-28 18-8-36zM222 238l-22 30 28 18 8-36z" />}
       </svg>

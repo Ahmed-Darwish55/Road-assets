@@ -39,6 +39,8 @@ export interface Member {
   mark: string;
   tone: string;
   gender: "m" | "f";
+  /** Set to "niqab" to draw the default portrait in abaya and niqab. */
+  veil?: string;
   /** File name under src/assets/images/team. Empty shows the drawn portrait. */
   photo: string;
   demo?: boolean;

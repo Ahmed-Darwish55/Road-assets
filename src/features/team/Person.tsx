@@ -1,10 +1,10 @@
 import type { Member } from "@/types";
 import { photoUrl } from "./registry";
 
-interface PersonProps { female?: boolean; crop?: boolean; collar?: boolean; className?: string }
+interface PersonProps { female?: boolean; veil?: string; crop?: boolean; collar?: boolean; className?: string }
 
 /** An illustrated person in a suit. `crop` shows head and shoulders only, as a default portrait. */
-export function Person({ female, crop, collar = true, className = "" }: PersonProps) {
+export function Person({ female, veil, crop, collar = true, className = "" }: PersonProps) {
   const box = crop ? (female ? "96 22 208 260" : "88 14 224 280") : "0 0 400 620";
   return (
     <svg className={"person " + className} viewBox={box} preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -12,7 +12,19 @@ export function Person({ female, crop, collar = true, className = "" }: PersonPr
         <linearGradient id="pg-suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a4a45" /><stop offset="1" stopColor="#222c29" /></linearGradient>
         <linearGradient id="pg-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ecc4a3" /><stop offset="1" stopColor="#d6a580" /></linearGradient>
       </defs>
-      {female ? (
+      {female && veil ? (
+        /* A woman in abaya and niqab: black head cover and face veil, only the band of the eyes left open. */
+        <>
+          <defs><linearGradient id="pg-abaya" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#262b2a" /><stop offset="1" stopColor="#0f1211" /></linearGradient></defs>
+          <path fill="url(#pg-abaya)" d="M54 620V388c0-48 34-76 80-90l40-14h52l40 14c46 14 80 42 80 90v232z" />
+          <path fill="#141817" d="M112 156c0-80 38-126 88-126s88 46 88 126v108c0 30-16 50-40 58l-48 14-48-14c-24-8-40-28-40-58z" />
+          <path fill="#1d2221" d="M200 50c37 0 58 27 58 67v16c0 46-26 82-58 82s-58-36-58-82v-16c0-40 21-67 58-67z" />
+          <path fill="url(#pg-skin)" d="M156 108c14-7 29-10 44-10s30 3 44 10c3 10 3 20 0 30-14 5-29 8-44 8s-30-3-44-8c-3-10-3-20 0-30z" />
+          <path fill="none" stroke="#0b0d0c" strokeWidth="2.4" strokeLinecap="round" d="M170 122c7-5 15-5 22 0M208 122c7-5 15-5 22 0" />
+          <path fill="none" stroke="#2f3635" strokeWidth="1.6" strokeLinecap="round" d="M150 150c16 46 34 92 50 150M250 150c-16 46-34 92-50 150M126 250c6 30 14 52 30 70M274 250c-6 30-14 52-30 70" />
+          <path fill="none" stroke="#000" strokeWidth="2" opacity=".2" d="M92 620V440M308 620V440" />
+        </>
+      ) : female ? (
         <>
           <path fill="#33241d" d="M116 152c0-76 36-120 84-120s84 44 84 120v126c0 20-12 32-26 32H142c-14 0-26-12-26-32z" />
           <path fill="url(#pg-suit)" d="M54 620V388c0-48 34-76 80-90l40-14 26 100 26-100 40 14c46 14 80 42 80 90v232z" />
@@ -50,5 +62,5 @@ export function Person({ female, crop, collar = true, className = "" }: PersonPr
 /** The member's photo, or the default illustrated portrait. */
 export function Photo({ member }: { member: Member }) {
   const src = photoUrl(member);
-  return src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <Person female={member.gender === "f"} crop />;
+  return src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <Person female={member.gender === "f"} veil={member.veil} crop />;
 }
