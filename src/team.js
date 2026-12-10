@@ -51,14 +51,15 @@ export const TEAM = [
     languages: LANGS, contact: DEMO_CONTACT("menna"),
   },  {
     id: "moamen", name: L("مؤمن", "Moamen"), mark: "MO", tone: "#76777A", gender: "m", photo: "/team/moamen.jpg", demo: true,
-    role: L("أخصائي بيانات نظم المعلومات الجغرافية", "GIS Data Specialist"),
-    summary: L("أخصائي بيانات GIS مسؤول عن جودة البيانات المكانية وبنيتها: نموذج بيانات أصول الطرق، طبقات الحدود الإدارية، وتجهيز البيانات للنشر على الخرائط والخدمات. يعمل على التدقيق والتوحيد وأتمتة التحديث.", "GIS data specialist responsible for the quality and structure of spatial data: the road asset data model, administrative boundary layers, and preparing data for maps and services. Works on validation, harmonisation and automated updates."),
+    role: L("خبير نظم المعلومات الجغرافية", "GIS Expert"),
+    summary: L("خبير نظم المعلومات الجغرافية، يقود البيانات المكانية في المنصة من التصميم إلى النشر: نموذج بيانات أصول الطرق، قاعدة البيانات الجغرافية، طبقات التقسيمات الإدارية، وخدمات الخرائط التي تعتمد عليها التطبيقات. يضع معايير الجودة والترميز، ويؤتمت التدقيق والتحديث.", "GIS expert leading the platform's spatial data from design to publishing: the road asset data model, the geodatabase, the administrative boundary layers, and the map services the applications rely on. Sets the quality and coding standards and automates validation and updates."),
     experience: [
-      { title: L("أخصائي بيانات GIS", "GIS Data Specialist"), place: L("فريق أنظمة الطرق", "Road Systems team"), period: "2024 – الآن", periodEn: "2024 – now", note: L("نموذج بيانات أصول الطرق (297 نوع أصل ومكوّنًا)، وطبقات التقسيمات الإدارية بالدقة الكاملة.", "Road asset data model (297 asset types and components) and the full-precision administrative boundary layers.") },
-      { title: L("محلل بيانات مكانية", "Spatial Data Analyst"), place: L("جهة استشارية", "Consultancy"), period: "2021 – 2024", periodEn: "2021 – 2024", note: L("تدقيق جودة البيانات، توحيد المساقط والترميز، وبناء قواعد البيانات الجغرافية.", "Data quality checks, projection and coding harmonisation, and building geodatabases.") },
+      { title: L("خبير نظم المعلومات الجغرافية", "GIS Expert"), place: L("فريق أنظمة الطرق", "Road Systems team"), period: "2024 – الآن", periodEn: "2024 – now", note: L("قيادة نموذج بيانات أصول الطرق (297 نوع أصل في 3 أقسام)، وطبقات التقسيمات الإدارية بالدقة الكاملة، وخدمات الخرائط للمنصة.", "Leads the road asset data model (297 asset types in 3 sections), the full-precision administrative boundary layers, and the platform's map services.") },
+      { title: L("أخصائي أول نظم المعلومات الجغرافية", "Senior GIS Specialist"), place: L("جهة استشارية", "Consultancy"), period: "2019 – 2024", periodEn: "2019 – 2024", note: L("تصميم قواعد البيانات الجغرافية، ترحيل البيانات وتوحيد المساقط والترميز، ونشر الخدمات على ArcGIS Enterprise.", "Geodatabase design, data migration with projection and coding harmonisation, and publishing services on ArcGIS Enterprise.") },
+      { title: L("محلل بيانات مكانية", "Spatial Data Analyst"), place: L("جهة استشارية", "Consultancy"), period: "2015 – 2019", periodEn: "2015 – 2019", note: L("تدقيق جودة البيانات والطوبولوجيا، والتحليل المكاني وإعداد الخرائط.", "Data quality and topology checks, spatial analysis and map production.") },
     ],
-    education: [{ title: L("بكالوريوس نظم المعلومات الجغرافية", "BSc Geographic Information Systems"), place: L("جامعة", "University"), period: "2021" }],
-    skills: [{ name: "ArcGIS Pro / Enterprise", level: 92 }, { name: "Geodatabase design", level: 88 }, { name: "Data QA & topology", level: 90 }, { name: "Python (ArcPy) / FME", level: 80 }, { name: "PostGIS / SQL", level: 76 }],
+    education: [{ title: L("بكالوريوس نظم المعلومات الجغرافية", "BSc Geographic Information Systems"), place: L("جامعة", "University"), period: "2015" }],
+    skills: [{ name: "ArcGIS Pro / Enterprise", level: 96 }, { name: "Geodatabase & data model design", level: 94 }, { name: "Data QA & topology", level: 93 }, { name: "Python (ArcPy) / FME", level: 88 }, { name: "PostGIS / SQL", level: 86 }, { name: "Linear referencing (LRS)", level: 84 }],
     languages: LANGS, contact: DEMO_CONTACT("moamen"),
   },
 ];
