@@ -598,5 +598,295 @@
         }
       }
     ]
+  },
+  {
+    "id": "diab",
+    "name": {
+      "ar": "دياب",
+      "en": "Diab"
+    },
+    "mark": "DI",
+    "tone": "#35594f",
+    "gender": "m",
+    "photo": "",
+    "demo": true,
+    "role": {
+      "ar": "مدير المشروع",
+      "en": "Project Manager"
+    },
+    "summary": {
+      "ar": "مدير مشروع يقود تسليم المنصة من الخطة إلى التشغيل: نطاق العمل والجدول الزمني، توزيع المهام بين الفرق، ومتابعة المخاطر والتغييرات. يربط بين فريق التطوير وأصحاب المصلحة، ويحرص على أن يصل كل إصدار في موعده وبالجودة المطلوبة.",
+      "en": "Project manager leading the platform's delivery from plan to operation: scope and schedule, work across the teams, and tracking risks and changes. Connects the development team with the stakeholders and makes sure every release lands on time and at the expected quality."
+    },
+    "experience": [
+      {
+        "title": {
+          "ar": "مدير المشروع",
+          "en": "Project Manager"
+        },
+        "place": {
+          "ar": "فريق أنظمة الطرق",
+          "en": "Road Systems team"
+        },
+        "period": "2023 – الآن",
+        "periodEn": "2023 – now",
+        "note": {
+          "ar": "إدارة خطة المنصة ومراحل تسليمها، والتقارير الدورية لأصحاب المصلحة، وتنسيق العمل بين التطوير والبيانات والتصميم.",
+          "en": "Runs the platform plan and its delivery phases, the regular reports to stakeholders, and the coordination between development, data and design."
+        }
+      },
+      {
+        "title": {
+          "ar": "مدير مشاريع تقنية",
+          "en": "Technical Project Manager"
+        },
+        "place": {
+          "ar": "جهة استشارية",
+          "en": "Consultancy"
+        },
+        "period": "2018 – 2023",
+        "periodEn": "2018 – 2023",
+        "note": {
+          "ar": "تسليم مشاريع أنظمة حكومية: إدارة النطاق والتكلفة والمخاطر، واجتماعات المتابعة مع العميل.",
+          "en": "Delivered government systems projects: scope, cost and risk management, and follow-up meetings with the client."
+        }
+      },
+      {
+        "title": {
+          "ar": "منسّق مشاريع",
+          "en": "Project Coordinator"
+        },
+        "place": {
+          "ar": "جهة استشارية",
+          "en": "Consultancy"
+        },
+        "period": "2015 – 2018",
+        "periodEn": "2015 – 2018",
+        "note": {
+          "ar": "متابعة الجداول والمهام ومحاضر الاجتماعات، ودعم مدير المشروع في التقارير.",
+          "en": "Followed schedules, tasks and meeting minutes, and supported the project manager with reporting."
+        }
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "ar": "بكالوريوس نظم المعلومات",
+          "en": "BSc Information Systems"
+        },
+        "place": {
+          "ar": "جامعة",
+          "en": "University"
+        },
+        "period": "2015"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Project planning & scheduling",
+        "level": 94
+      },
+      {
+        "name": "Stakeholder management",
+        "level": 92
+      },
+      {
+        "name": "Risk & change control",
+        "level": 88
+      },
+      {
+        "name": "Agile / Scrum delivery",
+        "level": 86
+      },
+      {
+        "name": "Reporting & governance",
+        "level": 90
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "مهني",
+          "en": "Professional"
+        }
+      }
+    ],
+    "contact": [
+      {
+        "label": {
+          "ar": "البريد",
+          "en": "Email"
+        },
+        "value": "diab@example.com"
+      },
+      {
+        "label": {
+          "ar": "المكتب",
+          "en": "Office"
+        },
+        "value": "+966 11 000 0000"
+      },
+      {
+        "label": {
+          "ar": "المدينة",
+          "en": "City"
+        },
+        "value": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "amr",
+    "name": {
+      "ar": "عمرو",
+      "en": "Amr"
+    },
+    "mark": "AM",
+    "tone": "#4E738A",
+    "gender": "m",
+    "photo": "",
+    "demo": true,
+    "role": {
+      "ar": "مدير الحساب",
+      "en": "Account Manager"
+    },
+    "summary": {
+      "ar": "مدير حساب يتولّى العلاقة مع العميل: يفهم احتياجاته ويحوّلها إلى طلبات واضحة للفريق، ويتابع العقود والتجديدات ورضا المستفيدين. نقطة الاتصال الأولى بين الجهة المستفيدة وفريق المنصة.",
+      "en": "Account manager who owns the client relationship: understands the client's needs and turns them into clear requests for the team, and follows contracts, renewals and user satisfaction. The first point of contact between the client and the platform team."
+    },
+    "experience": [
+      {
+        "title": {
+          "ar": "مدير الحساب",
+          "en": "Account Manager"
+        },
+        "place": {
+          "ar": "فريق أنظمة الطرق",
+          "en": "Road Systems team"
+        },
+        "period": "2023 – الآن",
+        "periodEn": "2023 – now",
+        "note": {
+          "ar": "إدارة العلاقة مع الجهة المستفيدة، ومتابعة الطلبات والاعتمادات، وعرض ما يُنجَز على أصحاب القرار.",
+          "en": "Manages the relationship with the client, follows requests and approvals, and presents what is delivered to the decision-makers."
+        }
+      },
+      {
+        "title": {
+          "ar": "مسؤول حسابات العملاء",
+          "en": "Client Account Executive"
+        },
+        "place": {
+          "ar": "شركة تقنية",
+          "en": "Technology company"
+        },
+        "period": "2018 – 2023",
+        "periodEn": "2018 – 2023",
+        "note": {
+          "ar": "حسابات جهات حكومية: العروض والعقود، ومتابعة التسليم مع فرق التنفيذ.",
+          "en": "Government accounts: proposals and contracts, and following delivery with the implementation teams."
+        }
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "ar": "بكالوريوس إدارة الأعمال",
+          "en": "BBA Business Administration"
+        },
+        "place": {
+          "ar": "جامعة",
+          "en": "University"
+        },
+        "period": "2018"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Client relationship management",
+        "level": 94
+      },
+      {
+        "name": "Requirements & expectations",
+        "level": 88
+      },
+      {
+        "name": "Contracts & renewals",
+        "level": 86
+      },
+      {
+        "name": "Presentations & communication",
+        "level": 92
+      },
+      {
+        "name": "Coordination with delivery teams",
+        "level": 88
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "ar": "العربية",
+          "en": "Arabic"
+        },
+        "level": {
+          "ar": "اللغة الأم",
+          "en": "Native"
+        }
+      },
+      {
+        "name": {
+          "ar": "الإنجليزية",
+          "en": "English"
+        },
+        "level": {
+          "ar": "مهني",
+          "en": "Professional"
+        }
+      }
+    ],
+    "contact": [
+      {
+        "label": {
+          "ar": "البريد",
+          "en": "Email"
+        },
+        "value": "amr@example.com"
+      },
+      {
+        "label": {
+          "ar": "المكتب",
+          "en": "Office"
+        },
+        "value": "+966 11 000 0000"
+      },
+      {
+        "label": {
+          "ar": "المدينة",
+          "en": "City"
+        },
+        "value": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        }
+      }
+    ]
   }
 ]
