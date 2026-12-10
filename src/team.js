@@ -102,4 +102,16 @@ export const TEAM = [
     skills: [{ name: "ArcGIS Pro / Enterprise", level: 96 }, { name: "Geodatabase & data model design", level: 94 }, { name: "Data QA & topology", level: 93 }, { name: "Python (ArcPy) / FME", level: 88 }, { name: "PostGIS / SQL", level: 86 }, { name: "Linear referencing (LRS)", level: 84 }],
     languages: LANGS, contact: DEMO_CONTACT("moamen"),
   },
+  {
+    id: "muyassar", name: L("مُيَسَّر", "Muyassar"), mark: "MY", tone: "#6b5a8a", gender: "f", veil: "niqab", photo: "", demo: true,
+    role: L("أخصائية الأمن السيبراني", "Cybersecurity Specialist"),
+    summary: L("أخصائية أمن سيبراني تحرص على أن تبقى المنصة وبياناتها آمنة: مراجعة الصلاحيات والوصول، متابعة الضوابط الأمنية ومتطلبات الامتثال، وتقييم المخاطر قبل كل إصدار. تعمل مع فريق التطوير والبنية التحتية ليكون الأمان جزءًا من العمل منذ بدايته.", "Cybersecurity specialist who keeps the platform and its data secure: reviews permissions and access, follows the security controls and compliance requirements, and assesses risk before every release. Works with the development and infrastructure teams so that security is part of the work from the start."),
+    experience: [
+      { title: L("أخصائية الأمن السيبراني", "Cybersecurity Specialist"), place: L("فريق أنظمة الطرق", "Road Systems team"), period: "2024 – الآن", periodEn: "2024 – now", note: L("مراجعة أمن المنصة وتكاملاتها، وإدارة الصلاحيات والهويات، ومتابعة معالجة الملاحظات الأمنية مع الفريق.", "Reviews the security of the platform and its integrations, manages identities and permissions, and follows the closure of security findings with the team.") },
+      { title: L("محللة أمن معلومات", "Information Security Analyst"), place: L("جهة حكومية", "Government entity"), period: "2021 – 2024", periodEn: "2021 – 2024", note: L("تقييم المخاطر والثغرات، ومراقبة الأحداث الأمنية، وإعداد تقارير الامتثال.", "Risk and vulnerability assessment, security event monitoring, and compliance reporting.") },
+    ],
+    education: [{ title: L("بكالوريوس الأمن السيبراني", "BSc Cybersecurity"), place: L("جامعة", "University"), period: "2021" }],
+    skills: [{ name: "Security controls & compliance", level: 92 }, { name: "Identity & access management", level: 90 }, { name: "Risk & vulnerability assessment", level: 88 }, { name: "Security monitoring", level: 86 }, { name: "Secure integration review", level: 84 }],
+    languages: LANGS, contact: DEMO_CONTACT("muyassar"),
+  },
 ];
